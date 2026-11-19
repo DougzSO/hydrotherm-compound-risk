@@ -1,0 +1,6 @@
+gate,item,value,threshold,status
+G1,"default soc_variant rerun against the published SRI-12 files (4 parquet, 2 tables): divergent",0 of 6,0,PASS
+G2,"consistent variant files: 15 historical (COMPLETE.json) + 45 SSP (manifest b12, soc 2015soc); sha256 divergent","15 + 45 files, 0 divergent","60 files, 0",PASS
+G3,draws of the null of both variants and fleet_null_n_sim,[np.int64(5000)],[5000],PASS
+G3,"sanity rows of x1b_null.py (restricted members equal the published ones, 15 cells per fleet) not ok",0,0,PASS
+G5,digest in X1B_PRERUN.txt equals params.yaml and predates the result tables,70d17ed9609abdf1,equal and older,PASS

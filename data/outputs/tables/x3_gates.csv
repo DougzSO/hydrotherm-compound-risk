@@ -1,0 +1,18 @@
+gate,item,value,threshold,status
+G1,rows only on one side (published against recomputed X2 conditional),0,0,PASS
+G1,X2 conditional point cond max abs difference,0.0,1e-09,PASS
+G1,X2 conditional point unc max abs difference,0.0,1e-09,PASS
+G1,X2 conditional point diff max abs difference,0.0,1e-09,PASS
+G1,X2 conditional point ratio max abs difference,0.0,1e-09,PASS
+G1,X2 conditional point n_h max abs difference,0.0,1e-09,PASS
+G1,"SPI-12, a high, tasmax, total: diff max abs difference (20 rows)",0.0,1e-09,PASS
+G1,X7 unconditional mean over the 360 months against the published member mean (strict max abs; 600 rows; published precision 10 significant digits),strict 4.444e-09; max difference over the half unit of the last published digit 0.889,1e-9 strict (not met: rounding of the published file); half unit of the 10th digit,PASS
+G2,"H months: recomputed against x2_h_series (4 indicators x 5 GCMs x 4 periods = 80 series, divergent)",0,0,PASS
+G2,"SPI-12 H months in x3_conditional against x2_h_series (20 series, divergent)",0,0,PASS
+G2,"recomputed H share against x2_h_series.csv (max abs, 4 indicators)",1.1102230246251563e-16,1e-09,PASS
+G3,"series with a month count other than 349, a NaN or a time index different from the window (X7, X2, H)",0,0,PASS
+G4,"linearity in delta: value(delta) x 100/delta against value(100), ratio independent of delta (max abs)",8.882e-15,1e-09,PASS
+G5,"sum minus the two components, every draw (max abs; 15 GCM x indicator sets)","1.954e-14, 15",1e-09,PASS
+G6,exposed GW against the X1 excess x 103.450 / 100 (max abs; 12 rows),"1.421e-14, 12",0.001,PASS
+G8,digest of X3_PRERUN.txt equals the recomputed one,8ba988704cb57807,equal,PASS
+G8,X3_PRERUN.txt is older than every result table,True,True,PASS

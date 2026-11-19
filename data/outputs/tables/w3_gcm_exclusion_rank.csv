@@ -1,0 +1,673 @@
+fleet,scenario,threshold,exclusion,bioenergy,coal,gas,multi_fuel,nuclear,oil,order,bio_gt_gas,ref_order,order_changed
+operating,ssp126,10,all5,70.88075410594494,12.012012012012011,69.3039518620914,67.10624906338978,0.0,38.493960198140265,bioenergy > gas > multi_fuel > oil > coal > nuclear,True,bioenergy > gas > multi_fuel > oil > coal > nuclear,False
+operating,ssp126,10,drop_gfdl-esm4,71.29337265787647,12.012012012012011,72.36466295332573,67.10624906338978,0.0,38.493960198140265,gas > bioenergy > multi_fuel > oil > coal > nuclear,False,bioenergy > gas > multi_fuel > oil > coal > nuclear,True
+operating,ssp126,10,drop_ipsl-cm6a-lr,70.06823964839231,12.012012012012011,63.45823507887461,64.96328487936461,0.0,34.902667941253156,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,bioenergy > gas > multi_fuel > oil > coal > nuclear,True
+operating,ssp126,10,drop_mpi-esm1-2-hr,71.29337265787647,12.012012012012011,72.36466295332573,67.10624906338978,0.0,38.493960198140265,gas > bioenergy > multi_fuel > oil > coal > nuclear,False,bioenergy > gas > multi_fuel > oil > coal > nuclear,True
+operating,ssp126,10,drop_mri-esm2-0,69.65562109646078,12.012012012012011,66.51894617010896,64.96328487936461,0.0,34.902667941253156,bioenergy > gas > multi_fuel > oil > coal > nuclear,True,bioenergy > gas > multi_fuel > oil > coal > nuclear,False
+operating,ssp126,10,drop_ukesm1-0-ll,69.65562109646078,12.012012012012011,63.45823507887461,64.96328487936461,0.0,34.902667941253156,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,bioenergy > gas > multi_fuel > oil > coal > nuclear,True
+operating,ssp126,10,drop_ukesm1-0-ll+ipsl-cm6a-lr,68.43048808697662,12.012012012012011,57.61251829565782,62.82032069533942,0.0,31.31137568436604,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,bioenergy > gas > multi_fuel > oil > coal > nuclear,True
+operating,ssp126,20,all5,57.56708304418227,12.012012012012011,39.073426573426566,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp126,20,drop_gfdl-esm4,60.137346749942154,12.012012012012011,39.21572613433078,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp126,20,drop_ipsl-cm6a-lr,56.970853573907,6.006006006006006,31.42482517482517,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp126,20,drop_mpi-esm1-2-hr,60.137346749942154,12.012012012012011,39.21572613433078,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp126,20,drop_mri-esm2-0,54.40058986814711,6.006006006006006,31.567124735729383,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp126,20,drop_ukesm1-0-ll,54.40058986814711,6.006006006006006,31.42482517482517,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp126,20,drop_ukesm1-0-ll+ipsl-cm6a-lr,51.234096692111954,0.0,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,True
+operating,ssp126,30,all5,41.99340735600277,0.0,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp126,30,drop_gfdl-esm4,45.983402729585926,6.006006006006006,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp126,30,drop_ipsl-cm6a-lr,43.716747628961365,6.006006006006006,23.776223776223773,56.98336580248763,0.0,20.483184148779003,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp126,30,drop_mpi-esm1-2-hr,45.983402729585926,6.006006006006006,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp126,30,drop_mri-esm2-0,39.72675225537821,0.0,23.776223776223773,56.98336580248763,0.0,20.483184148779003,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp126,30,drop_ukesm1-0-ll,39.72675225537821,0.0,23.776223776223773,56.98336580248763,0.0,20.483184148779003,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp126,30,drop_ukesm1-0-ll+ipsl-cm6a-lr,37.46009715475365,0.0,23.776223776223773,51.14641090963585,0.0,16.898409663682973,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp126,40,all5,28.35415220911404,0.0,21.94665799316962,49.55791997602278,0.0,18.46267489354306,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp126,40,drop_gfdl-esm4,35.01156604210039,6.006006006006006,20.444889412912666,43.720965083170995,0.0,21.265316763709045,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,True
+operating,ssp126,40,drop_ipsl-cm6a-lr,32.64515382835993,6.006006006006006,22.861440884696698,49.55791997602278,0.0,18.576735899887023,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp126,40,drop_mpi-esm1-2-hr,35.01156604210039,6.006006006006006,22.861440884696698,49.55791997602278,0.0,21.265316763709045,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp126,40,drop_mri-esm2-0,25.98773999537358,0.0,21.359672304439744,43.720965083170995,0.0,15.774094029721038,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp126,40,drop_ukesm1-0-ll,25.98773999537358,0.0,20.444889412912666,43.720965083170995,0.0,15.774094029721038,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp126,40,drop_ukesm1-0-ll+ipsl-cm6a-lr,23.621327781633124,0.0,21.94665799316962,49.55791997602278,0.0,13.085513165899016,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp126,50,all5,16.447490168864213,0.0,16.696820621239226,26.15015735051701,0.0,15.50795168158512,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,multi_fuel > gas > bioenergy > oil > coal > nuclear,False
+operating,ssp126,50,drop_gfdl-esm4,21.404695813092758,0.0,16.696820621239226,26.15015735051701,0.0,17.680542278613018,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > gas > bioenergy > oil > coal > nuclear,True
+operating,ssp126,50,drop_ipsl-cm6a-lr,18.2853342586167,0.0,14.571475036591316,37.8540386632699,0.0,16.469323020769966,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > gas > bioenergy > oil > coal > nuclear,True
+operating,ssp126,50,drop_mpi-esm1-2-hr,21.404695813092758,0.0,16.696820621239226,37.8540386632699,0.0,17.680542278613018,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > gas > bioenergy > oil > coal > nuclear,True
+operating,ssp126,50,drop_mri-esm2-0,13.328128614388156,0.0,14.571475036591316,37.8540386632699,0.0,14.296732423742068,multi_fuel > gas > oil > bioenergy > coal > nuclear,False,multi_fuel > gas > bioenergy > oil > coal > nuclear,True
+operating,ssp126,50,drop_ukesm1-0-ll,13.328128614388156,0.0,14.571475036591316,26.15015735051701,0.0,14.296732423742068,multi_fuel > gas > oil > bioenergy > coal > nuclear,False,multi_fuel > gas > bioenergy > oil > coal > nuclear,True
+operating,ssp126,50,drop_ukesm1-0-ll+ipsl-cm6a-lr,10.208767059912097,0.0,12.446129451943404,26.15015735051701,0.0,13.085513165899016,multi_fuel > oil > gas > bioenergy > coal > nuclear,False,multi_fuel > gas > bioenergy > oil > coal > nuclear,True
+operating,ssp126,60,all5,4.697547999074716,0.0,10.48442836233534,0.0,0.0,5.902928652124793,gas > oil > bioenergy > coal > multi_fuel > nuclear,False,gas > oil > bioenergy > coal > multi_fuel > nuclear,False
+operating,ssp126,60,drop_gfdl-esm4,12.504337265787647,0.0,10.050922914295008,0.0,0.0,7.530199009298688,bioenergy > gas > oil > coal > multi_fuel > nuclear,True,gas > oil > bioenergy > coal > multi_fuel > nuclear,True
+operating,ssp126,60,drop_ipsl-cm6a-lr,12.720622253065002,0.0,13.590624491787283,24.77895998801139,0.0,8.79899191796298,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,gas > oil > bioenergy > coal > multi_fuel > nuclear,True
+operating,ssp126,60,drop_mpi-esm1-2-hr,12.720622253065002,0.0,13.590624491787283,24.77895998801139,0.0,8.79899191796298,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,gas > oil > bioenergy > coal > multi_fuel > nuclear,True
+operating,ssp126,60,drop_mri-esm2-0,4.481263011797363,0.0,6.9447267848430645,24.77895998801139,0.0,4.634135743460502,multi_fuel > gas > oil > bioenergy > coal > nuclear,False,gas > oil > bioenergy > coal > multi_fuel > nuclear,True
+operating,ssp126,60,drop_ukesm1-0-ll,4.481263011797363,0.0,6.9447267848430645,0.0,0.0,4.634135743460502,gas > oil > bioenergy > coal > multi_fuel > nuclear,False,gas > oil > bioenergy > coal > multi_fuel > nuclear,False
+operating,ssp126,60,drop_ukesm1-0-ll+ipsl-cm6a-lr,4.697547999074716,0.0,10.48442836233534,0.0,0.0,5.902928652124793,gas > oil > bioenergy > coal > multi_fuel > nuclear,False,gas > oil > bioenergy > coal > multi_fuel > nuclear,False
+operating,ssp126,80,all5,2.941822808235022,0.0,3.4050252073507887,0.0,0.0,3.365342834796211,gas > oil > bioenergy > coal > multi_fuel > nuclear,False,gas > oil > bioenergy > coal > multi_fuel > nuclear,False
+operating,ssp126,80,drop_gfdl-esm4,2.1703678001387927,0.0,3.4050252073507887,0.0,0.0,3.365342834796211,gas > oil > bioenergy > coal > multi_fuel > nuclear,False,gas > oil > bioenergy > coal > multi_fuel > nuclear,False
+operating,ssp126,80,drop_ipsl-cm6a-lr,3.4446564885496187,0.0,2.5283582696373395,18.9420050951596,0.0,4.634135743460502,multi_fuel > oil > bioenergy > gas > coal > nuclear,True,gas > oil > bioenergy > coal > multi_fuel > nuclear,True
+operating,ssp126,80,drop_mpi-esm1-2-hr,3.4446564885496187,0.0,3.4050252073507887,18.9420050951596,0.0,4.634135743460502,multi_fuel > oil > bioenergy > gas > coal > nuclear,True,gas > oil > bioenergy > coal > multi_fuel > nuclear,True
+operating,ssp126,80,drop_mri-esm2-0,1.6675341198241962,0.0,2.5283582696373395,18.9420050951596,0.0,4.634135743460502,multi_fuel > oil > gas > bioenergy > coal > nuclear,False,gas > oil > bioenergy > coal > multi_fuel > nuclear,True
+operating,ssp126,80,drop_ukesm1-0-ll,1.6675341198241962,0.0,2.5283582696373395,0.0,0.0,3.365342834796211,oil > gas > bioenergy > coal > multi_fuel > nuclear,False,gas > oil > bioenergy > coal > multi_fuel > nuclear,True
+operating,ssp126,80,drop_ukesm1-0-ll+ipsl-cm6a-lr,2.941822808235022,0.0,1.65169133192389,0.0,0.0,3.365342834796211,oil > bioenergy > gas > coal > multi_fuel > nuclear,True,gas > oil > bioenergy > coal > multi_fuel > nuclear,True
+operating,ssp126,100,all5,0.0248669905158454,0.0,0.0,0.0,0.0,0.0,bioenergy > coal > gas > multi_fuel > nuclear > oil,True,bioenergy > coal > gas > multi_fuel > nuclear > oil,False
+operating,ssp126,100,drop_gfdl-esm4,0.9197894980337726,0.0,0.0,0.0,0.0,0.0,bioenergy > coal > gas > multi_fuel > nuclear > oil,True,bioenergy > coal > gas > multi_fuel > nuclear > oil,False
+operating,ssp126,100,drop_ipsl-cm6a-lr,0.9322229932916953,0.0,0.0,0.0,0.0,0.5735639176153645,bioenergy > oil > coal > gas > multi_fuel > nuclear,True,bioenergy > coal > gas > multi_fuel > nuclear > oil,True
+operating,ssp126,100,drop_mpi-esm1-2-hr,0.9322229932916953,0.0,0.0,0.0,0.0,0.5735639176153645,bioenergy > oil > coal > gas > multi_fuel > nuclear,True,bioenergy > coal > gas > multi_fuel > nuclear > oil,True
+operating,ssp126,100,drop_mri-esm2-0,0.0124334952579227,0.0,0.0,0.0,0.0,0.5735639176153645,oil > bioenergy > coal > gas > multi_fuel > nuclear,True,bioenergy > coal > gas > multi_fuel > nuclear > oil,True
+operating,ssp126,100,drop_ukesm1-0-ll,0.0124334952579227,0.0,0.0,0.0,0.0,0.0,bioenergy > coal > gas > multi_fuel > nuclear > oil,True,bioenergy > coal > gas > multi_fuel > nuclear > oil,False
+operating,ssp126,100,drop_ukesm1-0-ll+ipsl-cm6a-lr,0.0248669905158454,0.0,0.0,0.0,0.0,0.0,bioenergy > coal > gas > multi_fuel > nuclear > oil,True,bioenergy > coal > gas > multi_fuel > nuclear > oil,False
+operating,ssp370,10,all5,84.57783946333565,48.21488154821488,79.04588144413727,85.76352465158098,0.0,67.12653167637089,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,10,drop_gfdl-esm4,89.2178464029609,59.809809809809806,79.31701292893153,85.76352465158098,50.0,67.12653167637089,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,True
+operating,ssp370,10,drop_ipsl-cm6a-lr,84.34941013185288,30.11344678011345,76.48245649699138,85.76352465158098,0.0,62.61949248283653,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,10,drop_mpi-esm1-2-hr,89.44627573444367,59.809809809809806,79.31701292893153,85.76352465158098,50.0,67.12653167637089,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,True
+operating,ssp370,10,drop_mri-esm2-0,89.44627573444367,41.70837504170837,76.75358798178564,85.76352465158098,50.0,62.61949248283653,bioenergy > multi_fuel > gas > oil > nuclear > coal,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,True
+operating,ssp370,10,drop_ukesm1-0-ll,84.34941013185288,30.11344678011345,76.48245649699138,85.76352465158098,0.0,62.61949248283653,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,10,drop_ukesm1-0-ll+ipsl-cm6a-lr,84.1209808003701,12.012012012012011,73.9190315498455,85.76352465158098,0.0,58.11245328930217,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,20,all5,69.53157529493406,48.21488154821488,70.24414538949424,62.82032069533942,0.0,42.143912401147126,gas > bioenergy > multi_fuel > coal > oil > nuclear,False,gas > bioenergy > multi_fuel > coal > oil > nuclear,False
+operating,ssp370,20,drop_gfdl-esm4,72.97305112190607,48.21488154821488,73.90200642380876,64.96328487936461,0.0,42.143912401147126,gas > bioenergy > multi_fuel > coal > oil > nuclear,False,gas > bioenergy > multi_fuel > coal > oil > nuclear,False
+operating,ssp370,20,drop_ipsl-cm6a-lr,67.73739301411055,30.11344678011345,62.22200764351928,62.82032069533942,0.0,38.42878248022942,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,gas > bioenergy > multi_fuel > coal > oil > nuclear,True
+operating,ssp370,20,drop_mpi-esm1-2-hr,72.97305112190607,48.21488154821488,73.90200642380876,64.96328487936461,0.0,42.143912401147126,gas > bioenergy > multi_fuel > coal > oil > nuclear,False,gas > bioenergy > multi_fuel > coal > oil > nuclear,False
+operating,ssp370,20,drop_mri-esm2-0,71.17886884108256,30.11344678011345,65.8798686778338,64.96328487936461,0.0,38.42878248022942,bioenergy > gas > multi_fuel > oil > coal > nuclear,True,gas > bioenergy > multi_fuel > coal > oil > nuclear,True
+operating,ssp370,20,drop_ukesm1-0-ll,67.73739301411055,30.11344678011345,62.22200764351928,62.82032069533942,0.0,38.42878248022942,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,gas > bioenergy > multi_fuel > coal > oil > nuclear,True
+operating,ssp370,20,drop_ukesm1-0-ll+ipsl-cm6a-lr,65.94321073328706,12.012012012012011,54.19986989754432,62.82032069533942,0.0,34.71365255931172,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,gas > bioenergy > multi_fuel > coal > oil > nuclear,True
+operating,ssp370,30,all5,61.670714781401806,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp370,30,drop_gfdl-esm4,65.31343974092066,30.11344678011345,34.26065213855911,62.82032069533942,0.0,25.89293473537846,bioenergy > multi_fuel > gas > coal > oil > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp370,30,drop_ipsl-cm6a-lr,58.618436271108024,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp370,30,drop_mpi-esm1-2-hr,65.31343974092066,30.11344678011345,34.26065213855911,62.82032069533942,0.0,25.89293473537846,bioenergy > multi_fuel > gas > coal > oil > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp370,30,drop_mri-esm2-0,62.26116123062687,30.11344678011345,34.26065213855911,62.82032069533942,0.0,25.89293473537846,multi_fuel > bioenergy > gas > coal > oil > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp370,30,drop_ukesm1-0-ll,58.618436271108024,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp370,30,drop_ukesm1-0-ll+ipsl-cm6a-lr,55.56615776081424,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp370,40,all5,49.71894517696044,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp370,40,drop_gfdl-esm4,55.64683090446449,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp370,40,drop_ipsl-cm6a-lr,47.85074022669442,12.012012012012011,23.776223776223773,62.82032069533942,0.0,21.960545754757973,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp370,40,drop_mpi-esm1-2-hr,55.64683090446449,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp370,40,drop_mri-esm2-0,53.77862595419847,12.012012012012011,23.776223776223773,62.82032069533942,0.0,21.960545754757973,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp370,40,drop_ukesm1-0-ll,47.85074022669442,12.012012012012011,23.776223776223773,62.82032069533942,0.0,21.960545754757973,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp370,40,drop_ukesm1-0-ll+ipsl-cm6a-lr,45.9825352764284,12.012012012012011,23.776223776223773,62.82032069533942,0.0,19.853132875640917,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp370,50,all5,44.53504510756418,12.012012012012011,23.776223776223773,49.55791997602278,0.0,19.853132875640917,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,50,drop_gfdl-esm4,47.514746703678,12.012012012012011,23.776223776223773,56.189120335681096,0.0,21.960545754757973,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,50,drop_ipsl-cm6a-lr,42.79927133934767,6.006006006006006,23.776223776223773,49.55791997602278,0.0,19.853132875640917,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,50,drop_mpi-esm1-2-hr,47.514746703678,12.012012012012011,23.776223776223773,56.189120335681096,0.0,21.960545754757973,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,50,drop_mri-esm2-0,45.77897293546148,6.006006006006006,23.776223776223773,56.189120335681096,0.0,21.960545754757973,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,50,drop_ukesm1-0-ll,42.79927133934767,6.006006006006006,23.776223776223773,49.55791997602278,0.0,19.853132875640917,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,50,drop_ukesm1-0-ll+ipsl-cm6a-lr,41.06349757113115,0.0,23.776223776223773,49.55791997602278,0.0,19.853132875640917,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,60,all5,33.44668054591719,12.012012012012011,23.776223776223773,49.55791997602278,0.0,16.898409663682973,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,60,drop_gfdl-esm4,38.081771917649775,12.012012012012011,21.359672304439744,56.189120335681096,0.0,20.483184148779003,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,60,drop_ipsl-cm6a-lr,31.416840157298175,6.006006006006006,21.359672304439744,49.55791997602278,0.0,14.991961414790994,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,60,drop_mpi-esm1-2-hr,38.081771917649775,12.012012012012011,23.776223776223773,56.189120335681096,0.0,20.483184148779003,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,60,drop_mri-esm2-0,36.05193152903077,6.006006006006006,23.776223776223773,56.189120335681096,0.0,18.576735899887023,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,60,drop_ukesm1-0-ll,31.416840157298175,6.006006006006006,21.359672304439744,49.55791997602278,0.0,14.991961414790994,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,60,drop_ukesm1-0-ll+ipsl-cm6a-lr,29.38699976867916,0.0,18.943120832655715,49.55791997602278,0.0,13.085513165899016,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp370,80,all5,15.40712468193384,0.0,23.776223776223773,49.55791997602278,0.0,16.898409663682973,multi_fuel > gas > oil > bioenergy > coal > nuclear,False,multi_fuel > gas > oil > bioenergy > coal > nuclear,False
+operating,ssp370,80,drop_gfdl-esm4,18.058061531343974,0.0,19.255671653927465,43.720965083170995,0.0,16.898409663682973,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,multi_fuel > gas > oil > bioenergy > coal > nuclear,True
+operating,ssp370,80,drop_ipsl-cm6a-lr,15.020818875780705,0.0,19.255671653927465,43.720965083170995,0.0,14.991961414790994,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,multi_fuel > gas > oil > bioenergy > coal > nuclear,True
+operating,ssp370,80,drop_mpi-esm1-2-hr,17.671755725190838,0.0,23.776223776223773,49.55791997602278,0.0,16.898409663682973,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,multi_fuel > gas > oil > bioenergy > coal > nuclear,True
+operating,ssp370,80,drop_mri-esm2-0,18.058061531343974,0.0,23.776223776223773,49.55791997602278,0.0,14.991961414790994,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,multi_fuel > gas > oil > bioenergy > coal > nuclear,True
+operating,ssp370,80,drop_ukesm1-0-ll,15.020818875780705,0.0,19.255671653927465,43.720965083170995,0.0,14.991961414790994,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,multi_fuel > gas > oil > bioenergy > coal > nuclear,True
+operating,ssp370,80,drop_ukesm1-0-ll+ipsl-cm6a-lr,14.634513069627571,0.0,14.73511953163116,37.8840101903192,0.0,13.085513165899016,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,multi_fuel > gas > oil > bioenergy > coal > nuclear,True
+operating,ssp370,100,all5,5.2619708535739065,0.0,10.48442836233534,49.55791997602278,0.0,13.085513165899016,multi_fuel > oil > gas > bioenergy > coal > nuclear,False,multi_fuel > oil > gas > bioenergy > coal > nuclear,False
+operating,ssp370,100,drop_gfdl-esm4,5.562687948184131,0.0,12.609773946983248,24.77895998801139,0.0,8.798991917962978,multi_fuel > gas > oil > bioenergy > coal > nuclear,False,multi_fuel > oil > gas > bioenergy > coal > nuclear,True
+operating,ssp370,100,drop_ipsl-cm6a-lr,4.84472588480222,0.0,6.9447267848430645,24.77895998801139,0.0,8.798991917962978,multi_fuel > oil > gas > bioenergy > coal > nuclear,False,multi_fuel > oil > gas > bioenergy > coal > nuclear,False
+operating,ssp370,100,drop_mpi-esm1-2-hr,5.979932916955818,0.0,16.149475524475523,49.55791997602278,0.0,13.085513165899016,multi_fuel > gas > oil > bioenergy > coal > nuclear,False,multi_fuel > oil > gas > bioenergy > coal > nuclear,True
+operating,ssp370,100,drop_mri-esm2-0,5.979932916955818,0.0,16.149475524475523,49.55791997602278,0.0,13.085513165899016,multi_fuel > gas > oil > bioenergy > coal > nuclear,False,multi_fuel > oil > gas > bioenergy > coal > nuclear,True
+operating,ssp370,100,drop_ukesm1-0-ll,4.84472588480222,0.0,6.9447267848430645,24.77895998801139,0.0,8.798991917962978,multi_fuel > oil > gas > bioenergy > coal > nuclear,False,multi_fuel > oil > gas > bioenergy > coal > nuclear,False
+operating,ssp370,100,drop_ukesm1-0-ll+ipsl-cm6a-lr,4.427480916030534,0.0,3.4050252073507887,0.0,0.0,4.51247067002694,oil > bioenergy > gas > coal > multi_fuel > nuclear,True,multi_fuel > oil > gas > bioenergy > coal > nuclear,True
+operating,ssp585,10,all5,91.6383298635207,48.21488154821488,79.84072613433078,85.76352465158098,0.0,89.54766663769878,bioenergy > oil > multi_fuel > gas > coal > nuclear,True,bioenergy > oil > multi_fuel > gas > coal > nuclear,False
+operating,ssp585,10,drop_gfdl-esm4,93.04389312977098,59.809809809809806,84.95385428524963,85.76352465158098,50.0,93.27257321630313,oil > bioenergy > multi_fuel > gas > coal > nuclear,True,bioenergy > oil > multi_fuel > gas > coal > nuclear,True
+operating,ssp585,10,drop_ipsl-cm6a-lr,90.14081656257228,48.21488154821488,79.71443527402829,85.76352465158098,0.0,82.06200573563918,bioenergy > multi_fuel > oil > gas > coal > nuclear,True,bioenergy > oil > multi_fuel > gas > coal > nuclear,True
+operating,ssp585,10,drop_mpi-esm1-2-hr,94.54140643071939,59.809809809809806,84.95385428524963,85.76352465158098,50.0,93.27257321630313,bioenergy > oil > multi_fuel > gas > coal > nuclear,True,bioenergy > oil > multi_fuel > gas > coal > nuclear,False
+operating,ssp585,10,drop_mri-esm2-0,94.54140643071939,59.809809809809806,84.82756342494714,85.76352465158098,50.0,78.33709915703483,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,bioenergy > oil > multi_fuel > gas > coal > nuclear,True
+operating,ssp585,10,drop_ukesm1-0-ll,90.14081656257228,48.21488154821488,79.71443527402829,85.76352465158098,0.0,78.33709915703483,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,bioenergy > oil > multi_fuel > gas > coal > nuclear,True
+operating,ssp585,10,drop_ukesm1-0-ll+ipsl-cm6a-lr,88.64330326162387,48.21488154821488,79.5881444137258,85.76352465158098,0.0,67.12653167637089,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,bioenergy > oil > multi_fuel > gas > coal > nuclear,True
+operating,ssp585,20,all5,81.49375433726577,48.21488154821488,73.36711253862416,67.10624906338978,0.0,65.56443903710785,bioenergy > gas > multi_fuel > oil > coal > nuclear,True,bioenergy > gas > multi_fuel > oil > coal > nuclear,False
+operating,ssp585,20,drop_gfdl-esm4,82.00266018968308,48.21488154821488,76.01744186046511,67.10624906338978,0.0,70.31154949161379,bioenergy > gas > oil > multi_fuel > coal > nuclear,True,bioenergy > gas > multi_fuel > oil > coal > nuclear,True
+operating,ssp585,20,drop_ipsl-cm6a-lr,78.88705759888964,30.11344678011345,67.44897544316147,64.96328487936461,0.0,66.58555661771095,bioenergy > gas > oil > multi_fuel > coal > nuclear,True,bioenergy > gas > multi_fuel > oil > coal > nuclear,True
+operating,ssp585,20,drop_mpi-esm1-2-hr,84.60935692805921,48.21488154821488,76.01744186046511,67.10624906338978,0.0,70.31154949161379,bioenergy > gas > oil > multi_fuel > coal > nuclear,True,bioenergy > gas > multi_fuel > oil > coal > nuclear,True
+operating,ssp585,20,drop_mri-esm2-0,84.60935692805921,30.11344678011345,70.09930476500243,64.96328487936461,0.0,61.838446163205006,bioenergy > gas > multi_fuel > oil > coal > nuclear,True,bioenergy > gas > multi_fuel > oil > coal > nuclear,False
+operating,ssp585,20,drop_ukesm1-0-ll,78.88705759888964,30.11344678011345,67.44897544316147,64.96328487936461,0.0,61.838446163205006,bioenergy > gas > multi_fuel > oil > coal > nuclear,True,bioenergy > gas > multi_fuel > oil > coal > nuclear,False
+operating,ssp585,20,drop_ukesm1-0-ll+ipsl-cm6a-lr,76.28036086051353,12.012012012012011,61.5308383476988,62.82032069533942,0.0,58.11245328930217,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,bioenergy > gas > multi_fuel > oil > coal > nuclear,True
+operating,ssp585,30,all5,68.72773536895674,48.21488154821488,41.49251910879817,62.82032069533942,0.0,34.71365255931172,bioenergy > multi_fuel > coal > gas > oil > nuclear,True,bioenergy > multi_fuel > coal > gas > oil > nuclear,False
+operating,ssp585,30,drop_gfdl-esm4,73.50884802220679,48.21488154821488,54.200124003903056,64.96328487936461,0.0,48.23802902581037,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,bioenergy > multi_fuel > coal > gas > oil > nuclear,True
+operating,ssp585,30,drop_ipsl-cm6a-lr,65.93916261855193,30.11344678011345,40.42527240201658,62.82032069533942,0.0,33.11679847049622,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,bioenergy > multi_fuel > coal > gas > oil > nuclear,True
+operating,ssp585,30,drop_mpi-esm1-2-hr,73.50884802220679,48.21488154821488,54.200124003903056,64.96328487936461,0.0,46.64117493699487,bioenergy > multi_fuel > gas > coal > oil > nuclear,True,bioenergy > multi_fuel > coal > gas > oil > nuclear,True
+operating,ssp585,30,drop_mri-esm2-0,70.720275271802,30.11344678011345,53.13287729712147,64.96328487936461,0.0,48.23802902581037,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,bioenergy > multi_fuel > coal > gas > oil > nuclear,True
+operating,ssp585,30,drop_ukesm1-0-ll,65.93916261855193,30.11344678011345,40.42527240201658,62.82032069533942,0.0,33.11679847049622,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,bioenergy > multi_fuel > coal > gas > oil > nuclear,True
+operating,ssp585,30,drop_ukesm1-0-ll+ipsl-cm6a-lr,63.15058986814712,12.012012012012011,39.35802569523499,62.82032069533942,0.0,31.519944381680716,bioenergy > multi_fuel > gas > oil > coal > nuclear,True,bioenergy > multi_fuel > coal > gas > oil > nuclear,True
+operating,ssp585,40,all5,59.011681702521386,12.012012012012011,24.0608228980322,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,40,drop_gfdl-esm4,64.61427249595188,30.11344678011345,33.37382094649537,64.96328487936461,0.0,25.89293473537846,multi_fuel > bioenergy > gas > coal > oil > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp585,40,drop_ipsl-cm6a-lr,58.78527642840619,12.012012012012011,23.918523337127986,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,40,drop_mpi-esm1-2-hr,64.61427249595188,30.11344678011345,33.23152138559115,64.96328487936461,0.0,25.89293473537846,multi_fuel > bioenergy > gas > coal > oil > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp585,40,drop_mri-esm2-0,64.38786722183669,30.11344678011345,33.37382094649537,64.96328487936461,0.0,25.89293473537846,multi_fuel > bioenergy > gas > coal > oil > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp585,40,drop_ukesm1-0-ll,58.78527642840619,12.012012012012011,23.918523337127986,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,40,drop_ukesm1-0-ll+ipsl-cm6a-lr,58.55887115429099,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,50,all5,56.12479759426324,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,50,drop_gfdl-esm4,61.245951885264866,12.012012012012011,23.918523337127986,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,50,drop_ipsl-cm6a-lr,53.34056210964607,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,50,drop_mpi-esm1-2-hr,61.245951885264866,12.012012012012011,23.918523337127986,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,50,drop_mri-esm2-0,58.4617164006477,12.012012012012011,23.918523337127986,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,50,drop_ukesm1-0-ll,53.34056210964607,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,50,drop_ukesm1-0-ll+ipsl-cm6a-lr,50.55632662502891,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,60,all5,48.89891279204256,12.012012012012011,23.776223776223773,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,60,drop_gfdl-esm4,53.97611612306268,12.012012012012011,23.918523337127986,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,60,drop_ipsl-cm6a-lr,47.00988896599583,12.012012012012011,23.776223776223773,62.82032069533942,0.0,21.960545754757973,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp585,60,drop_mpi-esm1-2-hr,53.97611612306268,12.012012012012011,23.918523337127986,62.82032069533942,0.0,24.06795863387503,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,False
+operating,ssp585,60,drop_mri-esm2-0,52.08709229701596,12.012012012012011,23.918523337127986,62.82032069533942,0.0,21.960545754757973,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp585,60,drop_ukesm1-0-ll,47.00988896599583,12.012012012012011,23.776223776223773,62.82032069533942,0.0,21.960545754757973,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp585,60,drop_ukesm1-0-ll+ipsl-cm6a-lr,45.1208651399491,12.012012012012011,23.776223776223773,62.82032069533942,0.0,19.853132875640917,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > oil > gas > coal > nuclear,True
+operating,ssp585,80,all5,32.64746703678001,12.012012012012011,23.776223776223773,49.55791997602278,0.0,16.898409663682973,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp585,80,drop_gfdl-esm4,36.65336571825121,12.012012012012011,21.359672304439744,56.189120335681096,0.0,20.483184148779003,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp585,80,drop_ipsl-cm6a-lr,32.195523941707144,6.006006006006006,21.359672304439744,49.55791997602278,0.0,14.991961414790994,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp585,80,drop_mpi-esm1-2-hr,36.65336571825121,12.012012012012011,23.776223776223773,56.189120335681096,0.0,20.483184148779003,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp585,80,drop_mri-esm2-0,36.201422623178345,6.006006006006006,23.776223776223773,56.189120335681096,0.0,18.576735899887023,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp585,80,drop_ukesm1-0-ll,32.195523941707144,6.006006006006006,21.359672304439744,49.55791997602278,0.0,14.991961414790994,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp585,80,drop_ukesm1-0-ll+ipsl-cm6a-lr,31.743580846634284,0.0,18.943120832655715,49.55791997602278,0.0,13.085513165899016,multi_fuel > bioenergy > gas > oil > coal > nuclear,True,multi_fuel > bioenergy > gas > oil > coal > nuclear,False
+operating,ssp585,100,all5,16.72912329400879,0.0,23.776223776223773,49.55791997602278,0.0,16.898409663682973,multi_fuel > gas > oil > bioenergy > coal > nuclear,False,multi_fuel > gas > oil > bioenergy > coal > nuclear,False
+operating,ssp585,100,drop_gfdl-esm4,20.941764978024516,6.006006006006006,18.11117661408359,49.55791997602278,0.0,18.375771269661946,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > gas > oil > bioenergy > coal > nuclear,True
+operating,ssp585,100,drop_ipsl-cm6a-lr,15.700034698126302,0.0,18.11117661408359,49.55791997602278,0.0,14.991961414790994,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,multi_fuel > gas > oil > bioenergy > coal > nuclear,True
+operating,ssp585,100,drop_mpi-esm1-2-hr,19.912676382142028,6.006006006006006,23.776223776223773,49.55791997602278,0.0,18.375771269661946,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,multi_fuel > gas > oil > bioenergy > coal > nuclear,True
+operating,ssp585,100,drop_mri-esm2-0,20.941764978024516,6.006006006006006,23.776223776223773,49.55791997602278,0.0,16.469323020769966,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,multi_fuel > gas > oil > bioenergy > coal > nuclear,True
+operating,ssp585,100,drop_ukesm1-0-ll,15.700034698126302,0.0,18.11117661408359,49.55791997602278,0.0,14.991961414790994,multi_fuel > gas > bioenergy > oil > coal > nuclear,False,multi_fuel > gas > oil > bioenergy > coal > nuclear,True
+operating,ssp585,100,drop_ukesm1-0-ll+ipsl-cm6a-lr,14.670946102243812,0.0,12.446129451943404,49.55791997602278,0.0,13.085513165899016,multi_fuel > bioenergy > oil > gas > coal > nuclear,True,multi_fuel > gas > oil > bioenergy > coal > nuclear,True
+planned_adv,ssp126,10,all5,82.13200379867047,,65.0875286552145,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,10,drop_gfdl-esm4,82.41927825261159,,65.0875286552145,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,10,drop_ipsl-cm6a-lr,82.13200379867047,,60.62178094018874,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,10,drop_mpi-esm1-2-hr,82.41927825261159,,65.0875286552145,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,10,drop_mri-esm2-0,82.41927825261159,,60.62178094018874,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,10,drop_ukesm1-0-ll,82.13200379867047,,60.62178094018874,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,10,drop_ukesm1-0-ll+ipsl-cm6a-lr,82.13200379867047,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,20,all5,76.90883190883193,,46.85239215219267,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,20,drop_gfdl-esm4,77.50712250712252,,51.504212688677825,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,20,drop_ipsl-cm6a-lr,74.65337132003799,,45.739676679865426,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,20,drop_mpi-esm1-2-hr,77.50712250712252,,51.504212688677825,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,20,drop_mri-esm2-0,75.2516619183286,,41.087856143380264,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,20,drop_ukesm1-0-ll,74.65337132003799,,41.087856143380264,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,20,drop_ukesm1-0-ll+ipsl-cm6a-lr,72.39791073124407,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,30,all5,62.42640075973409,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,30,drop_gfdl-esm4,64.8005698005698,,41.087856143380264,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,30,drop_ipsl-cm6a-lr,57.376543209876544,,41.087856143380264,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,30,drop_mpi-esm1-2-hr,64.8005698005698,,41.087856143380264,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,30,drop_mri-esm2-0,55.002374169040834,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,30,drop_ukesm1-0-ll,55.002374169040834,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,30,drop_ukesm1-0-ll+ipsl-cm6a-lr,47.57834757834758,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,40,all5,55.028490028490026,,22.87132692250439,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,40,drop_gfdl-esm4,55.97340930674264,,19.622867605466077,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,40,drop_ipsl-cm6a-lr,46.016144349477685,,29.097323528536123,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,40,drop_mpi-esm1-2-hr,55.97340930674264,,29.097323528536123,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,40,drop_mri-esm2-0,45.07122507122507,,25.84886421149781,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,40,drop_ukesm1-0-ll,45.07122507122507,,19.622867605466077,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,40,drop_ukesm1-0-ll+ipsl-cm6a-lr,35.11396011396012,,22.87132692250439,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,50,all5,37.43114909781577,,16.37440828842776,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,50,drop_gfdl-esm4,39.21177587844255,,16.37440828842776,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,50,drop_ipsl-cm6a-lr,25.413105413105413,,25.84886421149781,,0.0,,gas > bioenergy > nuclear,False,bioenergy > gas > nuclear,True
+planned_adv,ssp126,50,drop_mpi-esm1-2-hr,39.21177587844255,,25.84886421149781,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,50,drop_mri-esm2-0,23.632478632478637,,25.84886421149781,,0.0,,gas > bioenergy > nuclear,False,bioenergy > gas > nuclear,True
+planned_adv,ssp126,50,drop_ukesm1-0-ll,23.632478632478637,,16.37440828842776,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,50,drop_ukesm1-0-ll+ipsl-cm6a-lr,9.833808167141502,,16.37440828842776,,0.0,,gas > bioenergy > nuclear,False,bioenergy > gas > nuclear,True
+planned_adv,ssp126,60,all5,9.02184235517569,,16.37440828842776,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp126,60,drop_gfdl-esm4,24.085944919278255,,8.18720414421388,,0.0,,bioenergy > gas > nuclear,True,gas > bioenergy > nuclear,True
+planned_adv,ssp126,60,drop_ipsl-cm6a-lr,23.924501424501425,,25.84886421149781,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp126,60,drop_mpi-esm1-2-hr,24.085944919278255,,25.84886421149781,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp126,60,drop_mri-esm2-0,8.860398860398861,,17.66166006728393,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp126,60,drop_ukesm1-0-ll,8.860398860398861,,8.18720414421388,,0.0,,bioenergy > gas > nuclear,True,gas > bioenergy > nuclear,True
+planned_adv,ssp126,60,drop_ukesm1-0-ll+ipsl-cm6a-lr,8.698955365622034,,16.37440828842776,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp126,80,all5,4.9667616334283,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,80,drop_gfdl-esm4,4.800569800569801,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,80,drop_ipsl-cm6a-lr,5.930674264007598,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,80,drop_mpi-esm1-2-hr,5.930674264007598,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,80,drop_mri-esm2-0,3.836657169990503,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,80,drop_ukesm1-0-ll,3.836657169990503,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,80,drop_ukesm1-0-ll+ipsl-cm6a-lr,4.9667616334283,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,100,all5,0.4510921177587844,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,100,drop_gfdl-esm4,1.1585944919278253,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,100,drop_ipsl-cm6a-lr,1.3841405508072175,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,100,drop_mpi-esm1-2-hr,1.3841405508072175,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,100,drop_mri-esm2-0,0.2255460588793922,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,100,drop_ukesm1-0-ll,0.2255460588793922,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp126,100,drop_ukesm1-0-ll+ipsl-cm6a-lr,0.4510921177587844,,0.0,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,10,all5,90.50332383665716,,78.98270267051711,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,10,drop_gfdl-esm4,89.29962013295346,,78.98270267051711,,50.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,10,drop_ipsl-cm6a-lr,89.29962013295346,,78.98270267051711,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,10,drop_mpi-esm1-2-hr,90.50332383665716,,78.98270267051711,,50.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,10,drop_mri-esm2-0,90.50332383665716,,78.98270267051711,,50.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,10,drop_ukesm1-0-ll,89.29962013295346,,78.98270267051711,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,10,drop_ukesm1-0-ll+ipsl-cm6a-lr,88.09591642924977,,78.98270267051711,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,20,all5,82.13200379867047,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,20,drop_gfdl-esm4,83.01282051282053,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,20,drop_ipsl-cm6a-lr,80.94491927825261,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,20,drop_mpi-esm1-2-hr,83.01282051282053,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,20,drop_mri-esm2-0,81.82573599240266,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,20,drop_ukesm1-0-ll,80.94491927825261,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,20,drop_ukesm1-0-ll+ipsl-cm6a-lr,79.75783475783476,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,30,all5,76.90883190883193,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,30,drop_gfdl-esm4,79.80769230769232,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,30,drop_ipsl-cm6a-lr,76.315289648623,,45.739676679865426,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,30,drop_mpi-esm1-2-hr,79.80769230769232,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,30,drop_mri-esm2-0,79.21415004748339,,45.739676679865426,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,30,drop_ukesm1-0-ll,76.315289648623,,45.739676679865426,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,30,drop_ukesm1-0-ll+ipsl-cm6a-lr,75.72174738841406,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,40,all5,72.86324786324786,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,40,drop_gfdl-esm4,72.04178537511872,,45.739676679865426,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,40,drop_ipsl-cm6a-lr,70.01899335232669,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,40,drop_mpi-esm1-2-hr,74.8860398860399,,45.739676679865426,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,40,drop_mri-esm2-0,74.8860398860399,,45.739676679865426,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,40,drop_ukesm1-0-ll,70.01899335232669,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,40,drop_ukesm1-0-ll+ipsl-cm6a-lr,67.17473884140551,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,50,all5,64.31623931623933,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,50,drop_gfdl-esm4,67.59734093067428,,41.087856143380264,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,50,drop_ipsl-cm6a-lr,63.79392212725547,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,50,drop_mpi-esm1-2-hr,68.11965811965814,,41.087856143380264,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,50,drop_mri-esm2-0,68.11965811965814,,41.087856143380264,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,50,drop_ukesm1-0-ll,63.79392212725547,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,50,drop_ukesm1-0-ll+ipsl-cm6a-lr,63.27160493827161,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,60,all5,57.383665716999054,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,60,drop_gfdl-esm4,60.137701804368476,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,60,drop_ipsl-cm6a-lr,48.96723646723647,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,60,drop_mpi-esm1-2-hr,60.137701804368476,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,60,drop_mri-esm2-0,51.72127255460589,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,60,drop_ukesm1-0-ll,48.96723646723647,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,60,drop_ukesm1-0-ll+ipsl-cm6a-lr,40.55080721747388,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,80,all5,35.78347578347579,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,80,drop_gfdl-esm4,37.186609686609685,,25.84886421149781,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,80,drop_ipsl-cm6a-lr,34.93827160493827,,25.84886421149781,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,80,drop_mpi-esm1-2-hr,37.186609686609685,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,80,drop_mri-esm2-0,36.34140550807217,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,80,drop_ukesm1-0-ll,34.93827160493827,,25.84886421149781,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,80,drop_ukesm1-0-ll+ipsl-cm6a-lr,34.09306742640076,,16.37440828842776,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp370,100,all5,9.164292497625832,,35.32332013456786,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp370,100,drop_gfdl-esm4,8.732193732193732,,25.84886421149781,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp370,100,drop_ipsl-cm6a-lr,7.967711301044635,,25.84886421149781,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp370,100,drop_mpi-esm1-2-hr,9.92877492877493,,35.32332013456786,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp370,100,drop_mri-esm2-0,9.92877492877493,,35.32332013456786,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp370,100,drop_ukesm1-0-ll,7.967711301044635,,25.84886421149781,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp370,100,drop_ukesm1-0-ll+ipsl-cm6a-lr,6.771130104463438,,16.37440828842776,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp585,10,all5,90.50332383665716,,78.98270267051711,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,10,drop_gfdl-esm4,93.58974358974358,,83.0018756140403,,50.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,10,drop_ipsl-cm6a-lr,90.50332383665716,,78.98270267051711,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,10,drop_mpi-esm1-2-hr,93.58974358974358,,83.0018756140403,,50.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,10,drop_mri-esm2-0,93.58974358974358,,83.0018756140403,,50.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,10,drop_ukesm1-0-ll,90.50332383665716,,78.98270267051711,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,10,drop_ukesm1-0-ll+ipsl-cm6a-lr,90.50332383665716,,78.98270267051711,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,20,all5,86.50522317188984,,65.0875286552145,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,20,drop_gfdl-esm4,87.09876543209877,,65.0875286552145,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,20,drop_ipsl-cm6a-lr,86.50522317188984,,60.62178094018874,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,20,drop_mpi-esm1-2-hr,87.09876543209877,,65.0875286552145,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,20,drop_mri-esm2-0,87.09876543209877,,60.62178094018874,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,20,drop_ukesm1-0-ll,86.50522317188984,,60.62178094018874,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,20,drop_ukesm1-0-ll+ipsl-cm6a-lr,86.50522317188984,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,30,all5,79.75783475783476,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,30,drop_gfdl-esm4,81.82573599240266,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,30,drop_ipsl-cm6a-lr,79.75783475783476,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,30,drop_mpi-esm1-2-hr,81.82573599240266,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,30,drop_mri-esm2-0,81.82573599240266,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,30,drop_ukesm1-0-ll,79.75783475783476,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,30,drop_ukesm1-0-ll+ipsl-cm6a-lr,79.75783475783476,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,40,all5,77.38366571699906,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,40,drop_gfdl-esm4,79.75783475783476,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,40,drop_ipsl-cm6a-lr,77.1462488129155,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,40,drop_mpi-esm1-2-hr,79.5204178537512,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,40,drop_mri-esm2-0,79.75783475783476,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,40,drop_ukesm1-0-ll,77.1462488129155,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,40,drop_ukesm1-0-ll+ipsl-cm6a-lr,76.90883190883193,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,50,all5,75.71225071225071,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,50,drop_gfdl-esm4,78.9221272554606,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,50,drop_ipsl-cm6a-lr,74.28774928774928,,45.739676679865426,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,50,drop_mpi-esm1-2-hr,77.49762583095917,,56.156033225162986,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,50,drop_mri-esm2-0,78.9221272554606,,45.739676679865426,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,50,drop_ukesm1-0-ll,74.28774928774928,,45.739676679865426,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,50,drop_ukesm1-0-ll+ipsl-cm6a-lr,72.86324786324786,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,60,all5,71.43874643874643,,46.85239215219267,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,60,drop_gfdl-esm4,74.17378917378917,,51.504212688677825,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,60,drop_ipsl-cm6a-lr,71.43874643874643,,41.087856143380264,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,60,drop_mpi-esm1-2-hr,74.17378917378917,,51.504212688677825,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,60,drop_mri-esm2-0,74.17378917378917,,45.739676679865426,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,60,drop_ukesm1-0-ll,71.43874643874643,,41.087856143380264,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,60,drop_ukesm1-0-ll+ipsl-cm6a-lr,71.43874643874643,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,80,all5,57.383665716999054,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,80,drop_gfdl-esm4,59.85754985754986,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,80,drop_ipsl-cm6a-lr,52.44539411206078,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,80,drop_mpi-esm1-2-hr,59.85754985754986,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,80,drop_mri-esm2-0,54.91927825261159,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,80,drop_ukesm1-0-ll,52.44539411206078,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,80,drop_ukesm1-0-ll+ipsl-cm6a-lr,47.50712250712251,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,bioenergy > gas > nuclear,False
+planned_adv,ssp585,100,all5,34.59639126305793,,35.32332013456786,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp585,100,drop_gfdl-esm4,45.23504273504274,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,gas > bioenergy > nuclear,True
+planned_adv,ssp585,100,drop_ipsl-cm6a-lr,34.344729344729345,,35.32332013456786,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp585,100,drop_mpi-esm1-2-hr,45.23504273504274,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,gas > bioenergy > nuclear,True
+planned_adv,ssp585,100,drop_mri-esm2-0,44.98338081671415,,35.32332013456786,,0.0,,bioenergy > gas > nuclear,True,gas > bioenergy > nuclear,True
+planned_adv,ssp585,100,drop_ukesm1-0-ll,34.344729344729345,,35.32332013456786,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_adv,ssp585,100,drop_ukesm1-0-ll+ipsl-cm6a-lr,34.09306742640076,,35.32332013456786,,0.0,,gas > bioenergy > nuclear,False,gas > bioenergy > nuclear,False
+planned_all,ssp126,10,all5,82.13200379867047,,58.83448551676855,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,10,drop_gfdl-esm4,82.41927825261159,,61.23407415871564,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,10,drop_ipsl-cm6a-lr,82.13200379867047,,53.088042049934295,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,10,drop_mpi-esm1-2-hr,82.41927825261159,,61.23407415871564,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,10,drop_mri-esm2-0,82.41927825261159,,55.48763069188139,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,10,drop_ukesm1-0-ll,82.13200379867047,,53.088042049934295,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,10,drop_ukesm1-0-ll+ipsl-cm6a-lr,82.13200379867047,,47.34159858310004,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,20,all5,76.90883190883193,,41.60543906758842,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,20,drop_gfdl-esm4,77.50712250712252,,43.03376564017597,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,20,drop_ipsl-cm6a-lr,74.65337132003799,,31.42295606467463,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,20,drop_mpi-esm1-2-hr,77.50712250712252,,43.03376564017597,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,20,drop_mri-esm2-0,75.2516619183286,,29.99462949208707,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,20,drop_ukesm1-0-ll,74.65337132003799,,29.99462949208707,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,20,drop_ukesm1-0-ll+ipsl-cm6a-lr,72.39791073124407,,18.383819916585725,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,30,all5,62.42640075973409,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,30,drop_gfdl-esm4,64.8005698005698,,19.975775581328914,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,30,drop_ipsl-cm6a-lr,57.376543209876544,,19.975775581328914,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,30,drop_mpi-esm1-2-hr,64.8005698005698,,19.975775581328914,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,30,drop_mri-esm2-0,55.002374169040834,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,30,drop_ukesm1-0-ll,55.002374169040834,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,30,drop_ukesm1-0-ll+ipsl-cm6a-lr,47.57834757834758,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,40,all5,55.028490028490026,,12.238587670685028,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,40,drop_gfdl-esm4,55.97340930674264,,12.440038850482773,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,40,drop_ipsl-cm6a-lr,46.016144349477685,,14.833799920013712,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,40,drop_mpi-esm1-2-hr,55.97340930674264,,14.833799920013712,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,40,drop_mri-esm2-0,45.07122507122507,,9.84482660115409,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,40,drop_ukesm1-0-ll,45.07122507122507,,9.84482660115409,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,40,drop_ukesm1-0-ll+ipsl-cm6a-lr,35.11396011396012,,12.238587670685028,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,50,all5,37.43114909781577,,5.990744443809632,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,50,drop_gfdl-esm4,39.21177587844255,,5.990744443809632,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,50,drop_ipsl-cm6a-lr,25.413105413105413,,9.11466605724733,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,50,drop_mpi-esm1-2-hr,39.21177587844255,,9.11466605724733,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,50,drop_mri-esm2-0,23.632478632478637,,9.11466605724733,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,50,drop_ukesm1-0-ll,23.632478632478637,,5.990744443809632,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,50,drop_ukesm1-0-ll+ipsl-cm6a-lr,9.833808167141502,,5.990744443809632,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,60,all5,9.02184235517569,,5.990744443809632,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,60,drop_gfdl-esm4,24.085944919278255,,2.995372221904816,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,60,drop_ipsl-cm6a-lr,23.924501424501425,,9.11466605724733,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,60,drop_mpi-esm1-2-hr,24.085944919278255,,9.11466605724733,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,60,drop_mri-esm2-0,8.860398860398861,,6.119293835342514,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,60,drop_ukesm1-0-ll,8.860398860398861,,2.995372221904816,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,60,drop_ukesm1-0-ll+ipsl-cm6a-lr,8.698955365622034,,5.990744443809632,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,80,all5,4.9667616334283,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,80,drop_gfdl-esm4,4.800569800569801,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,80,drop_ipsl-cm6a-lr,5.930674264007598,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,80,drop_mpi-esm1-2-hr,5.930674264007598,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,80,drop_mri-esm2-0,3.836657169990503,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,80,drop_ukesm1-0-ll,3.836657169990503,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,80,drop_ukesm1-0-ll+ipsl-cm6a-lr,4.9667616334283,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,100,all5,0.4510921177587844,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,100,drop_gfdl-esm4,1.1585944919278253,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,100,drop_ipsl-cm6a-lr,1.3841405508072175,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,100,drop_mpi-esm1-2-hr,1.3841405508072175,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,100,drop_mri-esm2-0,0.2255460588793922,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,100,drop_ukesm1-0-ll,0.2255460588793922,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp126,100,drop_ukesm1-0-ll+ipsl-cm6a-lr,0.4510921177587844,,0.0,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,10,all5,90.50332383665716,,82.38679083585671,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp370,10,drop_gfdl-esm4,89.29962013295346,,82.38679083585671,100.0,50.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp370,10,drop_ipsl-cm6a-lr,89.29962013295346,,72.7438724790036,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp370,10,drop_mpi-esm1-2-hr,90.50332383665716,,82.38679083585671,100.0,50.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp370,10,drop_mri-esm2-0,90.50332383665716,,72.7438724790036,50.0,50.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp370,10,drop_ukesm1-0-ll,89.29962013295346,,72.7438724790036,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp370,10,drop_ukesm1-0-ll+ipsl-cm6a-lr,88.09591642924977,,63.10095412215048,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp370,20,all5,82.13200379867047,,70.57875792721248,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp370,20,drop_gfdl-esm4,83.01282051282053,,72.97834656915957,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp370,20,drop_ipsl-cm6a-lr,80.94491927825261,,59.680054847740394,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp370,20,drop_mpi-esm1-2-hr,83.01282051282053,,72.97834656915957,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp370,20,drop_mri-esm2-0,81.82573599240266,,62.079643489687484,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp370,20,drop_ukesm1-0-ll,80.94491927825261,,59.680054847740394,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp370,20,drop_ukesm1-0-ll+ipsl-cm6a-lr,79.75783475783476,,48.7813517682683,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp370,30,all5,76.90883190883193,,38.593383991315775,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,30,drop_gfdl-esm4,79.80769230769232,,50.21082100211393,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,30,drop_ipsl-cm6a-lr,76.315289648623,,34.538079186425186,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,30,drop_mpi-esm1-2-hr,79.80769230769232,,50.21082100211393,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,30,drop_mri-esm2-0,79.21415004748339,,46.155516197223335,50.0,0.0,,bioenergy > multi_fuel > gas > nuclear,True,bioenergy > gas > multi_fuel > nuclear,True
+planned_all,ssp370,30,drop_ukesm1-0-ll,76.315289648623,,34.538079186425186,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,30,drop_ukesm1-0-ll+ipsl-cm6a-lr,75.72174738841406,,30.482774381534597,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,40,all5,72.86324786324786,,22.71267782665829,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,40,drop_gfdl-esm4,72.04178537511872,,29.7960349654345,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,40,drop_ipsl-cm6a-lr,70.01899335232669,,22.71267782665829,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,40,drop_mpi-esm1-2-hr,74.8860398860399,,29.7960349654345,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,40,drop_mri-esm2-0,74.8860398860399,,29.7960349654345,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,40,drop_ukesm1-0-ll,70.01899335232669,,22.71267782665829,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,40,drop_ukesm1-0-ll+ipsl-cm6a-lr,67.17473884140551,,22.71267782665829,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,50,all5,64.31623931623933,,22.71267782665829,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,50,drop_gfdl-esm4,67.59734093067428,,24.482660115408788,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,50,drop_ipsl-cm6a-lr,63.79392212725547,,20.548248871622008,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,50,drop_mpi-esm1-2-hr,68.11965811965814,,24.482660115408788,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,50,drop_mri-esm2-0,68.11965811965814,,22.318231160372505,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,50,drop_ukesm1-0-ll,63.79392212725547,,20.548248871622008,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,50,drop_ukesm1-0-ll+ipsl-cm6a-lr,63.27160493827161,,18.383819916585725,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,60,all5,57.383665716999054,,18.383819916585725,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,60,drop_gfdl-esm4,60.137701804368476,,20.548248871622008,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,60,drop_ipsl-cm6a-lr,48.96723646723647,,16.041364337542134,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,60,drop_mpi-esm1-2-hr,60.137701804368476,,18.205793292578416,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,60,drop_mri-esm2-0,51.72127255460589,,20.548248871622008,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,60,drop_ukesm1-0-ll,48.96723646723647,,16.041364337542134,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,60,drop_ukesm1-0-ll+ipsl-cm6a-lr,40.55080721747388,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,80,all5,35.78347578347579,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,80,drop_gfdl-esm4,37.186609686609685,,10.574987145060845,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,80,drop_ipsl-cm6a-lr,34.93827160493827,,10.574987145060845,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,80,drop_mpi-esm1-2-hr,37.186609686609685,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,80,drop_mri-esm2-0,36.34140550807217,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,80,drop_ukesm1-0-ll,34.93827160493827,,10.574987145060845,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,80,drop_ukesm1-0-ll+ipsl-cm6a-lr,34.09306742640076,,7.451065531623151,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp370,100,all5,9.164292497625832,,13.698908758498542,0.0,0.0,,gas > bioenergy > multi_fuel > nuclear,False,gas > bioenergy > multi_fuel > nuclear,False
+planned_all,ssp370,100,drop_gfdl-esm4,8.732193732193732,,10.574987145060845,0.0,0.0,,gas > bioenergy > multi_fuel > nuclear,False,gas > bioenergy > multi_fuel > nuclear,False
+planned_all,ssp370,100,drop_ipsl-cm6a-lr,7.967711301044635,,10.574987145060845,0.0,0.0,,gas > bioenergy > multi_fuel > nuclear,False,gas > bioenergy > multi_fuel > nuclear,False
+planned_all,ssp370,100,drop_mpi-esm1-2-hr,9.92877492877493,,13.698908758498542,0.0,0.0,,gas > bioenergy > multi_fuel > nuclear,False,gas > bioenergy > multi_fuel > nuclear,False
+planned_all,ssp370,100,drop_mri-esm2-0,9.92877492877493,,13.698908758498542,0.0,0.0,,gas > bioenergy > multi_fuel > nuclear,False,gas > bioenergy > multi_fuel > nuclear,False
+planned_all,ssp370,100,drop_ukesm1-0-ll,7.967711301044635,,10.574987145060845,0.0,0.0,,gas > bioenergy > multi_fuel > nuclear,False,gas > bioenergy > multi_fuel > nuclear,False
+planned_all,ssp370,100,drop_ukesm1-0-ll+ipsl-cm6a-lr,6.771130104463438,,7.451065531623151,0.0,0.0,,gas > bioenergy > multi_fuel > nuclear,False,gas > bioenergy > multi_fuel > nuclear,False
+planned_all,ssp585,10,all5,90.50332383665716,,85.26629720619323,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,10,drop_gfdl-esm4,93.58974358974358,,88.6817117065646,100.0,50.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,10,drop_ipsl-cm6a-lr,90.50332383665716,,83.82654402102497,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,10,drop_mpi-esm1-2-hr,93.58974358974358,,90.12146489173286,100.0,50.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,10,drop_mri-esm2-0,93.58974358974358,,90.12146489173286,100.0,50.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,10,drop_ukesm1-0-ll,90.50332383665716,,83.82654402102497,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,10,drop_ukesm1-0-ll+ipsl-cm6a-lr,90.50332383665716,,82.38679083585671,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,20,all5,86.50522317188984,,73.32114494658059,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,20,drop_gfdl-esm4,87.09876543209877,,75.72073358852768,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,20,drop_ipsl-cm6a-lr,86.50522317188984,,61.05124835742444,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp585,20,drop_mpi-esm1-2-hr,87.09876543209877,,75.72073358852768,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,20,drop_mri-esm2-0,87.09876543209877,,63.450836999371546,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp585,20,drop_ukesm1-0-ll,86.50522317188984,,61.05124835742444,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp585,20,drop_ukesm1-0-ll+ipsl-cm6a-lr,86.50522317188984,,48.7813517682683,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp585,30,all5,79.75783475783476,,61.82825801291208,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,30,drop_gfdl-esm4,81.82573599240266,,64.9477232474433,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,30,drop_ipsl-cm6a-lr,79.75783475783476,,53.156601725418504,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp585,30,drop_mpi-esm1-2-hr,81.82573599240266,,64.9477232474433,100.0,0.0,,multi_fuel > bioenergy > gas > nuclear,True,multi_fuel > bioenergy > gas > nuclear,False
+planned_all,ssp585,30,drop_mri-esm2-0,81.82573599240266,,56.27606695994973,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp585,30,drop_ukesm1-0-ll,79.75783475783476,,53.156601725418504,50.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp585,30,drop_ukesm1-0-ll+ipsl-cm6a-lr,79.75783475783476,,44.48494543792493,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,multi_fuel > bioenergy > gas > nuclear,True
+planned_all,ssp585,40,all5,77.38366571699906,,29.1092955493344,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,40,drop_gfdl-esm4,79.75783475783476,,45.46877678112324,50.0,0.0,,bioenergy > multi_fuel > gas > nuclear,True,bioenergy > gas > multi_fuel > nuclear,True
+planned_all,ssp585,40,drop_ipsl-cm6a-lr,77.1462488129155,,26.94486659429812,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,40,drop_mpi-esm1-2-hr,79.5204178537512,,45.46877678112324,50.0,0.0,,bioenergy > multi_fuel > gas > nuclear,True,bioenergy > gas > multi_fuel > nuclear,True
+planned_all,ssp585,40,drop_mri-esm2-0,79.75783475783476,,43.30434782608696,50.0,0.0,,bioenergy > multi_fuel > gas > nuclear,True,bioenergy > gas > multi_fuel > nuclear,True
+planned_all,ssp585,40,drop_ukesm1-0-ll,77.1462488129155,,26.94486659429812,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,40,drop_ukesm1-0-ll+ipsl-cm6a-lr,76.90883190883193,,24.78043763926184,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,50,all5,75.71225071225071,,29.1092955493344,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,50,drop_gfdl-esm4,78.9221272554606,,33.85133977032509,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,50,drop_ipsl-cm6a-lr,74.28774928774928,,25.910986687996346,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,50,drop_mpi-esm1-2-hr,77.49762583095917,,33.85133977032509,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,50,drop_mri-esm2-0,78.9221272554606,,30.653030908987034,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,50,drop_ukesm1-0-ll,74.28774928774928,,25.910986687996346,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,50,drop_ukesm1-0-ll+ipsl-cm6a-lr,72.86324786324786,,22.71267782665829,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,60,all5,71.43874643874643,,26.252642404159285,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,60,drop_gfdl-esm4,74.17378917378917,,27.680968976746843,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,60,drop_ipsl-cm6a-lr,71.43874643874643,,24.482660115408788,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,60,drop_mpi-esm1-2-hr,74.17378917378917,,27.680968976746843,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,60,drop_mri-esm2-0,74.17378917378917,,25.910986687996346,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,60,drop_ukesm1-0-ll,71.43874643874643,,24.482660115408788,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,60,drop_ukesm1-0-ll+ipsl-cm6a-lr,71.43874643874643,,22.71267782665829,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,80,all5,57.383665716999054,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,80,drop_gfdl-esm4,59.85754985754986,,15.863337713534822,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,80,drop_ipsl-cm6a-lr,52.44539411206078,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,80,drop_mpi-esm1-2-hr,59.85754985754986,,15.863337713534822,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,80,drop_mri-esm2-0,54.91927825261159,,15.863337713534822,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,80,drop_ukesm1-0-ll,52.44539411206078,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,80,drop_ukesm1-0-ll+ipsl-cm6a-lr,47.50712250712251,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,100,all5,34.59639126305793,,13.698908758498542,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,100,drop_gfdl-esm4,45.23504273504274,,15.133177169628064,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,100,drop_ipsl-cm6a-lr,34.344729344729345,,12.968748214591784,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,100,drop_mpi-esm1-2-hr,45.23504273504274,,15.863337713534822,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,100,drop_mri-esm2-0,44.98338081671415,,15.863337713534822,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,100,drop_ukesm1-0-ll,34.344729344729345,,12.968748214591784,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_all,ssp585,100,drop_ukesm1-0-ll+ipsl-cm6a-lr,34.09306742640076,,12.238587670685028,0.0,0.0,,bioenergy > gas > multi_fuel > nuclear,True,bioenergy > gas > multi_fuel > nuclear,False
+planned_early,ssp126,10,all5,,,56.06376909098703,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,10,drop_gfdl-esm4,,,59.52661277822298,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,10,drop_ipsl-cm6a-lr,,,49.7498507679268,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,10,drop_mpi-esm1-2-hr,,,59.52661277822298,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,10,drop_mri-esm2-0,,,53.21269445516276,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,10,drop_ukesm1-0-ll,,,49.7498507679268,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,10,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,43.43593244486657,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,20,all5,,,39.280520020183424,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,20,drop_gfdl-esm4,,,39.280520020183424,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,20,drop_ipsl-cm6a-lr,,,25.079233161510324,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,20,drop_mpi-esm1-2-hr,,,39.280520020183424,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,20,drop_mri-esm2-0,,,25.079233161510324,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,20,drop_ukesm1-0-ll,,,25.079233161510324,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,20,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,10.877946302837222,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,30,all5,,,6.760790056032107,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,30,drop_gfdl-esm4,,,11.942853185321498,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,30,drop_ipsl-cm6a-lr,,,11.942853185321498,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,30,drop_mpi-esm1-2-hr,,,10.621036280708001,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,30,drop_mri-esm2-0,,,5.438973151418611,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,30,drop_ukesm1-0-ll,,,5.438973151418611,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,30,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,6.760790056032107,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,40,all5,,,3.497142329471438,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,40,drop_gfdl-esm4,,,9.257335457210793,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,40,drop_ipsl-cm6a-lr,,,8.513648551047261,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,40,drop_mpi-esm1-2-hr,,,9.257335457210793,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,40,drop_mri-esm2-0,,,2.753455423307906,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,40,drop_ukesm1-0-ll,,,2.753455423307906,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,40,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,2.0097685171443738,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,50,all5,,,1.3897545998106977,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,50,drop_gfdl-esm4,,,1.3897545998106977,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,50,drop_ipsl-cm6a-lr,,,1.6997615584775358,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,50,drop_mpi-esm1-2-hr,,,1.6997615584775358,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,50,drop_mri-esm2-0,,,1.6997615584775358,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,50,drop_ukesm1-0-ll,,,1.3897545998106977,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,50,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,1.3897545998106977,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,60,all5,,,1.3897545998106977,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,60,drop_gfdl-esm4,,,0.6948772999053489,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,60,drop_ipsl-cm6a-lr,,,1.6997615584775358,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,60,drop_mpi-esm1-2-hr,,,1.6997615584775358,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,60,drop_mri-esm2-0,,,1.0048842585721869,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,60,drop_ukesm1-0-ll,,,0.6948772999053489,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,60,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,1.3897545998106977,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,80,all5,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,80,drop_gfdl-esm4,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,80,drop_ipsl-cm6a-lr,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,80,drop_mpi-esm1-2-hr,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,80,drop_mri-esm2-0,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,80,drop_ukesm1-0-ll,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,80,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,100,all5,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,100,drop_gfdl-esm4,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,100,drop_ipsl-cm6a-lr,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,100,drop_mpi-esm1-2-hr,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,100,drop_mri-esm2-0,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,100,drop_ukesm1-0-ll,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp126,100,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,0.0,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,10,all5,,,83.89513849725773,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp370,10,drop_gfdl-esm4,,,83.89513849725773,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp370,10,drop_ipsl-cm6a-lr,,,69.97945379412238,50.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp370,10,drop_mpi-esm1-2-hr,,,83.89513849725773,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp370,10,drop_mri-esm2-0,,,69.97945379412238,50.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp370,10,drop_ukesm1-0-ll,,,69.97945379412238,50.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp370,10,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,56.06376909098703,0.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp370,20,all5,,,76.96945112278584,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp370,20,drop_gfdl-esm4,,,80.43229481002179,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp370,20,drop_ipsl-cm6a-lr,,,61.241544889997,50.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp370,20,drop_mpi-esm1-2-hr,,,80.43229481002179,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp370,20,drop_mri-esm2-0,,,64.70438857723295,50.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp370,20,drop_ukesm1-0-ll,,,61.241544889997,50.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp370,20,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,45.51363865720816,0.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp370,30,all5,,,30.81139374511492,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,30,drop_gfdl-esm4,,,47.57650411089014,50.0,,,multi_fuel > gas,False,gas > multi_fuel,True
+planned_early,ssp370,30,drop_ipsl-cm6a-lr,,,29.574663856816365,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,30,drop_mpi-esm1-2-hr,,,47.57650411089014,50.0,,,multi_fuel > gas,False,gas > multi_fuel,True
+planned_early,ssp370,30,drop_mri-esm2-0,,,46.339774222591586,50.0,,,multi_fuel > gas,False,gas > multi_fuel,True
+planned_early,ssp370,30,drop_ukesm1-0-ll,,,29.574663856816365,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,30,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,28.33793396851781,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,40,all5,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,40,drop_gfdl-esm4,,,22.73142514156435,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,40,drop_ipsl-cm6a-lr,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,40,drop_mpi-esm1-2-hr,,,22.73142514156435,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,40,drop_mri-esm2-0,,,22.73142514156435,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,40,drop_ukesm1-0-ll,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,40,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,50,all5,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,50,drop_gfdl-esm4,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,50,drop_ipsl-cm6a-lr,,,14.001431308724055,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,50,drop_mpi-esm1-2-hr,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,50,drop_mri-esm2-0,,,14.001431308724055,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,50,drop_ukesm1-0-ll,,,14.001431308724055,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,50,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,10.877946302837222,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,60,all5,,,10.877946302837222,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,60,drop_gfdl-esm4,,,14.001431308724055,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,60,drop_ipsl-cm6a-lr,,,10.311029322041165,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,60,drop_mpi-esm1-2-hr,,,13.434514327927998,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,60,drop_mri-esm2-0,,,14.001431308724055,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,60,drop_ukesm1-0-ll,,,10.311029322041165,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,60,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,9.744112341245106,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,80,all5,,,4.117156246805115,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,80,drop_gfdl-esm4,,,3.8071492881382762,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,80,drop_ipsl-cm6a-lr,,,3.8071492881382762,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,80,drop_mpi-esm1-2-hr,,,4.117156246805115,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,80,drop_mri-esm2-0,,,4.117156246805115,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,80,drop_ukesm1-0-ll,,,3.8071492881382762,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,80,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,3.497142329471438,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,100,all5,,,4.117156246805115,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,100,drop_gfdl-esm4,,,3.8071492881382762,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,100,drop_ipsl-cm6a-lr,,,3.8071492881382762,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,100,drop_mpi-esm1-2-hr,,,4.117156246805115,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,100,drop_mri-esm2-0,,,4.117156246805115,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,100,drop_ukesm1-0-ll,,,3.8071492881382762,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp370,100,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,3.497142329471438,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,10,all5,,,88.05055092194088,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,10,drop_gfdl-esm4,,,91.1984407309568,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,10,drop_ipsl-cm6a-lr,,,85.97284470959931,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,10,drop_mpi-esm1-2-hr,,,93.27614694329839,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,10,drop_mri-esm2-0,,,93.27614694329839,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,10,drop_ukesm1-0-ll,,,85.97284470959931,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,10,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,83.89513849725773,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,20,all5,,,76.96945112278584,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,20,drop_gfdl-esm4,,,80.43229481002179,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,20,drop_ipsl-cm6a-lr,,,61.241544889997,50.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp585,20,drop_mpi-esm1-2-hr,,,80.43229481002179,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,20,drop_mri-esm2-0,,,64.70438857723295,50.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp585,20,drop_ukesm1-0-ll,,,61.241544889997,50.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp585,20,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,45.51363865720816,0.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp585,30,all5,,,64.34161447666537,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,30,drop_gfdl-esm4,,,68.84331127007212,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,30,drop_ipsl-cm6a-lr,,,53.888773460765975,50.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp585,30,drop_mpi-esm1-2-hr,,,68.84331127007212,100.0,,,multi_fuel > gas,False,multi_fuel > gas,False
+planned_early,ssp585,30,drop_mri-esm2-0,,,58.390470254172726,50.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp585,30,drop_ukesm1-0-ll,,,53.888773460765975,50.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp585,30,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,43.43593244486657,0.0,,,gas > multi_fuel,False,multi_fuel > gas,True
+planned_early,ssp585,40,all5,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,40,drop_gfdl-esm4,,,40.73326539563813,50.0,,,multi_fuel > gas,False,gas > multi_fuel,True
+planned_early,ssp585,40,drop_ipsl-cm6a-lr,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,40,drop_mpi-esm1-2-hr,,,40.73326539563813,50.0,,,multi_fuel > gas,False,gas > multi_fuel,True
+planned_early,ssp585,40,drop_mri-esm2-0,,,40.73326539563813,50.0,,,multi_fuel > gas,False,gas > multi_fuel,True
+planned_early,ssp585,40,drop_ukesm1-0-ll,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,40,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,50,all5,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,50,drop_gfdl-esm4,,,23.968155029862906,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,50,drop_ipsl-cm6a-lr,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,50,drop_mpi-esm1-2-hr,,,23.968155029862906,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,50,drop_mri-esm2-0,,,23.968155029862906,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,50,drop_ukesm1-0-ll,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,50,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,60,all5,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,60,drop_gfdl-esm4,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,60,drop_ipsl-cm6a-lr,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,60,drop_mpi-esm1-2-hr,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,60,drop_mri-esm2-0,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,60,drop_ukesm1-0-ll,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,60,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,17.12491631461089,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,80,all5,,,9.744112341245106,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,80,drop_gfdl-esm4,,,10.054119299911944,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,80,drop_ipsl-cm6a-lr,,,6.93063429402511,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,80,drop_mpi-esm1-2-hr,,,10.054119299911944,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,80,drop_mri-esm2-0,,,7.240641252691948,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,80,drop_ukesm1-0-ll,,,6.93063429402511,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,80,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,4.117156246805115,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,100,all5,,,4.117156246805115,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,100,drop_gfdl-esm4,,,6.9306342940251096,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,100,drop_ipsl-cm6a-lr,,,3.8071492881382762,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,100,drop_mpi-esm1-2-hr,,,7.240641252691948,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,100,drop_mri-esm2-0,,,7.240641252691948,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,100,drop_ukesm1-0-ll,,,3.8071492881382762,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False
+planned_early,ssp585,100,drop_ukesm1-0-ll+ipsl-cm6a-lr,,,3.497142329471438,0.0,,,gas > multi_fuel,False,gas > multi_fuel,False

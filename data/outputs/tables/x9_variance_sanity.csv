@@ -1,0 +1,7 @@
+item,value,detail
+g4_x1_cells,60,"60 expected; balanced: 5 GCM x 3 SSP x 4 indicators, no NaN"
+g4_x1_share_sum_minus_1,0,sum of the shares
+g4_x1_ss_sum_minus_total,0,relative difference between the sum of the sums of squares and the total
+g4_x7_cells,60,"60 expected; balanced: 5 GCM x 3 SSP x 4 water models, no NaN"
+g4_x7_share_sum_minus_1,2.22044604925e-16,sum of the shares
+g4_x7_ss_sum_minus_total,0,relative difference between the sum of the sums of squares and the total

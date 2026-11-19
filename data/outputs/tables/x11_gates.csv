@@ -1,0 +1,9 @@
+gate,item,value,threshold,status
+construction,catchment P recomputed from the pr files equals water_balance_catchment_w5e5.parquet (max abs mm),1.92005156804953e-05,0.0001,PASS
+construction,"NaN in SPEI-PM-12 and SRI-12 plant series, 2000-2019 (count)",0,0,PASS
+construction,zeros in the baseline accumulation of the observed runoff (count),0,0,PASS
+G1,"SPEI-HS and SPI-12 rho and interval equal e3_spearman.csv, 56 rows (max abs)",8.673617379884035e-17,1e-09,PASS
+G1,SE/CO lag 0 rho SPEI-HS and SPI-12 (published 0.370094 and 0.396399),0.370094 and 0.396399,0.370094 and 0.396399,PASS
+G1,"SPEI-HS and SPI-12 hit-rate table equals e3_hit_rate.csv, 56 rows (max abs)",4.440892098500626e-16,1e-09,PASS
+G2,reading rule applied to SE/CO lag 0,comparable,pre-registered in x11_reading,PASS
+G3,"rho with interval and n by region and indicator, and hit rate with the number of signal months, written",448,rows,PASS

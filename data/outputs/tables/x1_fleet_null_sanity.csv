@@ -1,0 +1,11 @@
+check,fleet,indicator,scenario,value,reference,ok
+loader reproduces the observed median share of the existing fleet null (SPEI-12),hydro,SPEI-HS,ssp126,59.803769937167715,59.80376993716772,True
+loader reproduces the observed median share of the existing fleet null (SPEI-12),hydro,SPEI-HS,ssp370,62.24069598840019,62.24069598840019,True
+loader reproduces the observed median share of the existing fleet null (SPEI-12),hydro,SPEI-HS,ssp585,72.89995166747221,72.89995166747221,True
+loader reproduces the observed median share of the existing fleet null (SPEI-12),thermal_water_dependent,SPEI-HS,ssp126,38.496144123798636,38.49614412379864,True
+loader reproduces the observed median share of the existing fleet null (SPEI-12),thermal_water_dependent,SPEI-HS,ssp370,46.048272233841885,46.04827223384186,True
+loader reproduces the observed median share of the existing fleet null (SPEI-12),thermal_water_dependent,SPEI-HS,ssp585,67.34246083174007,67.34246083174011,True
+cells per set (5 GCMs x 3 SSPs) and n_sim,hydro,SPEI-PM,all,15/5000,15/5000,True
+cells per set (5 GCMs x 3 SSPs) and n_sim,hydro,SRI-12,all,15/5000,15/5000,True
+cells per set (5 GCMs x 3 SSPs) and n_sim,thermal_water_dependent,SPEI-PM,all,15/5000,15/5000,True
+cells per set (5 GCMs x 3 SSPs) and n_sim,thermal_water_dependent,SRI-12,all,15/5000,15/5000,True

@@ -1,0 +1,5 @@
+fleet,hazard,k_cells,n_cells,k_median_ssp,n_ssp,k_keep3_median_ssp
+hydro,spei_pm,9,15,3,3,3
+hydro,sri,7,15,2,3,1
+thermal_water_dependent,spei_pm,8,15,3,3,3
+thermal_water_dependent,sri,8,15,3,3,1

@@ -1,0 +1,10 @@
+{
+  "title": "CRAEI: Climate Risk Assessment for Energy Infrastructure (Brazil)",
+  "upload_type": "software",
+  "description": "Code and aggregated outputs of the CRAEI framework: plant-level exposure of Brazilian hydropower and water-dependent thermal plants to drought and extreme heat, and their dependence, under five ISIMIP3b CMIP6 models (2041-2070). Companion to the article and its Supplementary Information.",
+  "version": "1.0.0",
+  "creators": [{"name": "Oliveira, D. S."}, {"name": "Velasquez, C. E."}],
+  "license": "MIT",
+  "keywords": ["climate risk", "power sector", "drought", "heat", "Brazil", "hydropower", "thermal power", "ISIMIP3b"],
+  "related_identifiers": [{"relation": "isSupplementTo", "identifier": "https://github.com/DougzSO/hydrotherm-compound-risk", "scheme": "url"}]
+}

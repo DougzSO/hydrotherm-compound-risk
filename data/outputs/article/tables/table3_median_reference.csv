@@ -1,0 +1,193 @@
+Group,Fleet,Scenario,Heat Class,Drought Class,GW Median,% Median,Gap (GW)
+Hydro,Operating,SSP1-2.6,Extreme,Extreme,37.446,36.2,22.875
+Hydro,Operating,SSP1-2.6,Extreme,High,11.955,11.56,22.875
+Hydro,Operating,SSP1-2.6,Extreme,Low,0.857,0.83,22.875
+Hydro,Operating,SSP1-2.6,Extreme,Medium,0.277,0.27,22.875
+Hydro,Operating,SSP1-2.6,High,Extreme,4.215,4.07,22.875
+Hydro,Operating,SSP1-2.6,High,High,2.301,2.22,22.875
+Hydro,Operating,SSP1-2.6,High,Low,0.983,0.95,22.875
+Hydro,Operating,SSP1-2.6,High,Medium,0.378,0.37,22.875
+Hydro,Operating,SSP1-2.6,Low,Extreme,0.803,0.78,22.875
+Hydro,Operating,SSP1-2.6,Low,High,2.0,1.93,22.875
+Hydro,Operating,SSP1-2.6,Low,Low,5.819,5.62,22.875
+Hydro,Operating,SSP1-2.6,Low,Medium,1.699,1.64,22.875
+Hydro,Operating,SSP1-2.6,Medium,Extreme,2.51,2.43,22.875
+Hydro,Operating,SSP1-2.6,Medium,High,3.789,3.66,22.875
+Hydro,Operating,SSP1-2.6,Medium,Low,2.948,2.85,22.875
+Hydro,Operating,SSP1-2.6,Medium,Medium,2.595,2.51,22.875
+Hydro,Operating,SSP3-7.0,Extreme,Extreme,38.426,37.14,13.862
+Hydro,Operating,SSP3-7.0,Extreme,High,4.087,3.95,13.862
+Hydro,Operating,SSP3-7.0,Extreme,Low,1.407,1.36,13.862
+Hydro,Operating,SSP3-7.0,Extreme,Medium,19.495,18.84,13.862
+Hydro,Operating,SSP3-7.0,High,Extreme,2.901,2.8,13.862
+Hydro,Operating,SSP3-7.0,High,High,4.055,3.92,13.862
+Hydro,Operating,SSP3-7.0,High,Low,3.022,2.92,13.862
+Hydro,Operating,SSP3-7.0,High,Medium,2.189,2.12,13.862
+Hydro,Operating,SSP3-7.0,Low,Extreme,0.773,0.75,13.862
+Hydro,Operating,SSP3-7.0,Low,High,3.067,2.96,13.862
+Hydro,Operating,SSP3-7.0,Low,Low,2.248,2.17,13.862
+Hydro,Operating,SSP3-7.0,Low,Medium,0.867,0.84,13.862
+Hydro,Operating,SSP3-7.0,Medium,Extreme,1.925,1.86,13.862
+Hydro,Operating,SSP3-7.0,Medium,High,0.945,0.91,13.862
+Hydro,Operating,SSP3-7.0,Medium,Low,3.341,3.23,13.862
+Hydro,Operating,SSP3-7.0,Medium,Medium,0.84,0.81,13.862
+Hydro,Operating,SSP5-8.5,Extreme,Extreme,57.362,55.45,16.497
+Hydro,Operating,SSP5-8.5,Extreme,High,2.14,2.07,16.497
+Hydro,Operating,SSP5-8.5,Extreme,Low,2.883,2.79,16.497
+Hydro,Operating,SSP5-8.5,Extreme,Medium,6.894,6.66,16.497
+Hydro,Operating,SSP5-8.5,High,Extreme,2.568,2.48,16.497
+Hydro,Operating,SSP5-8.5,High,High,2.392,2.31,16.497
+Hydro,Operating,SSP5-8.5,High,Low,1.539,1.49,16.497
+Hydro,Operating,SSP5-8.5,High,Medium,1.676,1.62,16.497
+Hydro,Operating,SSP5-8.5,Low,Extreme,0.774,0.75,16.497
+Hydro,Operating,SSP5-8.5,Low,High,0.284,0.27,16.497
+Hydro,Operating,SSP5-8.5,Low,Low,2.06,1.99,16.497
+Hydro,Operating,SSP5-8.5,Low,Medium,0.582,0.56,16.497
+Hydro,Operating,SSP5-8.5,Medium,Extreme,1.586,1.53,16.497
+Hydro,Operating,SSP5-8.5,Medium,High,2.07,2.0,16.497
+Hydro,Operating,SSP5-8.5,Medium,Low,1.852,1.79,16.497
+Hydro,Operating,SSP5-8.5,Medium,Medium,0.291,0.28,16.497
+Hydro,Planned (all stages),SSP1-2.6,Extreme,Extreme,3.286,43.1,1.376
+Hydro,Planned (all stages),SSP1-2.6,Extreme,High,0.847,11.11,1.376
+Hydro,Planned (all stages),SSP1-2.6,Extreme,Low,0.65,8.53,1.376
+Hydro,Planned (all stages),SSP1-2.6,Extreme,Medium,0.0,0.0,1.376
+Hydro,Planned (all stages),SSP1-2.6,High,Extreme,0.0,0.0,1.376
+Hydro,Planned (all stages),SSP1-2.6,High,High,0.386,5.06,1.376
+Hydro,Planned (all stages),SSP1-2.6,High,Low,0.494,6.48,1.376
+Hydro,Planned (all stages),SSP1-2.6,High,Medium,0.0,0.0,1.376
+Hydro,Planned (all stages),SSP1-2.6,Low,Extreme,0.081,1.06,1.376
+Hydro,Planned (all stages),SSP1-2.6,Low,High,0.0,0.0,1.376
+Hydro,Planned (all stages),SSP1-2.6,Low,Low,0.03,0.39,1.376
+Hydro,Planned (all stages),SSP1-2.6,Low,Medium,0.109,1.43,1.376
+Hydro,Planned (all stages),SSP1-2.6,Medium,Extreme,0.081,1.06,1.376
+Hydro,Planned (all stages),SSP1-2.6,Medium,High,0.0,0.0,1.376
+Hydro,Planned (all stages),SSP1-2.6,Medium,Low,0.284,3.73,1.376
+Hydro,Planned (all stages),SSP1-2.6,Medium,Medium,0.0,0.0,1.376
+Hydro,Planned (all stages),SSP3-7.0,Extreme,Extreme,3.733,48.96,1.109
+Hydro,Planned (all stages),SSP3-7.0,Extreme,High,0.151,1.98,1.109
+Hydro,Planned (all stages),SSP3-7.0,Extreme,Low,1.055,13.84,1.109
+Hydro,Planned (all stages),SSP3-7.0,Extreme,Medium,0.461,6.05,1.109
+Hydro,Planned (all stages),SSP3-7.0,High,Extreme,0.081,1.06,1.109
+Hydro,Planned (all stages),SSP3-7.0,High,High,0.0,0.0,1.109
+Hydro,Planned (all stages),SSP3-7.0,High,Low,0.412,5.4,1.109
+Hydro,Planned (all stages),SSP3-7.0,High,Medium,0.562,7.37,1.109
+Hydro,Planned (all stages),SSP3-7.0,Low,Extreme,0.0,0.0,1.109
+Hydro,Planned (all stages),SSP3-7.0,Low,High,0.0,0.0,1.109
+Hydro,Planned (all stages),SSP3-7.0,Low,Low,0.03,0.39,1.109
+Hydro,Planned (all stages),SSP3-7.0,Low,Medium,0.03,0.39,1.109
+Hydro,Planned (all stages),SSP3-7.0,Medium,Extreme,0.0,0.0,1.109
+Hydro,Planned (all stages),SSP3-7.0,Medium,High,0.0,0.0,1.109
+Hydro,Planned (all stages),SSP3-7.0,Medium,Low,0.0,0.0,1.109
+Hydro,Planned (all stages),SSP3-7.0,Medium,Medium,0.0,0.0,1.109
+Hydro,Planned (all stages),SSP5-8.5,Extreme,Extreme,4.83,63.35,0.491
+Hydro,Planned (all stages),SSP5-8.5,Extreme,High,1.198,15.71,0.491
+Hydro,Planned (all stages),SSP5-8.5,Extreme,Low,0.447,5.86,0.491
+Hydro,Planned (all stages),SSP5-8.5,Extreme,Medium,0.0,0.0,0.491
+Hydro,Planned (all stages),SSP5-8.5,High,Extreme,0.19,2.49,0.491
+Hydro,Planned (all stages),SSP5-8.5,High,High,0.0,0.0,0.491
+Hydro,Planned (all stages),SSP5-8.5,High,Low,0.306,4.01,0.491
+Hydro,Planned (all stages),SSP5-8.5,High,Medium,0.0,0.0,0.491
+Hydro,Planned (all stages),SSP5-8.5,Low,Extreme,0.0,0.0,0.491
+Hydro,Planned (all stages),SSP5-8.5,Low,High,0.0,0.0,0.491
+Hydro,Planned (all stages),SSP5-8.5,Low,Low,0.0,0.0,0.491
+Hydro,Planned (all stages),SSP5-8.5,Low,Medium,0.081,1.06,0.491
+Hydro,Planned (all stages),SSP5-8.5,Medium,Extreme,0.081,1.06,0.491
+Hydro,Planned (all stages),SSP5-8.5,Medium,High,0.0,0.0,0.491
+Hydro,Planned (all stages),SSP5-8.5,Medium,Low,0.0,0.0,0.491
+Hydro,Planned (all stages),SSP5-8.5,Medium,Medium,0.0,0.0,0.491
+Thermal (water-dependent),Operating,SSP1-2.6,Extreme,Extreme,2.5,6.42,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,Extreme,High,2.42,6.21,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,Extreme,Low,1.883,4.83,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,Extreme,Medium,0.371,0.95,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,High,Extreme,2.545,6.53,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,High,High,1.8,4.62,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,High,Low,0.672,1.72,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,High,Medium,0.911,2.34,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,Low,Extreme,2.903,7.45,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,Low,High,1.328,3.41,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,Low,Low,4.79,12.29,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,Low,Medium,3.95,10.14,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,Medium,Extreme,1.735,4.45,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,Medium,High,1.293,3.32,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,Medium,Low,1.444,3.71,6.362
+Thermal (water-dependent),Operating,SSP1-2.6,Medium,Medium,2.059,5.28,6.362
+Thermal (water-dependent),Operating,SSP3-7.0,Extreme,Extreme,4.031,10.35,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,Extreme,High,1.41,3.62,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,Extreme,Low,2.109,5.41,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,Extreme,Medium,1.791,4.6,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,High,Extreme,1.724,4.42,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,High,High,0.8,2.05,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,High,Low,3.054,7.84,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,High,Medium,1.38,3.54,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,Low,Extreme,2.357,6.05,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,Low,High,1.257,3.23,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,Low,Low,1.571,4.03,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,Low,Medium,1.708,4.38,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,Medium,Extreme,2.92,7.49,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,Medium,High,0.511,1.31,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,Medium,Low,2.133,5.47,8.432
+Thermal (water-dependent),Operating,SSP3-7.0,Medium,Medium,1.779,4.57,8.432
+Thermal (water-dependent),Operating,SSP5-8.5,Extreme,Extreme,10.154,26.06,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,Extreme,High,1.684,4.32,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,Extreme,Low,1.886,4.84,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,Extreme,Medium,1.153,2.96,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,High,Extreme,5.197,13.34,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,High,High,0.473,1.21,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,High,Low,1.304,3.35,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,High,Medium,0.8,2.05,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,Low,Extreme,1.613,4.14,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,Low,High,0.297,0.76,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,Low,Low,1.498,3.84,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,Low,Medium,0.944,2.42,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,Medium,Extreme,2.226,5.71,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,Medium,High,2.126,5.46,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,Medium,Low,1.188,3.05,4.957
+Thermal (water-dependent),Operating,SSP5-8.5,Medium,Medium,1.467,3.77,4.957
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,Extreme,Extreme,0.98,2.38,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,Extreme,High,0.203,0.49,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,Extreme,Low,0.057,0.14,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,Extreme,Medium,1.587,3.86,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,High,Extreme,2.499,6.07,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,High,High,1.091,2.65,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,High,Low,1.904,4.63,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,High,Medium,0.673,1.64,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,Low,Extreme,2.1,5.1,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,Low,High,1.425,3.46,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,Low,Low,6.629,16.11,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,Low,Medium,5.608,13.63,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,Medium,Extreme,3.975,9.66,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,Medium,High,0.79,1.92,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,Medium,Low,1.906,4.63,7.64
+Thermal (water-dependent),Planned (all stages),SSP1-2.6,Medium,Medium,2.085,5.07,7.64
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,Extreme,Extreme,6.668,16.2,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,Extreme,High,0.483,1.17,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,Extreme,Low,0.04,0.1,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,Extreme,Medium,1.575,3.83,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,High,Extreme,2.074,5.04,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,High,High,0.0,0.0,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,High,Low,5.968,14.5,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,High,Medium,1.599,3.89,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,Low,Extreme,3.169,7.7,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,Low,High,1.744,4.24,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,Low,Low,0.63,1.53,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,Low,Medium,1.874,4.55,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,Medium,Extreme,2.62,6.37,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,Medium,High,0.0,0.0,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,Medium,Low,6.788,16.49,4.046
+Thermal (water-dependent),Planned (all stages),SSP3-7.0,Medium,Medium,1.875,4.56,4.046
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,Extreme,Extreme,8.743,21.25,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,Extreme,High,2.304,5.6,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,Extreme,Low,0.02,0.05,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,Extreme,Medium,0.051,0.12,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,High,Extreme,5.574,13.54,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,High,High,0.21,0.51,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,High,Low,1.906,4.63,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,High,Medium,0.0,0.0,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,Low,Extreme,1.744,4.24,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,Low,High,0.68,1.65,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,Low,Low,0.954,2.32,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,Low,Medium,0.504,1.23,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,Medium,Extreme,2.306,5.6,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,Medium,High,2.205,5.36,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,Medium,Low,0.45,1.09,13.45
+Thermal (water-dependent),Planned (all stages),SSP5-8.5,Medium,Medium,0.051,0.12,13.45

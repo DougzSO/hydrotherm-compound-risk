@@ -1,0 +1,16 @@
+gate,item,value,threshold,status
+G1,"loss function tests (15 C -> 0; 25 C, a = 1 -> 10%; below 15 C -> 0; cap 100%)",10 passed,all pass,PASS
+G2,capacity water: all classes and sum of the 4 classes,39.6349 / 39.6349 GW,39.635 +- 0.0005,PASS
+G2,capacity air: all classes and sum of the 4 classes,8.2583 / 8.2583 GW,8.258 +- 0.0005,PASS
+G2,capacity total: all classes and sum of the 4 classes,47.8932 / 47.8932 GW,47.893 +- 0.0005,PASS
+G2,capacity column of x2_derate_mean.csv equals x2_capacity.csv for every scope x class,total 47.8932 GW,equal to 1e-9,PASS
+G2,capacity column of x2_incremental.csv equals x2_capacity.csv for every scope x class,total 47.8932 GW,equal to 1e-9,PASS
+G2,capacity column of x2_derate_monthly.parquet equals x2_capacity.csv for every scope x class,total 47.8932 GW,equal to 1e-9,PASS
+G3,"cap inactive (tasmax): a_high x max daily excess over all cells, days, GCMs and scenarios",0.3932 (excess 37.45 C),< 1,PASS
+G3,"cap inactive (tmean): a_high x max daily excess over all cells, days, GCMs and scenarios",0.3067 (excess 29.21 C),< 1,PASS
+G3,gas: derating(a_high) / derating(a_low) against a_high / a_low = 6.060606,max rel. deviation 1.55e-15 over 41880 rows,<= 1e-09,PASS
+G3,steam: derating(a_high) / derating(a_low) against a_high / a_low = 10.500000,max rel. deviation 4.11e-15 over 27920 rows,<= 1e-09,PASS
+G3,union: derating(a_high) / derating(a_low) against a_high / a_low = 10.500000,max rel. deviation 5.55e-16 over 27920 rows,<= 1e-09,PASS
+G3,"engine: a_low = 0, derating at the low bound is identically 0",max 0.000e+00 GW,= 0,PASS
+G4,H series spi equals the E1 series (spi) on the shared months,"6965 of 6980 months, max |diff| 0.0e+00","= 0 (shared months: 349 baseline + 348 per SSP, x 5 GCMs)",PASS
+G4,H series spei_hs equals the E1 series (spei) on the shared months,"6965 of 6980 months, max |diff| 0.0e+00","= 0 (shared months: 349 baseline + 348 per SSP, x 5 GCMs)",PASS

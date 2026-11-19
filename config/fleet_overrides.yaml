@@ -1,0 +1,61 @@
+# Fleet overrides applied on top of the raw GEM tracker (D171, applied by D172; COMANDO B18).
+# The raw GEM spreadsheet is never edited: craei.inventory.plants.apply_fleet_overrides() reads this file
+# right after load_gem() in 05_plants.py and 05b_plant_units.py and logs every change.
+# Sources: GEM Global Integrated Power Tracker 2026-08-09 (raw rows); ANEEL SIGA, downloaded 2026-11-12
+# (raw_dir/validation/aneel_siga/, sha256 in SHA256.txt and in config/sources.yaml).
+# Evidence per field: docs/baseline/FLEET_OVERRIDES_PROPOSAL.md and data/outputs/diagnostics/fleet_overrides_proposal.csv.
+# Actions: add (new GEM-shaped row), set (change fields of the row with the given GEM unit/phase ID), remove (drop that row).
+siga_date: "2026-11-12"
+gem_snapshot: "2026-08-09"
+overrides:
+  - id: capivara
+    action: add
+    source: "ANEEL SIGA, CEG UHE.PH.SP.000657-2.1 (Capivara, Escola de Engenharia Mackenzie)"
+    siga_date: "2026-11-12"
+    reason: "Omitted from the GEM tracker (nearest GEM hydro plant is Taquarucu, 67.2 km, 525 MW). SIGA: in operation since 1977-03-10, 643.0 MW fiscalised = granted."
+    row:
+      Type: hydropower
+      Country/area: Brazil
+      Plant / Project name: "Capivara hydroelectric plant"
+      Unit / Phase name: ""
+      Capacity (MW): 643.0
+      Status: operating
+      Start year: 1977
+      Technology: ""            # no technology in SIGA: reservoir by default (D11)
+      Latitude: -22.65468656
+      Longitude: -51.35708795
+      GEM unit/phase ID: "SIGA:UHE.PH.SP.000657-2.1"
+
+  - id: risoleta_neves
+    action: set
+    gem_unit_id: G100000604762
+    source: "ANEEL SIGA, CEG UHE.PH.MG.000641-6.1 (Risoleta Neves, formerly Candonga)"
+    siga_date: "2026-11-12"
+    reason: "GEM says retired (no retirement year); SIGA: in operation since 2004-09-07, 140.0 MW. Same coordinates (0.00 km). Capacity unchanged."
+    set:
+      Status: operating
+
+  - id: azulao_i
+    action: set
+    gem_unit_id: G100000410862
+    source: "ANEEL SIGA, CEG UTE.GN.AM.035071-0.1 (Azulao, unit I)"
+    siga_date: "2026-11-12"
+    reason: "GEM says construction; SIGA: in operation since 2026-08-04 (before the GEM snapshot of 2026-08-09, so the GEM was stale). Capacity kept at the GEM 360 MW by author decision (SIGA fiscalised 361.504 MW not applied)."
+    set:
+      Status: operating
+
+  - id: klabin_puma_ii_duplicate
+    action: remove
+    gem_unit_id: G100000201501
+    source: "GEM raw rows G100000201501 (Klabin Puma II) and G100000200643 (Puma II); ANEEL SIGA UTE.FL.PR.045824-4.1 lists one plant"
+    siga_date: "2026-11-12"
+    reason: "Same plant listed twice: same coordinates (-24.2443, -50.7435), 135 MW, status operating, year 2022, same owner and fuel (black liquor). SIGA has one plant (134.8 MW). Puma II (G100000200643) is kept."
+
+# Decisions NOT to apply (recorded here; author decision 2026-11-12, D171).
+not_applied:
+  - name: "Manaus I"
+    gem_unit_id: G100000410839
+    reason: "SIGA entry into operation 2026-09-01, after the GEM snapshot of 2026-08-09; the GEM is outdated, not wrong."
+  - name: "Novo Tempo Barcarena"
+    gem_unit_id: G100000406779
+    reason: "SIGA entry into operation 2026-08-26, after the GEM snapshot of 2026-08-09; the GEM is outdated, not wrong."

@@ -1,0 +1,23 @@
+item,value,detail
+hydro_capacity_gw,103.45,sum of the E1 hydro population (Itaipu b)
+h_series_max_abs_diff_spi,9.93129189996722e-17,recomputed H share against x2_h_series.csv
+h_series_max_abs_diff_spei_hs,1.1102230246251565e-16,recomputed H share against x2_h_series.csv
+h_series_max_abs_diff_spei_pm,1.1102230246251565e-16,recomputed H share against x2_h_series.csv
+h_series_max_abs_diff_sri,9.974659986866641e-17,recomputed H share against x2_h_series.csv
+h_series_nan,0.0,NaN in the H and member SRI series
+months_per_period,349.0,349 in every H series
+pairing_sum_minus_components_spi_gfdl-esm4,1.687538997430238e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spi_ipsl-cm6a-lr,1.687538997430238e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spi_mpi-esm1-2-hr,1.5987211554602254e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spi_mri-esm2-0,1.199040866595169e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spi_ukesm1-0-ll,1.9539925233402755e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spei_hs_gfdl-esm4,1.687538997430238e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spei_hs_ipsl-cm6a-lr,1.509903313490213e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spei_hs_mpi-esm1-2-hr,1.554312234475219e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spei_hs_mri-esm2-0,1.2656542480726785e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spei_hs_ukesm1-0-ll,1.7763568394002505e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spei_pm_gfdl-esm4,1.5987211554602254e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spei_pm_ipsl-cm6a-lr,1.509903313490213e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spei_pm_mpi-esm1-2-hr,1.509903313490213e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spei_pm_mri-esm2-0,1.2434497875801753e-14,"max abs over periods, rows, draws; cond, unc, diff"
+pairing_sum_minus_components_spei_pm_ukesm1-0-ll,1.4210854715202004e-14,"max abs over periods, rows, draws; cond, unc, diff"

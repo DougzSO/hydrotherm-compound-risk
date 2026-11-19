@@ -1,0 +1,5 @@
+scale,distribution,n_rows,n_series,n_failed_months
+catchment,loglogistic,908160,1120,0
+catchment,pearson3,668800,1120,0
+cell,loglogistic,1536128,1710,0
+cell,pearson3,871552,1710,0

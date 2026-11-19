@@ -1,0 +1,341 @@
+item,value,detail
+g2_x7_member|cwatm|gfdl-esm4|baseline,2.34005305556,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|gfdl-esm4|ssp126,6.48004666667,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|gfdl-esm4|ssp370,8.28871944444,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|gfdl-esm4|ssp585,8.63336444444,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|gfdl-esm4|baseline,2.402095,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|gfdl-esm4|ssp126,2.95045472222,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|gfdl-esm4|ssp370,3.81778055556,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|gfdl-esm4|ssp585,4.36149,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|gfdl-esm4|baseline,2.40891,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|gfdl-esm4|ssp126,10.8648394444,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|gfdl-esm4|ssp370,12.5644486111,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|gfdl-esm4|ssp585,12.4613594444,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|gfdl-esm4|baseline,2.40824166667,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|gfdl-esm4|ssp126,3.85355583333,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|gfdl-esm4|ssp370,5.45503916667,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|gfdl-esm4|ssp585,5.1242725,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x2|gfdl-esm4|baseline,7.14497898441,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|gfdl-esm4|ssp126,7.67724952386,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|gfdl-esm4|ssp370,7.90663141017,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|gfdl-esm4|ssp585,8.02985216668,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x7_member|cwatm|ipsl-cm6a-lr|baseline,2.30482916667,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|ipsl-cm6a-lr|ssp126,4.17874194444,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|ipsl-cm6a-lr|ssp370,4.50067444444,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|ipsl-cm6a-lr|ssp585,4.95978111111,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|ipsl-cm6a-lr|baseline,2.40578833333,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|ipsl-cm6a-lr|ssp126,2.80207583333,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|ipsl-cm6a-lr|ssp370,3.08598777778,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|ipsl-cm6a-lr|ssp585,3.54621805556,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|ipsl-cm6a-lr|baseline,2.40891,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|ipsl-cm6a-lr|ssp126,6.41456611111,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|ipsl-cm6a-lr|ssp370,7.47275083333,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|ipsl-cm6a-lr|ssp585,7.52215055556,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|ipsl-cm6a-lr|baseline,2.40891,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|ipsl-cm6a-lr|ssp126,3.59072222222,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|ipsl-cm6a-lr|ssp370,3.64644861111,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|ipsl-cm6a-lr|ssp585,3.30778388889,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x2|ipsl-cm6a-lr|baseline,7.15697449158,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|ipsl-cm6a-lr|ssp126,7.83145922777,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|ipsl-cm6a-lr|ssp370,8.19488307267,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|ipsl-cm6a-lr|ssp585,8.40350747558,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x7_member|cwatm|mpi-esm1-2-hr|baseline,2.32517444444,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|mpi-esm1-2-hr|ssp126,4.22211222222,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|mpi-esm1-2-hr|ssp370,4.05577277778,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|mpi-esm1-2-hr|ssp585,6.18029055556,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|mpi-esm1-2-hr|baseline,2.40295333333,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|mpi-esm1-2-hr|ssp126,2.67186472222,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|mpi-esm1-2-hr|ssp370,2.70183444444,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|mpi-esm1-2-hr|ssp585,4.31064305556,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|mpi-esm1-2-hr|baseline,2.40891,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|mpi-esm1-2-hr|ssp126,4.86657888889,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|mpi-esm1-2-hr|ssp370,5.32203277778,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|mpi-esm1-2-hr|ssp585,7.39844805556,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|mpi-esm1-2-hr|baseline,2.40832583333,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|mpi-esm1-2-hr|ssp126,3.66110444444,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|mpi-esm1-2-hr|ssp370,3.39332416667,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|mpi-esm1-2-hr|ssp585,4.50556027778,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x2|mpi-esm1-2-hr|baseline,7.1540103696,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|mpi-esm1-2-hr|ssp126,7.61022909433,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|mpi-esm1-2-hr|ssp370,7.86560127014,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|mpi-esm1-2-hr|ssp585,8.04489587734,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x7_member|cwatm|mri-esm2-0|baseline,2.33051583333,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|mri-esm2-0|ssp126,2.75401694444,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|mri-esm2-0|ssp370,2.40587972222,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|mri-esm2-0|ssp585,2.54753638889,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|mri-esm2-0|baseline,2.336465,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|mri-esm2-0|ssp126,1.80152111111,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|mri-esm2-0|ssp370,1.55536666667,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|mri-esm2-0|ssp585,1.50713027778,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|mri-esm2-0|baseline,2.40891,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|mri-esm2-0|ssp126,3.70807472222,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|mri-esm2-0|ssp370,3.11059166667,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|mri-esm2-0|ssp585,3.15380638889,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|mri-esm2-0|baseline,2.4074075,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|mri-esm2-0|ssp126,2.43463138889,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|mri-esm2-0|ssp370,2.22163861111,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|mri-esm2-0|ssp585,2.34100277778,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x2|mri-esm2-0|baseline,7.14503801107,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|mri-esm2-0|ssp126,7.74567193478,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|mri-esm2-0|ssp370,7.91285101678,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|mri-esm2-0|ssp585,8.04313586592,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x7_member|cwatm|ukesm1-0-ll|baseline,2.33547472222,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|ukesm1-0-ll|ssp126,5.07559222222,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|ukesm1-0-ll|ssp370,5.44639944444,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|cwatm|ukesm1-0-ll|ssp585,8.9982925,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|ukesm1-0-ll|baseline,2.40218833333,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|ukesm1-0-ll|ssp126,3.81124361111,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|ukesm1-0-ll|ssp370,4.40551361111,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|h08|ukesm1-0-ll|ssp585,5.80031555556,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|ukesm1-0-ll|baseline,2.40891,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|ukesm1-0-ll|ssp126,5.6740925,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|ukesm1-0-ll|ssp370,6.55336055556,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|miroc-integ-land|ukesm1-0-ll|ssp585,10.0073841667,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|ukesm1-0-ll|baseline,2.40841,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|ukesm1-0-ll|ssp126,4.42770972222,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|ukesm1-0-ll|ssp370,4.47315805556,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x7_member|watergap2-2e|ukesm1-0-ll|ssp585,6.93222333333,"weighted calendar means of the member (GW, 25 km, variant 0)"
+g2_x2|ukesm1-0-ll|baseline,7.17901997105,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|ukesm1-0-ll|ssp126,8.18987674201,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|ukesm1-0-ll|ssp370,8.70001259602,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g2_x2|ukesm1-0-ll|ssp585,9.09322409019,"weighted calendar means of the X2 derating (total, a high, tasmax; GW)"
+g3_events|spi|spi|gfdl-esm4|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|gfdl-esm4|ssp126,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|gfdl-esm4|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|gfdl-esm4|ssp126,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|gfdl-esm4|baseline,3.19744231092e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|gfdl-esm4|ssp126,2.13162820728e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|gfdl-esm4|baseline,1.24344978758e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|gfdl-esm4|ssp126,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|gfdl-esm4|baseline,2.48689957516e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|gfdl-esm4|ssp126,2.13162820728e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|gfdl-esm4|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|gfdl-esm4|ssp126,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|gfdl-esm4|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|gfdl-esm4|ssp126,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|gfdl-esm4|baseline,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|gfdl-esm4|ssp126,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|gfdl-esm4|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|gfdl-esm4|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|gfdl-esm4|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|gfdl-esm4|ssp370,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|gfdl-esm4|baseline,3.19744231092e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|gfdl-esm4|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|gfdl-esm4|baseline,1.24344978758e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|gfdl-esm4|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|gfdl-esm4|baseline,2.48689957516e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|gfdl-esm4|ssp370,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|gfdl-esm4|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|gfdl-esm4|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|gfdl-esm4|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|gfdl-esm4|ssp370,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|gfdl-esm4|baseline,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|gfdl-esm4|ssp370,-1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|gfdl-esm4|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|gfdl-esm4|ssp585,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|gfdl-esm4|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|gfdl-esm4|ssp585,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|gfdl-esm4|baseline,3.19744231092e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|gfdl-esm4|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|gfdl-esm4|baseline,1.24344978758e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|gfdl-esm4|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|gfdl-esm4|baseline,2.48689957516e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|gfdl-esm4|ssp585,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|gfdl-esm4|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|gfdl-esm4|ssp585,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|gfdl-esm4|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|gfdl-esm4|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|gfdl-esm4|baseline,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|gfdl-esm4|ssp585,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|ipsl-cm6a-lr|baseline,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|ipsl-cm6a-lr|ssp126,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|ipsl-cm6a-lr|baseline,2.13162820728e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|ipsl-cm6a-lr|ssp126,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|ipsl-cm6a-lr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|ipsl-cm6a-lr|ssp126,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|ipsl-cm6a-lr|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|ipsl-cm6a-lr|ssp126,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|ipsl-cm6a-lr|baseline,2.30926389122e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|ipsl-cm6a-lr|ssp126,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|ipsl-cm6a-lr|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|ipsl-cm6a-lr|ssp126,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|ipsl-cm6a-lr|baseline,1.95399252334e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|ipsl-cm6a-lr|ssp126,-7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|ipsl-cm6a-lr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|ipsl-cm6a-lr|ssp126,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|ipsl-cm6a-lr|baseline,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|ipsl-cm6a-lr|ssp370,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|ipsl-cm6a-lr|baseline,2.13162820728e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|ipsl-cm6a-lr|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|ipsl-cm6a-lr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|ipsl-cm6a-lr|ssp370,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|ipsl-cm6a-lr|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|ipsl-cm6a-lr|ssp370,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|ipsl-cm6a-lr|baseline,2.30926389122e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|ipsl-cm6a-lr|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|ipsl-cm6a-lr|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|ipsl-cm6a-lr|ssp370,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|ipsl-cm6a-lr|baseline,1.95399252334e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|ipsl-cm6a-lr|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|ipsl-cm6a-lr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|ipsl-cm6a-lr|ssp370,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|ipsl-cm6a-lr|baseline,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|ipsl-cm6a-lr|ssp585,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|ipsl-cm6a-lr|baseline,2.13162820728e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|ipsl-cm6a-lr|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|ipsl-cm6a-lr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|ipsl-cm6a-lr|ssp585,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|ipsl-cm6a-lr|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|ipsl-cm6a-lr|ssp585,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|ipsl-cm6a-lr|baseline,2.30926389122e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|ipsl-cm6a-lr|ssp585,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|ipsl-cm6a-lr|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|ipsl-cm6a-lr|ssp585,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|ipsl-cm6a-lr|baseline,1.95399252334e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|ipsl-cm6a-lr|ssp585,-1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|ipsl-cm6a-lr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|ipsl-cm6a-lr|ssp585,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|mpi-esm1-2-hr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|mpi-esm1-2-hr|ssp126,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|mpi-esm1-2-hr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|mpi-esm1-2-hr|ssp126,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|mpi-esm1-2-hr|baseline,1.95399252334e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|mpi-esm1-2-hr|ssp126,-7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|mpi-esm1-2-hr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|mpi-esm1-2-hr|ssp126,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|mpi-esm1-2-hr|baseline,2.48689957516e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|mpi-esm1-2-hr|ssp126,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|mpi-esm1-2-hr|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|mpi-esm1-2-hr|ssp126,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|mpi-esm1-2-hr|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|mpi-esm1-2-hr|ssp126,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|mpi-esm1-2-hr|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|mpi-esm1-2-hr|ssp126,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|mpi-esm1-2-hr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|mpi-esm1-2-hr|ssp370,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|mpi-esm1-2-hr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|mpi-esm1-2-hr|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|mpi-esm1-2-hr|baseline,1.95399252334e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|mpi-esm1-2-hr|ssp370,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|mpi-esm1-2-hr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|mpi-esm1-2-hr|ssp370,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|mpi-esm1-2-hr|baseline,2.48689957516e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|mpi-esm1-2-hr|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|mpi-esm1-2-hr|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|mpi-esm1-2-hr|ssp370,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|mpi-esm1-2-hr|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|mpi-esm1-2-hr|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|mpi-esm1-2-hr|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|mpi-esm1-2-hr|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|mpi-esm1-2-hr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|mpi-esm1-2-hr|ssp585,-7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|mpi-esm1-2-hr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|mpi-esm1-2-hr|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|mpi-esm1-2-hr|baseline,1.95399252334e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|mpi-esm1-2-hr|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|mpi-esm1-2-hr|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|mpi-esm1-2-hr|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|mpi-esm1-2-hr|baseline,2.48689957516e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|mpi-esm1-2-hr|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|mpi-esm1-2-hr|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|mpi-esm1-2-hr|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|mpi-esm1-2-hr|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|mpi-esm1-2-hr|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|mpi-esm1-2-hr|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|mpi-esm1-2-hr|ssp585,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|mri-esm2-0|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|mri-esm2-0|ssp126,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|mri-esm2-0|baseline,3.19744231092e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|mri-esm2-0|ssp126,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|mri-esm2-0|baseline,2.39808173319e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|mri-esm2-0|ssp126,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|mri-esm2-0|baseline,2.39808173319e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|mri-esm2-0|ssp126,2.30926389122e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|mri-esm2-0|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|mri-esm2-0|ssp126,1.06581410364e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|mri-esm2-0|baseline,8.881784197e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|mri-esm2-0|ssp126,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|mri-esm2-0|baseline,8.881784197e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|mri-esm2-0|ssp126,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|mri-esm2-0|baseline,1.59872115546e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|mri-esm2-0|ssp126,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|mri-esm2-0|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|mri-esm2-0|ssp370,1.59872115546e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|mri-esm2-0|baseline,3.19744231092e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|mri-esm2-0|ssp370,1.59872115546e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|mri-esm2-0|baseline,2.39808173319e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|mri-esm2-0|ssp370,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|mri-esm2-0|baseline,2.39808173319e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|mri-esm2-0|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|mri-esm2-0|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|mri-esm2-0|ssp370,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|mri-esm2-0|baseline,8.881784197e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|mri-esm2-0|ssp370,2.13162820728e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|mri-esm2-0|baseline,8.881784197e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|mri-esm2-0|ssp370,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|mri-esm2-0|baseline,1.59872115546e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|mri-esm2-0|ssp370,2.13162820728e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|mri-esm2-0|baseline,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|mri-esm2-0|ssp585,3.19744231092e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|mri-esm2-0|baseline,3.19744231092e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|mri-esm2-0|ssp585,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|mri-esm2-0|baseline,2.39808173319e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|mri-esm2-0|ssp585,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|mri-esm2-0|baseline,2.39808173319e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|mri-esm2-0|ssp585,3.5527136788e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|mri-esm2-0|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|mri-esm2-0|ssp585,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|mri-esm2-0|baseline,8.881784197e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|mri-esm2-0|ssp585,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|mri-esm2-0|baseline,8.881784197e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|mri-esm2-0|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|mri-esm2-0|baseline,1.59872115546e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|mri-esm2-0|ssp585,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|ukesm1-0-ll|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|ukesm1-0-ll|ssp126,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|ukesm1-0-ll|baseline,2.13162820728e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|ukesm1-0-ll|ssp126,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|ukesm1-0-ll|baseline,8.881784197e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|ukesm1-0-ll|ssp126,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|ukesm1-0-ll|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|ukesm1-0-ll|ssp126,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|ukesm1-0-ll|baseline,2.30926389122e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|ukesm1-0-ll|ssp126,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|ukesm1-0-ll|baseline,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|ukesm1-0-ll|ssp126,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|ukesm1-0-ll|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|ukesm1-0-ll|ssp126,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|ukesm1-0-ll|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|ukesm1-0-ll|ssp126,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|ukesm1-0-ll|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|ukesm1-0-ll|ssp370,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|ukesm1-0-ll|baseline,2.13162820728e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|ukesm1-0-ll|ssp370,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|ukesm1-0-ll|baseline,8.881784197e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|ukesm1-0-ll|ssp370,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|ukesm1-0-ll|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|ukesm1-0-ll|ssp370,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|ukesm1-0-ll|baseline,2.30926389122e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|ukesm1-0-ll|ssp370,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|ukesm1-0-ll|baseline,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|ukesm1-0-ll|ssp370,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|ukesm1-0-ll|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|ukesm1-0-ll|ssp370,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|ukesm1-0-ll|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|ukesm1-0-ll|ssp370,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|ukesm1-0-ll|baseline,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|spi|ukesm1-0-ll|ssp585,1.42108547152e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|ukesm1-0-ll|baseline,2.13162820728e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|spei|ukesm1-0-ll|ssp585,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|ukesm1-0-ll|baseline,8.881784197e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat|ukesm1-0-ll|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|ukesm1-0-ll|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat|ukesm1-0-ll|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|ukesm1-0-ll|baseline,2.30926389122e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|any_spei|ukesm1-0-ll|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|ukesm1-0-ll|baseline,7.1054273576e-15,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|any_spi|ukesm1-0-ll|ssp585,2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|ukesm1-0-ll|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spei|heat_cal|ukesm1-0-ll|ssp585,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|ukesm1-0-ll|baseline,0,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv
+g3_events|spi|heat_cal|ukesm1-0-ll|ssp585,-2.84217094304e-14,joint events of the calendar months minus P_HT x months of e1_hedge_metrics.csv

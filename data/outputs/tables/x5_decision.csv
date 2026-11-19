@@ -1,0 +1,2 @@
+crit_i_median_le_1pp,crit_ii_excess_lt_1pp,keep_fallback,max_abs_median_pp,max_abs_delta_excess_pp,sanity,seconds
+True,False,False,0.28653295128939504,2.0478755492614837,"{'hydro': {'rows': 1626240, 'max_abs_diff': 0.0, 'nan_mismatch': 0}, 'thermal_water_dependent': {'rows': 2475660, 'max_abs_diff': 0.0003248285877233137, 'nan_mismatch': 0}}",290

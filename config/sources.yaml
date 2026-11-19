@@ -1,0 +1,338 @@
+# Manifest of external sources acquired by code (D184 A1). Kept outside params.yaml (no phase hash depends on it).
+# Fields: group, url, filename, optional sha256 (expected hash, when known), alternatives (fallback URLs of the same
+# provider or a recognised open-data repository, each registered here with its licence, D184 A5), licence, years
+# ({ANO} in name, url and filename expands over the closed range). A source whose primary URL fails is tried on its
+# alternatives; the SOURCE.json then records `fallback_of`. Live sets are staged and compared, never adopted (A2).
+defaults:
+  block_bytes: 8388608     # 8 MiB blocks
+  concurrency: 3
+  retries: 4               # retries per URL; the wait doubles from backoff_s
+  backoff_s: 2.0
+  timeout_s: 60.0
+  max_bytes_per_s: null    # optional bandwidth limit shared by all workers
+  status_interval_s: 5.0   # status.json is rewritten at most this often
+
+sources:
+  ons_capacidade_geracao_parquet:
+    group: ons
+    url: https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/capacidade-geracao/CAPACIDADE_GERACAO.parquet
+    filename: CAPACIDADE_GERACAO.parquet
+    license: "ONS Dados Abertos; termos de uso a confirmar pelo autor (O65)"
+  ons_capacidade_geracao_csv:
+    group: ons
+    url: https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/capacidade-geracao/CAPACIDADE_GERACAO.csv
+    filename: CAPACIDADE_GERACAO.csv
+    license: "ONS Dados Abertos; termos de uso a confirmar pelo autor (O65)"
+  ons_capacidade_geracao_dicionario:
+    group: ons
+    url: https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/capacidade-geracao/DicionarioDados_Capacidade_Instalada_Geracao.pdf
+    filename: DicionarioDados_Capacidade_Instalada_Geracao.pdf
+    sha256: "2f327d123f18a9fa76dedda048511206efd4a6b3ab8ec691e97f3365251f72d2"
+    license: "ONS Dados Abertos; termos de uso a confirmar pelo autor (O65)"
+  ons_ena_diario_subsistema_{ANO}:
+    group: ons
+    years: [2000, 2019]
+    url: https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ena_subsistema_di/ENA_DIARIO_SUBSISTEMA_{ANO}.csv
+    filename: ENA_DIARIO_SUBSISTEMA_{ANO}.csv
+    license: "ONS Dados Abertos; termos de uso a confirmar pelo autor (O65)"
+
+  # EPE (X9 S2, D198): installed capacity by source as a reference for the GEM fleet validation. Public PDFs of the provider (epe.gov.br).
+  epe_ben_sintese_2026:
+    group: epe
+    url: https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-975/topico-847/BEN_S%C3%ADntese_2026_PT.pdf
+    filename: BEN_Sintese_2026_PT.pdf
+    license: "EPE, publicacao publica do provedor; termos de uso a confirmar pelo autor"
+  epe_ben_2025_relatorio:
+    group: epe
+    url: https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-885/topico-771/Relat%C3%B3rio%20Final_BEN%202025.pdf
+    filename: BEN_2025_Relatorio_Final.pdf
+    license: "EPE, publicacao publica do provedor; termos de uso a confirmar pelo autor"
+  epe_anuario_2025_factsheet:
+    group: epe
+    url: https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-160/topico-168/anuario-factsheet.pdf
+    filename: Anuario_2025_factsheet.pdf
+    license: "EPE, publicacao publica do provedor; termos de uso a confirmar pelo autor"
+
+# ISIMIP sets (D185). Catalogue: https://data.isimip.org/api/v1/ ; files and server-side cutouts: files.isimip.org.
+# Only isimip.org and its subdomains are authorised for these sets. `bbox` = west, east, south, north of the project box
+# (config/datasets.yaml, BRA); a set without bbox is downloaded whole. `requires_approval` sets never start without
+# `--approved-by-author`. A plan (`python -m craei.acquire isimip-plan <set>`) only queries the catalogue.
+  ne_10m_coastline:   # D189 H8: coast line of the X7 (distance plant to coast), staged and compared with raw/boundaries (A2)
+    group: naturalearth
+    url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_coastline.zip
+    filename: ne_10m_coastline.zip
+    sha256: "bfa04cdbcbef07ef90dfca1dabb48062eca29900a113df0f389303e255484017"
+    license: "Natural Earth, public domain (https://www.naturalearthdata.com/about/terms-of-use/)"
+
+  ne_10m_rivers_lake_centerlines:
+    group: naturalearth
+    url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines.zip
+    filename: ne_10m_rivers_lake_centerlines.zip
+    sha256: "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38"
+    license: "Natural Earth, public domain (https://www.naturalearthdata.com/about/terms-of-use/)"
+  gadm41_BRA:   # fetched on the user's side only; never redistributed (GADM licence); fetch only with an explicit command (292 MB)
+    group: gadm
+    url: https://geodata.ucdavis.edu/gadm/gadm4.1/gpkg/gadm41_BRA.gpkg
+    filename: gadm41_BRA.gpkg
+    sha256: "9c3907ad58aa20f2eb38e99d8373462eaff6b63950f7bb9bd5b1c12077cce74b"
+    license: "GADM: academic and non-commercial use; redistribution or commercial use not allowed without permission (https://gadm.org/license.html)"
+  hybas_sa_lev06_v1c:
+    group: hydrobasins
+    url: https://data.hydrosheds.org/file/hydrobasins/standard/hybas_sa_lev06_v1c.zip
+    filename: hybas_sa_lev06_v1c.zip
+    sha256: "6b1899bdbee46354a9f4729bbf916108fb31ed2facdfac449237c00d3e39e90e"
+    license: "HydroSHEDS licence agreement (https://www.hydrosheds.org/products/hydrobasins): free for scientific, educational and commercial use; terms of redistribution in the agreement"
+  hybas_as_lev06_v1c:
+    group: hydrobasins
+    url: https://data.hydrosheds.org/file/hydrobasins/standard/hybas_as_lev06_v1c.zip
+    filename: hybas_as_lev06_v1c.zip
+    sha256: "7131e675b93e4e0d1185fa597c966026c8fc25cb4616ab0622505fa3caf2ce2c"
+    license: "HydroSHEDS licence agreement (https://www.hydrosheds.org/products/hydrobasins)"
+  hybas_eu_lev06_v1c:
+    group: hydrobasins
+    url: https://data.hydrosheds.org/file/hydrobasins/standard/hybas_eu_lev06_v1c.zip
+    filename: hybas_eu_lev06_v1c.zip
+    sha256: "6a4d9bcbadacbf6e32936970f84ec77c21809948085d79d1d1d4388964d607fa"
+    license: "HydroSHEDS licence agreement (https://www.hydrosheds.org/products/hydrobasins)"
+  aqueduct40_zip:   # 261.5 MB; the zip is not kept on disk (only its CSVs); ETag of 2026-11-17 recorded in external_inputs
+    group: aqueduct
+    url: https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip
+    filename: aqueduct-4-0-water-risk-data.zip
+    license: "CC BY 4.0 (WRI Aqueduct 4.0; docs/refs/aqueduct40_data_dictionary.md)"
+
+isimip_sets:
+  b1_soc2015:   # priority 1 (B1): the same human forcing (2015soc) in the baseline and in the future
+    description: "qtot and dis monthly, ISIMIP3b, water models x 5 GCMs, historical and ssp126/370/585, 2015soc in both periods"
+    root: "{storage_root}/CRAEI_isimip"   # expanded with storage_root of config/paths.local.yaml
+    query: {simulation_round: ISIMIP3b, product: OutputData, sector: water_global, time_step: monthly}
+    models: [watergap2-2e, cwatm, h08, miroc-integ-land]
+    forcings: [gfdl-esm4, ipsl-cm6a-lr, mpi-esm1-2-hr, mri-esm2-0, ukesm1-0-ll]
+    variables: [qtot, dis]
+    scenarios: [historical, ssp126, ssp370, ssp585]
+    soc_scenario: 2015soc
+    sens_scenario: default
+    bbox: [-74.5, -34.0, -34.5, 6.0]
+    default_crop_ratio: 0.0726   # measured in B12 for watergap2-2e qtot historical (35.6 MB of 488.8 MB); estimate
+    requires_approval: true      # CWatM has no 2015soc in the historical period (D185): the set is incomplete
+  b1_hist2015soc:   # O67 (D186): only the historical 2015soc of the 3 models that have it; the SSP 2015soc files are already on disk (B12)
+    description: "qtot and dis monthly, ISIMIP3b, watergap2-2e, h08, miroc-integ-land x 5 GCMs, historical, 2015soc (30 files)"
+    root: "{storage_root}/CRAEI_isimip"   # expanded with storage_root of config/paths.local.yaml
+    query: {simulation_round: ISIMIP3b, product: OutputData, sector: water_global, time_step: monthly}
+    models: [watergap2-2e, h08, miroc-integ-land]
+    forcings: [gfdl-esm4, ipsl-cm6a-lr, mpi-esm1-2-hr, mri-esm2-0, ukesm1-0-ll]
+    variables: [qtot, dis]
+    scenarios: [historical]
+    soc_scenario: 2015soc
+    sens_scenario: default
+    bbox: [-74.5, -34.0, -34.5, 6.0]
+    default_crop_ratio: 0.0700   # mean of the B12 ratios of these 3 models (0.0674 to 0.0729); estimate
+    requires_approval: true
+  b2_w5e5:      # priority 2 (B2): never starts without the author's approval
+    description: "W5E5 v2.0 daily atmospheric variables and orography, ISIMIP3a obsclim, cut to the project box"
+    root: "{storage_root}/CRAEI_isimip"   # expanded with storage_root of config/paths.local.yaml
+    query: "W5E5v2.0 daily"
+    name_prefixes: [rsds_, rlds_, hurs_, sfcWind_, ps_, tas_, tasmax_, tasmin_, orog_, mask_]
+    bbox: [-74.5, -34.0, -34.5, 6.0]
+    default_crop_ratio: 0.0486   # measured on the 9 W5E5 cutouts of D59 (1,259 MiB of 27.1 GB global); estimate
+    requires_approval: true
+  b2_w5e5_pm:   # X11 (command 58): the three variables the Penman-Monteith needs; author's approval given on 2026-11-18
+    description: "W5E5 v2.0 daily rsds, sfcWind and hurs (ISIMIP3a obsclim), cut to the project box, for the observed SPEI-PM-12 of X11"
+    root: "/path/to/CRAEI_isimip"
+    query: "W5E5v2.0 daily"
+    name_prefixes: [rsds_, hurs_, sfcWind_]
+    bbox: [-74.5, -34.0, -34.5, 6.0]
+    default_crop_ratio: 0.0486   # measured on the 9 W5E5 cutouts of D59; estimate
+    requires_approval: true
+  # B12 extension (D200, command 45): the 228 jobs of manifest_extension_b12.json (raw_dir), rebuilt by code. Global source paths and the
+  # expected sha256 of every cutout come from the manifest; test on one file (the cutout of the server is byte-identical: h08 mri-esm2-0 ssp370 qtot).
+  b12_climate:
+    description: "rsds, sfcwind, hurs ISIMIP3b bias-adjusted, 5 GCMs x ssp126/370/585, cutout BRA (60 jobs, 180 files)"
+    family: climate
+    manifest: manifest_extension_b12.json
+    root: "{storage_root}/CRAEI_isimip"
+    bbox: [-74.5, -34.0, -34.5, 6.0]
+    requires_approval: true
+  b12_water:
+    description: "qtot and dis, ISIMIP3b water models x 5 GCMs x historical and ssp126/370/585 (160 jobs)"
+    family: water
+    manifest: manifest_extension_b12.json
+    root: "{storage_root}/CRAEI_isimip"
+    bbox: [-74.5, -34.0, -34.5, 6.0]
+    requires_approval: true
+  b12_obsclim:
+    description: "ISIMIP3a obsclim gswp3-w5e5 histsoc qtot and dis, 4 models (8 jobs)"
+    family: obsclim
+    manifest: manifest_extension_b12.json
+    root: "{storage_root}/CRAEI_isimip"
+    bbox: [-74.5, -34.0, -34.5, 6.0]
+    requires_approval: true
+  w5e5_orog_test:   # real small file for G2 and G3 (573 KB, sha512 published by the API)
+    description: "W5E5 v2.0 orography, whole file, test of the downloader"
+    root: "{storage_root}/CRAEI_isimip"   # expanded with storage_root of config/paths.local.yaml
+    query: "W5E5v2.0 daily"
+    name_prefixes: [orog_]
+
+# External inputs of the project (D200 E13, command 45; G2). One entry per external input of FINAL_AUDIT_PLAN section 2.
+# method: code (fetched by code, hashes recorded in SOURCE.json), code_with_verify (fetched by code and checked against a
+# registered sha256), manual_with_verify (obtained by the user; craei.acquire.verify checks the sha256 and fails with a
+# clear message). license_text / license_url: as published by the provider on `accessed`.
+external_inputs:
+  - id: gem_gipt
+    name: "GEM Global Integrated Power Tracker, release 2026-08-09"
+    method: manual_with_verify
+    url: "https://globalenergymonitor.org/projects/global-integrated-power-tracker/"
+    sha256: "8a5b3c361b195cbe1cb1430d42e6f557f765e528d4ccbe4574c0e0edd1c4a421"
+    stored_at: "raw/gem/gem_global_integrated_power_tracker_{20260809}.xlsx"
+    license_text: "CC BY 4.0 (Global Energy Monitor tracker data, unless otherwise noted; attribution elements are in the download file)"
+    license_url: "https://globalenergymonitor.org/projects/global-integrated-power-tracker/frequently-asked-questions/"
+    accessed: "2026-11-17"
+    redistribute_derived: "yes, with attribution (CC BY 4.0); the licence page itself returned 404 to GET, terms taken from the GEM statement found by search on 2026-11-17: confirm before release"
+    how_to_obtain: "Download the release of 2026-08-09 from the GEM page (form), keep the file name, place it in raw_dir/gem."
+  - id: aneel_siga
+    name: "ANEEL SIGA, siga-empreendimentos-geracao-diario.csv, snapshot 2026-11-12"
+    method: manual_with_verify
+    url: "https://dadosabertos.aneel.gov.br/dataset/siga-sistema-de-informacoes-de-geracao-da-aneel"
+    sha256: "616ed26379fa7c4ff8dc4a718187f85a049a1307caebf91005bf3805ea5afb2c"
+    stored_at: "raw/validation/aneel_siga/siga-empreendimentos-geracao-diario.csv"
+    license_text: "Open Data Commons Open Database License (ODbL)"
+    license_url: "http://www.opendefinition.org/licenses/odc-odbl"
+    accessed: "2026-11-17"
+    redistribute_derived: "aggregated tables and produced works with attribution; an adapted database (SIGA records used as per-plant overrides) must be shared under the ODbL (share-alike): plants.parquet mixes SIGA overrides, so release it only under ODbL terms or not at all (E4)"
+    how_to_obtain: "The live file changes daily (test of 2026-11-17: 7,813,928 bytes, sha256 e377f481..., different from the snapshot). Use the stored snapshot of 2026-11-12 (CRAEI_raw_data/raw/validation/aneel_siga, SHA256.txt)."
+  - id: natural_earth
+    name: "Natural Earth 10m coastline and rivers"
+    method: code_with_verify
+    source_keys: [ne_10m_coastline, ne_10m_rivers_lake_centerlines]
+    url: "https://naciscdn.org/naturalearth/10m/physical/"
+    sha256: {ne_10m_coastline: "bfa04cdbcbef07ef90dfca1dabb48062eca29900a113df0f389303e255484017", ne_10m_rivers_lake_centerlines: "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38"}
+    license_text: "Public domain; no attribution required"
+    license_url: "https://www.naturalearthdata.com/about/terms-of-use/"
+    accessed: "2026-11-17"
+    redistribute_derived: "yes"
+  - id: gadm41
+    name: "GADM 4.1 (BRA used; IND and PRT kept private)"
+    method: code_with_verify
+    source_keys: [gadm41_BRA]
+    url: "https://geodata.ucdavis.edu/gadm/gadm4.1/gpkg/gadm41_BRA.gpkg"
+    sha256: "9c3907ad58aa20f2eb38e99d8373462eaff6b63950f7bb9bd5b1c12077cce74b"
+    stored_at: "raw/gadm/gadm41_BRA.gpkg"
+    license_text: "Free for academic and non-commercial use; redistribution or commercial use not allowed without permission; maps for academic publications allowed"
+    license_url: "https://gadm.org/license.html"
+    accessed: "2026-11-17"
+    redistribute_derived: "no: never redistributed; the user fetches it (292,548,608 bytes); figures with GADM boundaries are academic use"
+  - id: emdat_ibtracs
+    name: "EM-DAT and IBTrACS extracts (old validation, outside the current scope)"
+    method: manual_with_verify
+    url: "https://doc.emdat.be/docs/legal/"
+    files:
+      "emdat_Brazil.csv": "0b9d14a38467b0b39100484a7b91d31c5a5204463b0a25b1e2fa3faedc53b1eb"
+      "emdat_India.csv": "64fb6612b0ad6c207e2b5dd70e440f53631c8592da50bd1e642f8cc862d6d277"
+      "emdat_Portugal.csv": "48006f4dbfcda8b693aa121736fa9d14d6e5669890c9eabc92aaa0ba9535db45"
+      "ibtracs_Brazil.csv": "cae853c0965b5523846d7fb193352458e20f2cf5a7352c51d6168b65e15eca43"
+      "ibtracs_India.csv": "640dd4f996398a800dde8591d6f124d9738eb5261599cc896fca44938d466095"
+      "ibtracs_Portugal.csv": "7cc8dc29c3d2ab4d46cb0097b9830a480b09d61e53fec89b2fadc9f20f231524"
+      "_emdat_archive_raw.xlsx": "21c210e479623144cef32c11c0a57c21094ea66f4ad0a0a248d8239f3a5e9847"
+      "_ibtracs_NA_raw.csv": "cff31db40e816f949475639fc1359699ae597abac8c0b5e4972d7edffcb7418e"
+      "_ibtracs_NI_raw.csv": "1e892624f97f5481cddf6b8e9e65be2925fa0a3336f399f5b9fd87fbb463fb78"
+      "_ibtracs_SA_raw.csv": "34ba989f7051026707d2df9ca59070b1d4a2b5acf22f8f24a489fd2dd9ffd081"
+    stored_at: "raw/emdat"
+    license_text: "EM-DAT: database licence agreement and citation policy of CRED (registration required); IBTrACS: NOAA NCEI archive, terms not read"
+    license_url: "https://doc.emdat.be/docs/legal/"
+    accessed: "2026-11-17"
+    redistribute_derived: "not established; do not redistribute (licence agreement text not read)"
+  - id: aqueduct40
+    name: "WRI Aqueduct 4.0 (baseline annual, monthly, future annual, README)"
+    method: manual_with_verify
+    url: "https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip"
+    source_keys: [aqueduct40_zip]
+    expected_bytes: 261527511
+    files:
+      "Aqueduct40_baseline_annual_y2023m07d05.csv": "fab1c0c29d98c74f0deff77eae66fda8bc78e0fde45ed13dbd6ecd4466434e23"
+      "Aqueduct40_baseline_monthly_y2023m07d05.csv": "2f6d695220f5e4ec0c5a326f1e93718af3434b693aea386b8260de72fa97abaf"
+      "Aqueduct40_future_annual_y2023m07d05.csv": "22145cec96b2088e3d54f6a12d3b2bcc885a43e69f5b7170bbf42ee9bb0653ce"
+      "Aqueduct40_README.xlsx": "b786fc0c0eb34839830b36ec3840aaa2856c00a71c1c7f7177d16ea2892aa13b"
+    stored_at: "raw/aqueduct"
+    license_text: "CC BY 4.0"
+    license_url: "https://www.wri.org/data/aqueduct-global-maps-40-data"
+    accessed: "2026-11-17"
+    redistribute_derived: "yes, with attribution (the licence page returned 403 to GET; CC BY 4.0 as recorded in docs/refs/aqueduct40_data_dictionary.md)"
+    how_to_obtain: "The zip (261,527,511 bytes, ETag 612e5aeca7f46f8a60888a39b5ed5ca6-16, 2023-08-07) is fetched by the source aqueduct40_zip; its CSVs are verified by sha256 here. Not used by any current phase."
+  - id: hydrobasins
+    name: "HydroBASINS level 6 v1c (sa, as, eu)"
+    method: code_with_verify
+    source_keys: [hybas_sa_lev06_v1c, hybas_as_lev06_v1c, hybas_eu_lev06_v1c]
+    url: "https://data.hydrosheds.org/file/hydrobasins/standard/"
+    sha256: {hybas_sa_lev06_v1c: "6b1899bdbee46354a9f4729bbf916108fb31ed2facdfac449237c00d3e39e90e", hybas_as_lev06_v1c: "7131e675b93e4e0d1185fa597c966026c8fc25cb4616ab0622505fa3caf2ce2c", hybas_eu_lev06_v1c: "6a4d9bcbadacbf6e32936970f84ec77c21809948085d79d1d1d4388964d607fa"}
+    license_text: "HydroSHEDS licence agreement: free for scientific, educational and commercial use; redistribution terms in the agreement"
+    license_url: "https://www.hydrosheds.org/products/hydrobasins"
+    accessed: "2026-11-17"
+    redistribute_derived: "agreement text not retrieved: confirm before releasing catchment weights"
+  - id: isimip3b_climate
+    name: "ISIMIP3b bias-adjusted tasmax, tasmin, pr (5 GCMs, 4 scenarios, cutout BRA)"
+    method: code
+    url: "https://data.isimip.org/api/v1/"
+    license_text: "CC BY 4.0 (per the ISIMIP catalogue; each file lists its rights)"
+    license_url: "https://www.isimip.org/gettingstarted/terms-of-use/"
+    accessed: "2026-11-17"
+    redistribute_derived: "yes, with attribution and the citation of each dataset"
+  - id: w5e5
+    name: "W5E5 v2.0 (tasmax, tasmin, pr)"
+    method: code
+    url: "https://data.isimip.org/api/v1/"
+    license_text: "CC0 1.0 (per the ISIMIP catalogue)"
+    license_url: "https://www.isimip.org/gettingstarted/terms-of-use/"
+    accessed: "2026-11-17"
+    redistribute_derived: "yes"
+  - id: isimip_b12
+    name: "ISIMIP B12 extension: rsds, sfcwind, hurs; qtot and dis (4 water models); ISIMIP3a obsclim (228 jobs)"
+    method: code_with_verify
+    source_keys: [b12_climate, b12_water, b12_obsclim]
+    url: "https://data.isimip.org/api/v1/files/"
+    license_text: "CC BY 4.0 (water outputs and bias-adjusted inputs, per the catalogue); CC0 for W5E5-based inputs"
+    license_url: "https://www.isimip.org/gettingstarted/terms-of-use/"
+    accessed: "2026-11-17"
+    redistribute_derived: "yes, with attribution"
+    how_to_obtain: "python -m craei.acquire isimip-plan b12_water (and b12_climate, b12_obsclim), then isimip-get with --approved-by-author; expected sha256 of each cutout in manifest_extension_b12.json (raw_dir). Test of 2026-11-17: h08 mri-esm2-0 ssp370 qtot cutout byte-identical (sha256 25db5093...)."
+  - id: ons_ena
+    name: "ONS ENA diaria por subsistema 2000-2019"
+    method: code
+    source_keys: ["ons_ena_diario_subsistema_{ANO}"]
+    url: "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ena_subsistema_di/"
+    license_text: "Creative Commons Attribution (CC BY), as declared in the ONS CKAN package"
+    license_url: "http://www.opendefinition.org/licenses/cc-by"
+    accessed: "2026-11-17"
+    redistribute_derived: "yes, with attribution"
+  - id: ons_capacidade
+    name: "ONS Capacidade de Geracao (parquet, csv, dictionary)"
+    method: code
+    source_keys: [ons_capacidade_geracao_parquet, ons_capacidade_geracao_csv, ons_capacidade_geracao_dicionario]
+    url: "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/capacidade-geracao/"
+    license_text: "Creative Commons Attribution (CC BY), as declared in the ONS CKAN package capacidade-geracao"
+    license_url: "http://www.opendefinition.org/licenses/cc-by"
+    accessed: "2026-11-17"
+    redistribute_derived: "yes, with attribution"
+  - id: dgeg_ren
+    name: "DGEG (PT) monthly electricity and REN (PT)"
+    method: not_ported
+    license_text: "not registered"
+    accessed: "2026-11-17"
+    redistribute_derived: "n/a: Portugal stays in the private repository (E6); no code, no acquisition"
+  - id: epe
+    name: "EPE BEN 2025 and 2026 and Anuario 2025 fact sheet (PDFs)"
+    method: code
+    source_keys: [epe_ben_sintese_2026, epe_ben_2025_relatorio, epe_anuario_2025_factsheet]
+    url: "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/"
+    license_text: "public publication of the provider; terms of use page not found (404 on 2026-11-17): not established"
+    license_url: ""
+    accessed: "2026-11-17"
+    redistribute_derived: "numbers cited with attribution only; the PDFs are not redistributed"
+  - id: w5e5_pm
+    name: "W5E5 v2.0 daily rsds, sfcWind, hurs 1979-2019 (ISIMIP3a obsclim), cutout of the project box, for the SPEI-PM of X11"
+    method: code
+    source_keys: [b2_w5e5_pm]
+    url: "https://data.isimip.org/search/query/W5E5v2.0%20daily/"
+    license_text: "CC0 1.0 (ISIMIP3a input data; Lange et al. 2021, W5E5 v2.0, doi:10.48364/ISIMIP.342217)"
+    license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
+    accessed: "2026-11-18"
+    sha256: "docs/extension/X11_W5E5_PM_SHA256.txt (15 cutout files, sha256 each; the ISIMIP API sha512 was verified by the downloader)"
+    redistribute_derived: "yes (CC0)"

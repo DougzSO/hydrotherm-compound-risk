@@ -1,0 +1,11 @@
+X6 PRE-RUN RECORD (G6). Written before any ENA metric was computed (no correlation, PBIAS or NSE between the ONS ENA and any water-model output existed when this file was written).
+Written: 2026-11-16 17:08:23 local. Decisions: D180, D183, D184, D186, D187 (Z1 to Z9, Z5a, Z5b, Z6c).
+
+sha256 of the canonical JSON of the thresholds, sensitivity grid, form, metric definitions, protocol and seeds (keys x6_r_min, x6_pbias_max_pct, x6_nse_min, x6_grid_r, x6_grid_pbias_pct, x6_grid_nse, x6_halves, x6_min_models_secoc, x6_form, x6_n_boot, x6_block_months, x6_seed_prefix, x6_periods of config/params.yaml; function craei.hazards.x6.prerun_digest):
+43005e9582bb05f4a6a870a2bc4857947e2884ed75b12d3fa19d665d906e4075
+
+Form (Z1): ENA_month(subsystem) = a + b x R_month(subsystem); R = sum over the union of the catchment cells of the operating hydro plants of the subsystem (each cell once, weighted by the cell area) of qtot (kg m-2 s-1) converted to m3 s-1; no lag; ordinary least squares, 2 parameters per subsystem and water model; obsclim gswp3-w5e5 (ISIMIP3a, histsoc).
+Gates (D180): r >= 0.7 (anomalies standardized by the calendar-month climatology of the fit half, series observed and emulated each by its own, r over the 120 test months, Z5a); |PBIAS| <= 15% (PBIAS = 100 x sum(obs - sim) / sum(obs), Z5b); NSE > 0.5 (NSE = 1 - sum((obs - sim)^2) / sum((obs - mean(obs in the test half))^2), Z5b). Both directions (fit 2000-2009 test 2010-2019, and the reverse); the worse counts. SE/CO mandatory; at least 2 of 4 water models pass in SE/CO; otherwise no future ENA is produced (Z7).
+Grid (no power of decision): r [0.6, 0.7, 0.775], |PBIAS| [10, 15, 25] %, NSE [0.4, 0.5, 0.6].
+Informative (no power of decision): E1 on dis, map by macro-region, map without Itaipu, NSE of the standardized anomalies (Z6c), CI of r by 12-month block bootstrap (5000 draws, seeds [23, 46, 1] + [variant, direction, water model, subsystem]), distribution check of the emulated ENA on the historical GCMs 2000-2014.
+Nothing above is changed after the result is seen. The phase script refuses to run if the digest recomputed from params.yaml differs from the one recorded here.

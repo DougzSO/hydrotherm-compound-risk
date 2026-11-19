@@ -1,0 +1,9 @@
+data/raw/
+data/interim/
+data/processed/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+config/paths.local.yaml
+*.parquet

@@ -1,0 +1,8 @@
+item,scenario,value,met
+"primary: P(H and T) A increases in >=4/5 GCMs, ssp370",ssp370,3.0,False
+"primary: P(H and T) A increases in >=4/5 GCMs, ssp585",ssp585,5.0,True
+primary overall (both SSP3-7.0 and SSP5-8.5),both,3.0,False
+"reinforcing: dD B > 0 with k>=4/5, ssp126",ssp126,3.0,False
+"reinforcing: dD B > 0 with k>=4/5, ssp370",ssp370,3.0,False
+"reinforcing: dD B > 0 with k>=4/5, ssp585",ssp585,3.0,False
+reinforcing: observed W5E5 D > 1 with block-12 CI excluding 1,observed,4.829387755102041,True

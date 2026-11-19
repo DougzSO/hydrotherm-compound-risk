@@ -1,0 +1,14 @@
+gate,item,value,threshold,status
+G1,g1_b4_gem_by_source_status (rows compared 41; rows differing from gem_siga_gem_totals_by_source_status.csv),0.0,0,PASS
+G1,g1_b4_siga_by_source_phase (rows compared 23; rows differing from gem_siga_siga_totals_by_source_phase.csv),0.0,0,PASS
+G1,g1_b4_siga_ute_by_fuel_phase (rows compared 46; rows differing from gem_siga_siga_totals_ute_by_fuel_phase.csv),0.0,0,PASS
+G1,"g1_b4_section4_hydro (GEM 102667.0 MW (Itaipu 7,000) against SIGA 110293.3 MW; max abs difference between the pu)",0.0,0,PASS
+G1,"g1_b4_section4_thermal (GEM 47668.2 MW (Itaipu 7,000) against SIGA 51591.8 MW; max abs difference between the publ)",0.0,0,PASS
+G1,EPE numbers of params.yaml missing in the PDF text (2 sources),0,0,PASS
+G2,"X7 members: weighted calendar means against the published annual means (80 members x periods; max abs, GW; ratio to half a unit of the 10th digit)",4.400e-09; 0.880,ratio <= 1,PASS
+G2,"X2: weighted calendar means against the published annual means (20 GCMs x periods; max abs, GW; ratio to half a unit of the 10th digit)",4.914e-12; 0.010,ratio <= 1,PASS
+G3,joint events by calendar month minus the E1 total count (240 pair x GCM x period comparisons; max abs),3.1974423109199996e-14,1e-09,PASS
+G4,"x1: cells (balanced design), shares sum minus 1 and relative closure of the sums of squares",60; 0.00e+00; 0.00e+00,60; 1e-9; 1e-9,PASS
+G4,"x7: cells (balanced design), shares sum minus 1 and relative closure of the sums of squares",60; 2.22e-16; 0.00e+00,60; 1e-9; 1e-9,PASS
+G6,digest of X9_PRERUN.txt equals the recomputed one,e94a9a30ffeae6e2,equal,PASS
+G6,X9_PRERUN.txt is older than every result table,True,True,PASS

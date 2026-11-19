@@ -1,0 +1,7 @@
+item,id_subsistema,gw,note
+pool plant (Itaipu b),SE,7.000000,"primary: SE from the ONS 60 Hz record (D186, O66, author verdict, tier 3)"
+ONS ITAIPU 50 HZ (PY),PY,7.000000,10 units
+ONS ITAIPU 60 HZ (PR),SE,7.000000,10 units
+ONS total Itaipu (SE + PY),SE+PY,14.000000,the PY record (Paraguayan half) is outside any subsystem (D186)
+difference ONS SE (60 Hz) minus pool,SE,0.000000,
+sensitivity without Itaipu,,-7.000000,"Itaipu excluded from the pool (D186, O66)"

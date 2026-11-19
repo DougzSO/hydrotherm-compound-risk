@@ -1,0 +1,19 @@
+Fleet,Technology,Fuel,Units,Capacity (GW)
+Operating,Hydro,Hydro,196,103.45
+Operating,Solar PV,Solar,3951,24.906
+Operating,Thermal (water-dependent),Bioenergy,623,17.292
+Operating,Thermal (water-dependent),Natural gas,42,15.891
+Operating,Thermal (air-cooled),Oil,28,3.983
+Operating,Thermal (air-cooled),Natural gas,50,3.786
+Operating,Thermal (water-dependent),Coal,13,2.997
+Operating,Thermal (water-dependent),Nuclear,2,1.99
+Operating,Thermal (water-dependent),Multi-fuel,4,0.845
+Operating,Thermal (water-dependent),Oil,5,0.62
+Operating,Thermal (air-cooled),Multi-fuel,7,0.489
+Planned (all stages),Solar PV,Solar,2753,128.572
+Planned (all stages),Thermal (water-dependent),Natural gas,48,39.354
+Planned (all stages),Hydro,Hydro,28,7.624
+Planned (all stages),Thermal (air-cooled),Natural gas,9,4.404
+Planned (all stages),Thermal (water-dependent),Bioenergy,47,2.106
+Planned (all stages),Thermal (water-dependent),Nuclear,1,1.405
+Planned (all stages),Thermal (water-dependent),Multi-fuel,2,0.72

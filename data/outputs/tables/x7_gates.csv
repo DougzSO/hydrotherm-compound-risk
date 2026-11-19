@@ -1,0 +1,14 @@
+gate,item,value,threshold,status
+G1,tests/test_x7.py,11 passed,all pass,PASS
+G2,"cell-member-calendar-months with other than 3 of 30 below the P10 (of 75120 in the primary), by kind","{'exception_tie': 934, 'exception_zero_p10': 385}",only exception_zero_p10 and exception_tie,PASS
+G3,water-dependent fleet (GW),39.6349,39.635,PASS
+G3,fleet after the coastal exit at 25 km (GW) and plants inside the band,"24.0891 GW, 71 plants","24.089 GW, 71 plants",PASS
+G3,fleet after the coastal exit at 10 km (GW) and plants inside the band,"25.8885 GW, 38 plants","25.889 GW, 38 plants",PASS
+G3,fleet after the coastal exit at 50 km (GW) and plants inside the band,"22.0410 GW, 103 plants","22.041 GW, 103 plants",PASS
+G4,members with the snap (one cell per plant and member) and plants without a valid cell,"35 members, 0","35 members, 0",PASS
+G4,"plants with a different snapped cell among the 20 members (count, GW)","160, 10.1351","160, 10.135",PASS
+G5,linearity in delta (max deviation of derate / delta) and delta = 100% against the GW,"2.00e-11, 0.00e+00",1e-9,PASS
+G7,default soc_variant reads the 80 dis files of the isimip3b_water tree,"80 read, 80 in the tree","80, equal sets",PASS
+G7,"GW of the plants with a zero P10 in some month, mean over GCMs, against the audit (cwatm, h08, miroc, watergap)","[0.0, 1.802, 0.771, 0.124]","[0.0, 1.803, 0.771, 0.124]",PASS
+G7,"consistent variant: COMPLETE.json present, sha256 verified for the dis files of the 3 models",15 files,"15 files, 0 divergent",PASS
+G8,digest in X7_PRERUN.txt equals params.yaml and predates the result tables,a89044170e111f3e,equal and older,PASS

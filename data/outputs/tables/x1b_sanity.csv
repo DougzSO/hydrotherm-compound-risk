@@ -1,0 +1,5 @@
+check,value,reference,ok
+restricted members equal the published x1null members (rows),90,90,True
+restricted members: max abs difference of null_mean and obs_pct against the published members,7.105427357601002e-15,1e-09,True
+"restricted: 15 cells per fleet and 5,000 draws",30/5000,30/5000,True
+"consistent: 15 cells per fleet and 5,000 draws",30/5000,30/5000,True

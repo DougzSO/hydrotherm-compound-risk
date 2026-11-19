@@ -1,0 +1,29 @@
+# Template for config/paths.local.yaml (gitignored). Copy this file and
+# fill in real paths; data never enters git (Methods Spec principle 5).
+data_root: "/path/to/DATA_ROOT"
+
+# One key for all heavy storage, on a non-system drive (the loader refuses the system drive). It derives
+# raw_dir (<root>/CRAEI_raw_data/raw), isimip_global_cache_dir (<root>/CRAEI_isimip_raw_cache),
+# isimip_staging_dir (<root>/CRAEI_staging) and tmp_dir (<root>/CRAEI_tmp). Do not set those four keys.
+# Writers of raw data and cache refuse any path outside them (craei.storage, docs/PIPELINE.md).
+storage_root: "/path/to/STORAGE_ROOT"
+interim_dir: "/path/to/DATA_ROOT/interim"
+processed_dir: "/path/to/DATA_ROOT/processed"
+outputs_dir: "/path/to/DATA_ROOT/outputs"
+
+
+# Optional: GADM 4.1 Brazil shapefiles (gadm41_BRA_0_mainland.shp, gadm41_BRA_1_mainland.shp) for the article
+# maps (scripts/geo_base.py). GADM cannot be redistributed; obtain it from gadm.org.
+gadm_bra_dir: "/path/to/gadm/BRA"
+
+# Optional read-only inputs for a rerun on new output roots: the raw data and the global ISIMIP cache of another storage root.
+# They replace the directories derived from storage_root, and writes there are refused by craei.storage.
+# raw_dir_readonly: "/path/to/OLD_STORAGE_ROOT/CRAEI_raw_data/raw"
+# isimip_global_cache_dir_readonly: "/path/to/OLD_STORAGE_ROOT/CRAEI_isimip_raw_cache"
+# Optional, read-only: root of the pre-acquired ISIMIP sets (`_sets/<set>/COMPLETE.json`); default raw_dir/../../CRAEI_isimip (D200 E34).
+# isimip_sets_dir_readonly: "/path/to/CRAEI_isimip"
+# Optional, read-only: folder of the EPE reference PDFs (pre-acquired input of x9, SOURCE.json with their sha256); default raw_dir/../../CRAEI_staging/epe (D200 E36).
+# epe_reference_dir_readonly: "/path/to/CRAEI_staging/epe"
+# Optional, read-only: folder holding the pinned gadm_brazil.gpkg (sha256 of pinned_inputs). The geo phase copies it into the empty
+# geo root, only if the sha256 matches (needed by `main.py --all --from-scratch`, where the geo root starts empty).
+# geo_pinned_dir_readonly: "/path/to/CRAEI_repro_tmp/2026-11-15/external/geo"

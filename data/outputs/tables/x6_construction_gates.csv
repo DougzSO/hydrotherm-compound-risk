@@ -1,0 +1,9 @@
+gate,item,value,threshold,status
+G1,tests/test_x6.py,11 passed,all pass,PASS
+G2,"each cell once per subsystem (recount of the table, primary map)","[854, 146, 384, 574]",equals x6_cells,PASS
+G2,overlap recount equals the table (primary),287,287,PASS
+G2,"overlap, macro-region map, against the audit",486 of 1654 cells,"audit 486 of 1654 (reported, not a pass condition)",PASS
+G2,"overlap, primary map (ONS), reported",287 of 1654 cells,reported,PASS
+G3,"ENA months per subsystem (240 = 120 + 120), NaN","[240, 240, 240, 240], NaN 0","120 per half, 0 NaN",PASS
+G5,grid at the central values reproduces the primary verdict,"1 of 16 pass, SE 1, validated False",primary 1 of 16,PASS
+G6,digest in X6_PRERUN.txt equals params.yaml and predates the tables,43005e9582bb05f4,equal and older,PASS

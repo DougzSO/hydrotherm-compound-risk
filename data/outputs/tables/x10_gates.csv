@@ -1,0 +1,11 @@
+gate,item,value,threshold,status
+G2,V0 fleet after 25 km equals the X7 fleet (GW),24.0891,24.0891,PASS
+G1,"V0 mean GW under the trigger, baseline",2.405299,2.4053 +- 0.0005,PASS
+G1,"V0 mean GW under the trigger, ssp126",3.941608,3.9416 +- 0.0005,PASS
+G1,"V0 mean GW under the trigger, ssp370",4.073562,4.0736 +- 0.0005,PASS
+G1,"V0 mean GW under the trigger, ssp585",5.342925,5.3429 +- 0.0005,PASS
+G1,"V0 E[G|H] - E[G] of the X3 sum, baseline",4.039006,4.0390 +- 0.0005,PASS
+G1,"V0 E[G|H] - E[G] of the X3 sum, ssp126",2.929622,2.9296 +- 0.0005,PASS
+G1,"V0 E[G|H] - E[G] of the X3 sum, ssp370",2.844912,2.8449 +- 0.0005,PASS
+G1,"V0 E[G|H] - E[G] of the X3 sum, ssp585",2.828766,2.8288 +- 0.0005,PASS
+G3,"reading rule applied (k, label)",k=3 robust,pre-registered in x10_reading,PASS

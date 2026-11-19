@@ -1,0 +1,38 @@
+# X11: E3 extended to SPEI-PM-12 and SRI-12 against the observed ONS ENA (D206, D212; docs/extension/X11_PRERUN.txt).
+# A separate file on purpose: config/params.yaml enters the hash of every phase (src/craei/pipeline.py, config_files). Read only by
+# scripts/x11_extension.py and tests/test_x11.py.
+x11_indicators:
+  value:
+    SPEI-HS: {source: "processed/spei_w5e5.parquet (Hargreaves-Samani, existing E3 series)", column: SPEI_12}
+    SPI-12: {source: "processed/w5e5_hydro_spi12.parquet (existing E3 series)", column: SPI_12}
+    SPEI-PM: {source: "new: FAO-56 Penman-Monteith ETo of W5E5 v2.0 (tasmax, tasmin, rsds, sfcWind, hurs), D = P - ETo_PM with the W5E5 precipitation, catchment weights of the 196 operating hydro plants, 12-month accumulation, fit on 1985-2014 (spei.fit_spei_distribution), clip spei_clip_bound", column: SPEI_PM_12}
+    SRI-12: {source: "new: ISIMIP3a obsclim gswp3-w5e5 histsoc qtot of cwatm, h08, miroc-integ-land and watergap2-2e, catchment mean with the same weights, 12-month accumulation, gamma fit on 1985-2014 (spei.gamma_fit_fn, D176 e); stop if the baseline accumulation has a zero", column: SRI_12}
+  source: "COMANDOS_CODE.md command 58; D206 (authorization of X11)"
+x11_sri_aggregation:
+  value: {primary: "median over the 4 water models of the regional series, month by month", also_reported: "each water model alone and the min and max of rho over the models", stop_if: "a water model without 2000-2019 coverage or with zeros in the baseline accumulation"}
+  source: "Author's delegation of 2026-11-18 (most complete, most robust, contributes most): the ensemble median is the robust primary reading, the four models beside it give the spread; same convention as X1 and X3"
+x11_statistics:
+  value: {lag_main: 0, lags: [0, 1, 2, 3, 4, 5, 6], block_months: 12, n_resamples: 2000, ci_level: 95, hit_rate: "signal = regional index <= drought_spei_threshold (-1.5), event = ENA anomaly <= P20 of its calendar month, reportable only with at least 10 signal months", regions: ["SE/CO", "S", "NE", "N"], months: "2000-01 to 2019-12 (240)"}
+  source: "E3 (D144 to D147), scripts/e3_ena_validation.py and e3_hit_rate.py, unchanged"
+x11_seeds:
+  value: {existing_indicators: "SPEI-HS and SPI-12 use the E3 seeds [23, 4, k] (rho) and [23, 5, k] (hit rate) with the E3 order of k, so they reproduce the published tables", new_indicators_rho: "[23, 411, 1, indicator, region, lag]", new_indicators_hit: "[23, 411, 2, indicator, region, lag]", indicator_code: {SPEI-PM: 1, SRI-12: 2, SRI-cwatm: 3, SRI-h08: 4, SRI-miroc-integ-land: 5, SRI-watergap2-2e: 6}, region_code: {SE/CO: 1, S: 2, NE: 3, N: 4}}
+  source: "docs/baseline/SEEDS.md rule [23, 4k, ...] for Xk"
+x11_reading:
+  value:
+    rule: "Region SE/CO, lag 0. For each pair of the four indicators, the interval of rho of one is 'higher' than the other only if it lies wholly above it; otherwise 'comparable'."
+    comparable: "all pairs overlap: 'SPEI-PM and SRI-12 show contemporaneous associations with ENA comparable to SPEI-HS'"
+    runoff_or_precip_better: "SRI-12 or SPI-12 wholly above a SPEI variant and no SPEI variant wholly above SRI-12 or SPI-12"
+    spei_better: "a SPEI variant wholly above SRI-12 or SPI-12 and none the opposite"
+    mixed: "both occur: the pairs are reported and the author decides"
+    secondary: "lift and HSS only as secondary diagnostic with the number of signal months; the other regions are reported, not used for the label"
+  source: "COMANDOS_CODE.md command 58, gate G2"
+x11_gates:
+  value:
+    G1: "SPEI-HS and SPI-12 reproduce e3_spearman.csv (SE/CO 0.370094 and 0.396399) and e3_hit_rate.csv, rho and interval to 1e-9"
+    G2: "reading rule above"
+    G3: "rho lag 0 with interval and n by region and indicator; lift and HSS with the number of signal months"
+    construction: "the W5E5 catchment precipitation recomputed from the pr files equals the P of water_balance_catchment_w5e5.parquet (max abs 1e-4 mm, amended from 1e-6 on 2026-11-18, see X11_PRERUN.txt); no NaN in SPEI-PM-12 and SRI-12 of 2000-2019; no zero in the baseline accumulation of the runoff"
+  source: "COMANDOS_CODE.md command 58"
+x11_inputs:
+  value: {tables: [e3_spearman.csv, e3_hit_rate.csv, e3_regional_series.csv], w5e5_extra: "docs/extension/X11_W5E5_PM_SHA256.txt (sha256 of the 15 acquired files rsds, sfcWind, hurs, 1979-2019, cutout of the project box, ISIMIP API sha512 verified by the downloader)", obsclim_qtot: "raw_dir/climate/isimip3a_water/<model>/gswp3-w5e5/qtot, 1901-2019 monthly"}
+  source: "R2 and R4"

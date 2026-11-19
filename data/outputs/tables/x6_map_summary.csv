@@ -1,0 +1,16 @@
+kind,key,n,gw
+pool,plants,196,103.450000
+pool,gw_threshold_90pct,0,93.105000
+matched,all (Itaipu counted by name),158,102.092000
+matched,without Itaipu,157,95.092000
+unmatched,macro-region fallback,38,1.358000
+method,group_name,2,1.046000
+method,itaipu_ons_60hz_D186,1,7.000000
+method,macro_region_fallback,38,1.358000
+method,name,20,18.694000
+method,name_uf,124,67.495000
+method,token_uf_cap,9,5.904000
+method,uf_cap,2,1.953000
+changes_vs_macro,all,15,20.754000
+changes_vs_macro,N->SE,9,11.774000
+changes_vs_macro,S->SE,6,8.980000

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "craei"
+version = "0.1.0"
+description = "Climate Risk Assessment for Energy Infrastructure"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml",
+    "matplotlib",
+    "cartopy",
+    "geopandas",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 250
+extend-exclude = ["scripts/archive"]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

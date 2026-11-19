@@ -1,0 +1,30 @@
+name: craei
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - xarray
+  - rioxarray
+  - netcdf4
+  - h5netcdf
+  - h5py
+  - pyarrow
+  - geopandas
+  - shapely
+  - cartopy
+  - matplotlib
+  - pyyaml
+  - requests
+  - tqdm
+  - pypdf
+  - openpyxl
+  - xlrd
+  - pytest
+  - ruff
+  - pip
+  - pip:
+      - isimip-client

@@ -1,0 +1,11 @@
+Derived data in data/outputs are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), provided that the licences of the sources they derive from allow it. Caveats per source (licence page read 2026-11-18; see DATA_SOURCES.md):
+
+- ISIMIP3b climate and impact data: CC BY 4.0. Attribute ISIMIP and the modelling groups.
+- W5E5 v2.0: CC0 1.0.
+- ONS (natural inflow energy, installed capacity): CC BY. Attribute ONS.
+- Global Energy Monitor, Global Integrated Power Tracker: CC BY 4.0 as recorded in the tracker documentation; the provider page could not be read on 2026-11-18. Capacity totals derived from it carry the attribution "Global Energy Monitor, Global Integrated Power Tracker (release of 9 August 2026)".
+- ANEEL SIGA: ODbL (share-alike). Plant-level tables derived from it are not released here.
+- WRI Aqueduct 4.0, HydroBASINS, EPE reference values: licence not confirmed at the source; only aggregated numbers derived from them are included, with attribution.
+- GADM: academic and non-commercial use only; no GADM geometry is included.
+
+The code is under the MIT licence (LICENSE).

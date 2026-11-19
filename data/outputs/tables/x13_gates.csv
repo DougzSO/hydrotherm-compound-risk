@@ -1,0 +1,9 @@
+gate,item,value,threshold,status
+G3,NaN in the runoff windows of the 20 members (count),0,0,PASS
+G1,"quantile function equals x7.p10_by_month on the dis baseline of cwatm/gfdl-esm4 (max relative difference; 1054 of 1107 cells have data, P10 > 0)",0.0,1e-06,PASS
+G1,"quantile function equals x7.p10_by_month on the qtot baseline of cwatm/gfdl-esm4 (max relative difference, 566 series)",0.0,1e-06,PASS
+G1,median P10 / mean: qtot series (cwatm/gfdl-esm4) and X7 dis cells (not expected equal: variable and cell differ),0.5055 and 0.5116,reported,INFO
+G3,"series with fewer than 16 valid members (count, all SSPs)",0,0,PASS
+G3,NaN in the SPEI-12 baseline windows (count),0,0,PASS
+G3,"NaN in each future SPEI-12 window (count; 11 initial months x series), 15 GCM-SSP windows",[5907],5907,PASS
+G4,no translation into energy: no X6 output is read by this script,no x6 table or parquet read,none,PASS

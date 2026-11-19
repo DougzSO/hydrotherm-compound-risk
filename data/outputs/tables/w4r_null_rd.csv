@@ -1,0 +1,5 @@
+pool,null,n_defined,undefined_pct,rd_lt_1p5,rd_1p5_2,rd_2_3,rd_ge_3,rd_ge_1p5,rd_ge_2
+catchment,year,20000,0.0,70.78,13.42,11.39,4.42,29.23,15.8
+catchment,anystart,20000,0.0,78.83,12.52,7.2,1.47,21.18,8.66
+cell,year,20000,0.0,70.37,13.52,11.82,4.29,29.63,16.11
+cell,anystart,20000,0.0,78.98,12.65,7.04,1.33,21.02,8.38

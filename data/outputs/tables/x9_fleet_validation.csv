@@ -1,0 +1,56 @@
+kind,fleet_source,reference,subsystem,category,fleet_mw,reference_mw,diff_mw,diff_pct,flag_gt_5pct,fleet_date,reference_date,note
+national,craei_fleet,aneel_siga,,hydro,103450,110293.344,-6843.344,-6.204675415,True,2026-08-09,2026-11-12,"SIGA operation, UHE+PCH+CGH, fiscalized power; Itaipu Brazilian part"
+national,craei_fleet,aneel_siga,,thermal_total,47893.2,51591.798,-3698.598,-7.168965113,True,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,craei_fleet,aneel_siga,,thermal_ex_nuclear,45903.2,49601.798,-3698.598,-7.456580505,True,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,craei_fleet,aneel_siga,,fossil_total,28611.2,31577.584,-2966.384,-9.393954902,True,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,craei_fleet,aneel_siga,,gas,19676.8,19774.651,-97.851,-0.4948304777,False,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,craei_fleet,aneel_siga,,coal,2997,3048.476,-51.476,-1.688581442,False,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,craei_fleet,aneel_siga,,oil,4602.8,6346.599,-1743.799,-27.47611752,True,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,craei_fleet,aneel_siga,,biomass,17292,18024.214,-732.214,-4.062390737,False,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,craei_fleet,aneel_siga,,nuclear,1990,1990,0,0,False,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,craei_fleet,ons,,hydro,103450,102678.4199,771.5801,0.7514530324,False,2026-08-09,2026-11-16,"ONS units in operation (SIN, effective power); Paraguay side excluded"
+national,craei_fleet,ons,,thermal_total,47893.2,34783.2182,13109.9818,37.69053721,True,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,craei_fleet,ons,,thermal_ex_nuclear,45903.2,32793.2182,13109.9818,39.97772259,True,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,craei_fleet,ons,,fossil_total,28611.2,28557.785,53.415,0.1870418171,False,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,craei_fleet,ons,,gas,19676.8,15588.757,4088.043,26.22430384,True,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,craei_fleet,ons,,coal,2997,2900.411,96.589,3.330183205,False,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,craei_fleet,ons,,oil,4602.8,3726.249,876.551,23.52368293,True,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,craei_fleet,ons,,multi_fuel,1334.6,501.238,833.362,166.2607384,True,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,craei_fleet,ons,,biomass,17292,4235.4332,13056.5668,308.2699262,True,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,craei_fleet,ons,,nuclear,1990,1990,0,0,False,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,craei_fleet,epe_ben2026_base2025,,hydro,103450,110237,-6787,-6.156735035,True,2026-08-09,2026-08-03,EPE; Itaipu counted by the equitable split of the border plants
+national,craei_fleet,epe_ben2026_base2025,,thermal_total,47893.2,51242,-3348.8,-6.535264041,True,2026-08-09,2026-08-03,EPE thermal plus nuclear; no thermal by fuel in the EPE documents acquired
+national,craei_fleet,epe_ben2026_base2025,,thermal_ex_nuclear,45903.2,49252,-3348.8,-6.799317794,True,2026-08-09,2026-08-03,EPE thermal (the BEN 2026 includes distributed generation)
+national,craei_fleet,epe_ben2026_base2025,,nuclear,1990,1990,0,0,False,2026-08-09,2026-08-03,EPE nuclear
+national,craei_fleet,epe_ben2025_base2024,,hydro,103450,109864,-6414,-5.838127139,True,2026-08-09,2025-07-21,EPE; Itaipu counted by the equitable split of the border plants
+national,craei_fleet,epe_ben2025_base2024,,thermal_total,47893.2,48229,-335.8,-0.6962615854,False,2026-08-09,2025-07-21,EPE thermal plus nuclear; no thermal by fuel in the EPE documents acquired
+national,craei_fleet,epe_ben2025_base2024,,thermal_ex_nuclear,45903.2,46239,-335.8,-0.7262267783,False,2026-08-09,2025-07-21,EPE thermal (the BEN 2026 includes distributed generation)
+national,craei_fleet,epe_ben2025_base2024,,nuclear,1990,1990,0,0,False,2026-08-09,2025-07-21,EPE nuclear
+national,gem_raw_b4,aneel_siga,,hydro,102667,110293.344,-7626.344,-6.914600395,True,2026-08-09,2026-11-12,"SIGA operation, UHE+PCH+CGH, fiscalized power; Itaipu Brazilian part"
+national,gem_raw_b4,aneel_siga,,thermal_total,47668.2,51591.798,-3923.598,-7.605080947,True,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,gem_raw_b4,aneel_siga,,thermal_ex_nuclear,45678.2,49601.798,-3923.598,-7.910193094,True,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,gem_raw_b4,aneel_siga,,fossil_total,28251.2,31577.584,-3326.384,-10.53400412,True,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,gem_raw_b4,aneel_siga,,biomass,17427,18024.214,-597.214,-3.313398299,False,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,gem_raw_b4,aneel_siga,,nuclear,1990,1990,0,0,False,2026-08-09,2026-11-12,"SIGA operation, fiscalized power; multi-fuel units sit under their main fuel in SIGA"
+national,gem_raw_b4,ons,,hydro,102667,102678.4199,-11.4199,-0.01112200598,False,2026-08-09,2026-11-16,"ONS units in operation (SIN, effective power); Paraguay side excluded"
+national,gem_raw_b4,ons,,thermal_total,47668.2,34783.2182,12884.9818,37.04367355,True,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,gem_raw_b4,ons,,thermal_ex_nuclear,45678.2,32793.2182,12884.9818,39.29160512,True,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,gem_raw_b4,ons,,fossil_total,28251.2,28557.785,-306.585,-1.073560152,False,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,gem_raw_b4,ons,,biomass,17427,4235.4332,13191.5668,311.4573215,True,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,gem_raw_b4,ons,,nuclear,1990,1990,0,0,False,2026-08-09,2026-11-16,ONS covers the units coordinated by the ONS; isolated and small units are outside
+national,gem_raw_b4,epe_ben2026_base2025,,hydro,102667,110237,-7570,-6.867022869,True,2026-08-09,2026-08-03,EPE; Itaipu counted by the equitable split of the border plants
+national,gem_raw_b4,epe_ben2026_base2025,,thermal_total,47668.2,51242,-3573.8,-6.974356973,True,2026-08-09,2026-08-03,EPE thermal plus nuclear; no thermal by fuel in the EPE documents acquired
+national,gem_raw_b4,epe_ben2026_base2025,,thermal_ex_nuclear,45678.2,49252,-3573.8,-7.256152034,True,2026-08-09,2026-08-03,EPE thermal (the BEN 2026 includes distributed generation)
+national,gem_raw_b4,epe_ben2026_base2025,,nuclear,1990,1990,0,0,False,2026-08-09,2026-08-03,EPE nuclear
+national,gem_raw_b4,epe_ben2025_base2024,,hydro,102667,109864,-7197,-6.550826476,True,2026-08-09,2025-07-21,EPE; Itaipu counted by the equitable split of the border plants
+national,gem_raw_b4,epe_ben2025_base2024,,thermal_total,47668.2,48229,-560.8,-1.162785876,False,2026-08-09,2025-07-21,EPE thermal plus nuclear; no thermal by fuel in the EPE documents acquired
+national,gem_raw_b4,epe_ben2025_base2024,,thermal_ex_nuclear,45678.2,46239,-560.8,-1.212828997,False,2026-08-09,2025-07-21,EPE thermal (the BEN 2026 includes distributed generation)
+national,gem_raw_b4,epe_ben2025_base2024,,nuclear,1990,1990,0,0,False,2026-08-09,2025-07-21,EPE nuclear
+subsystem,craei_fleet,ons,N,hydro,22136,22089.83,46.17,0.2090102097,False,2026-08-09,2026-11-16,plant to subsystem map of the X6 (ONS match or macro-region fallback)
+subsystem,craei_fleet,ons,N,thermal_total,5077.5,5273.483,-195.983,-3.716386305,False,2026-08-09,2026-11-16,subsystem of the plant by the state of its coordinates and the ONS subsystem of that state (majority of the ONS capacity)
+subsystem,craei_fleet,ons,NE,hydro,10860,10830.811,29.189,0.2694996709,False,2026-08-09,2026-11-16,plant to subsystem map of the X6 (ONS match or macro-region fallback)
+subsystem,craei_fleet,ons,NE,thermal_total,8603.5,6470.621,2132.879,32.96250854,True,2026-08-09,2026-11-16,subsystem of the plant by the state of its coordinates and the ONS subsystem of that state (majority of the ONS capacity)
+subsystem,craei_fleet,ons,S,hydro,15535,15505.509,29.491,0.1901969165,False,2026-08-09,2026-11-16,plant to subsystem map of the X6 (ONS match or macro-region fallback)
+subsystem,craei_fleet,ons,S,thermal_total,5018.2,3635.185,1383.015,38.04524391,True,2026-08-09,2026-11-16,subsystem of the plant by the state of its coordinates and the ONS subsystem of that state (majority of the ONS capacity)
+subsystem,craei_fleet,ons,SE,hydro,54919,54252.2699,666.7301,1.228944155,False,2026-08-09,2026-11-16,plant to subsystem map of the X6 (ONS match or macro-region fallback)
+subsystem,craei_fleet,ons,SE,thermal_total,29139.7,19403.9292,9735.7708,50.17422348,True,2026-08-09,2026-11-16,subsystem of the plant by the state of its coordinates and the ONS subsystem of that state (majority of the ONS capacity)

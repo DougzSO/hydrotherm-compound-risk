@@ -1,0 +1,32 @@
+# X10: sensitivity of the water-dependence classification of the thermal fleet (D205, D211; docs/extension/X10_PRERUN.txt).
+# A separate file on purpose: config/params.yaml enters the hash of every phase (src/craei/pipeline.py, config_files), so a new block there
+# would invalidate the 29 finished phases. This file is read only by scripts/x10_variants.py and by tests/test_x10.py.
+x10_variants:
+  value:
+    V0: {label: "base classification (D15): every unit of a water-dependent plant counts in full", bioenergy_weight: 1.0, combined_cycle_weight: 1.0}
+    V1: {label: "steam bioenergy out of the water-dependent class", bioenergy_weight: 0.0, combined_cycle_weight: 1.0}
+    V2: {label: "combined cycle partly water-dependent: only the steam-turbine share counts", bioenergy_weight: 1.0, combined_cycle_weight: 0.3333333333333333}
+  source: "D205 (authorization of X10), D211 (f = 1/3 for the combined cycle, author's text of 2026-11-18)"
+x10_combined_cycle_units:
+  value: {gem_technology: "combined cycle", scope: water}
+  source: "The 29 water-scope units whose GEM Technology is 'combined cycle' (gas, multi-fuel and oil fuel classes), 15.2824 GW in the whole water-dependent fleet, 6.4492 GW after the 25 km coastal exit (docs/audits/X10_AUDIT.md)"
+x10_bioenergy_units:
+  value: {fuel_class: bioenergy, scope: water}
+  source: "623 water-scope units of fuel class bioenergy (steam by the author's premise D182 Y1), 17.2920 GW, 16.1018 GW after 25 km"
+x10_scope:
+  value: {delta_pct: 100, coast_km: 25, h_indicator: spi, x2_component: "total, all, high, tasmax, unchanged in every variant"}
+  source: "Same delta, coastal exit, indicator and X2 component as the base (X3 primary sum, D193); author decision of 2026-11-18"
+x10_seed:
+  value: {rule: "same seeds as X3 variant 0 for every variant (common random numbers): [23, 43, 1, 0, indicator, scenario, GCM]"}
+  source: "x3_seed in params.yaml; the paired comparison between variants then carries no resampling noise"
+x10_reading:
+  value:
+    increment: "median over the 5 GCMs of (mean GW under the trigger in the future minus in the baseline), 25 km, delta 100%, per SSP (x7_gw_trigger.csv definition)"
+    k: "number of the 3 SSPs in which the increment of BOTH V1 and V2 is greater than 0"
+    robust: "k = 3"
+    sensitive: "k = 1 or 2"
+    not_robust: "k = 0"
+  source: "COMANDOS_CODE.md command 57, gate G3, with the rule for the two variants fixed here before any metric"
+x10_gate_g1:
+  value: {reference_tables: [x7_gw_trigger.csv, x3_thermal_sum.csv], tolerance_gw: 0.0005}
+  source: "V0 must reproduce x7_gw_trigger.csv (2.405, 3.942, 4.074, 5.343 GW) and x3_thermal_sum.csv (4.04, 2.93, 2.84, 2.83 GW) to the quoted decimals; otherwise stop"

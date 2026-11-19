@@ -1,0 +1,16 @@
+scope,cls,units,plants,capacity_gw
+water,gas,29,25,15.2824
+water,steam,649,585,23.5502
+water,union,11,10,0.8023000000000001
+water,all,689,620,39.6349
+water,all_ex_engine,689,620,39.6349
+air,gas,45,9,2.8205999999999998
+air,engine,40,40,5.4376999999999995
+air,all,85,49,8.2583
+air,all_ex_engine,45,9,2.8205999999999998
+total,gas,74,34,18.102999999999998
+total,steam,649,585,23.5502
+total,union,11,10,0.8023000000000001
+total,engine,40,40,5.4376999999999995
+total,all,774,665,47.89320000000001
+total,all_ex_engine,734,628,42.4555

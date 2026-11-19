@@ -1,0 +1,9 @@
+# Content digests of the Brazil rows of reference files that hold several countries (D200 E28; craei.digest).
+# Computed once, in read only, from the old files of the 2026-11-13 build; the gates compare the rerun with them.
+spei_bra:
+  description: "spei.parquet (SPI-12, SPEI-12, SPEI-3), Brazil rows: catchment ids of the Brazil hydro plants and lat_lon cells of the Brazil plant cells and catchment cells; rows sorted by id, model, scenario, month, scale; chunks by model"
+  source: "old data/processed/spei.parquet (28,016,340 rows, 3 countries; sha256 8d73b3e6b13500c1a3986c5cc65755c5de9cb6218ed1c6f9eb78f7fa22171691) with the ids of old data/processed (plants, plant_cell, catchment_weights)"
+  created: "2026-11-17"
+  rows: 16095420
+  columns: [SPEI_12, SPEI_3, SPI_12, distribution, id, model, month, period, scale, scenario]
+  digest: 7fa4751f7555f4e323d57f56ddcfb89cc99cfa79a0d0d8d9c309a3d38330a6e8

@@ -1,0 +1,469 @@
+# Every methodological numeric parameter, with value, evidence tier (1/2/3)
+# and source. Alternatives are tested one-at-a-time (Methods Spec §1.8, §3
+# Step 12). The entries below are read by the code; docs/baseline/SEEDS.md lists the seed prefixes of each script.
+
+coastal_buffer_km:
+  value: 5
+  tier: 3
+  source: "Methods Spec §1.2, author assumption"
+  alternatives: [2, 10]
+
+heat_tx35_threshold_c:
+  value: 35
+  tier: 1
+  source: "Methods Spec §1.4 H1, IPCC AR6 Interactive Atlas"
+
+heat_tx40_threshold_c:
+  value: 40
+  tier: 1
+  source: "Methods Spec §1.4 H1, IPCC AR6 Interactive Atlas"
+
+heat_class_dtx35_days_per_yr:
+  value: 30
+  tier: 3
+  source: "Methods Spec §1.4 H1, author assumption"
+  alternatives: [15, 60]
+
+drought_spei_threshold:
+  value: -1.5
+  tier: 3
+  source: "Methods Spec §1.4 H2, author assumption"
+  alternatives: [-1.0, -2.0]
+
+drought_class_rd_ratio:
+  value: 2
+  tier: 3
+  source: "Methods Spec §1.4 H2, author assumption"
+  alternatives: [1.5, 3]
+
+spei_clip_bound:
+  value: 3
+  tier: 1
+  source: "Methods Spec §1.3, §1.4 H2, standard SPEI truncation"
+
+wet_day_p95_percentile:
+  value: 95
+  tier: 1
+  source: "Methods Spec §1.4 H4, baseline wet-day percentile definition"
+
+model_agreement_fraction:
+  value: 0.8
+  tier: 1
+  source: "Methods Spec §1.5, 4 of 5 GCMs (superseded by O31/D114: agreement is k of 5 GCMs sharing sign in a contrast, k=1,3,5; field kept for history, not read by current code)"
+
+compound_baseline_percentile:
+  value: 90
+  tier: 1
+  source: "Methods Spec §1.6, compound month definition; event percentile of the hedge (src/craei/exposure/hedge.py Q_EVENT = value / 100)"
+
+solar_temp_coeff_pct_per_c:
+  value: 0.4
+  tier: 2
+  source: "Methods Spec §1.4 Solar PV, typical crystalline silicon, verify against datasheet"
+
+solar_noct_cell_air_diff_c:
+  value: 31.25
+  tier: 2
+  source: "Methods Spec §1.4 Solar PV, NOCT = 45C at 1000 W/m2"
+
+brazil_macroregion_map:
+  value:
+    AC: Norte
+    AP: Norte
+    AM: Norte
+    PA: Norte
+    RO: Norte
+    RR: Norte
+    TO: Norte
+    AL: Nordeste
+    BA: Nordeste
+    CE: Nordeste
+    MA: Nordeste
+    PB: Nordeste
+    PE: Nordeste
+    PI: Nordeste
+    RN: Nordeste
+    SE: Nordeste
+    DF: Centro-Oeste
+    GO: Centro-Oeste
+    MT: Centro-Oeste
+    MS: Centro-Oeste
+    ES: Sudeste
+    MG: Sudeste
+    RJ: Sudeste
+    SP: Sudeste
+    PR: Sul
+    RS: Sul
+    SC: Sul
+  tier: 1
+  source: "IBGE, Divisao Regional do Brasil (5 macro-regioes oficiais)"
+heat_days_cuts:
+  value: [10, 30, 60]
+  tier: 3
+  source: "Methods Spec §1.4 H1, author assumption"
+n_boot:
+  value: 5000
+  tier: 3
+  source: "Heat cell bootstrap and scenario contrast size (scripts/w3_bootstrap.py, scripts/w3_scenario.py); D160 (5,000 draws)"
+seed:
+  value: 86
+  tier: 3
+  source: "Seed of the heat cell bootstrap, default_rng([seed, group index]) (scripts/w3_bootstrap.py, scripts/w3_scenario.py)"
+null_seed:
+  value: 23
+  tier: 3
+  source: "Seed root of the stationary null simulations (scripts/w4_null.py, w4c_null_spi.py, w4c_null_thermal.py, w6_gcm_subset.py); prefixes per script in docs/baseline/SEEDS.md"
+null_n_sim:
+  value: 2000
+  tier: 3
+  source: "Simulations per null variant (scripts/w4_null.py, w4c_null_spi.py, w4c_null_thermal.py, w6_gcm_subset.py)"
+fleet_null_n_sim:
+  value: 5000
+  tier: 3
+  source: "Simulations per GCM and variant of the fleet null (scripts/w4_fleet_null.py; D167, COMANDO B19). null_n_sim (2,000) stays for the older nulls, which are kept as they are"
+heat_delta_cuts:
+  value: [10, 20, 30]
+  tier: 3
+  source: "Class cuts of the TX35 delta in days/yr (src/craei/exposure/heat_levels.py DELTA_CUTS); heat_days_cuts holds the level cuts"
+heat_sensitivity_grid:
+  value: [10, 20, 30, 40, 50, 60, 80, 100]
+  tier: 3
+  source: "Methods Spec O17/O27, wider TX35 delta sensitivity grid"
+pm_albedo:
+  value: 0.23
+  tier: 3
+  source: "FAO-56 reference grass surface albedo (Allen et al. 1998, Eq. 38), assumed for every cell; D176 (X1)"
+pm_soil_heat_flux_mj_m2_d:
+  value: 0
+  tier: 3
+  source: "Soil heat flux G of the Penman-Monteith daily step, taken as zero (FAO-56 Eq. 42 note); D176 (X1)"
+pm_wind_height_m:
+  value: 10
+  tier: 3
+  source: "Height of ISIMIP3b sfcwind, assumed 10 m (CMIP convention); the files carry no height attribute, so this is not verifiable in the data; converted to 2 m by FAO-56 Eq. 47; D176 (X1)"
+pm_altitude_m:
+  value: 500
+  tier: 3
+  source: "Fixed altitude of every cell for atmospheric pressure (FAO-56 Eq. 7-8) and Rso (Eq. 37); no DEM and no ps in the scope; D176 (X1)"
+  alternatives: [0, 1000]
+x2_t_ref_c:
+  value: 15
+  tier: 3
+  source: "Reference temperature of the daily loss min(1, a x max(0, T - T_ref)); fixed in the D179 pre-registration; not verified against a source in the scope; D179, D182 (X2)"
+x2_a_gas_pct_per_c:
+  value: [0.165, 1.0]
+  tier: 2
+  source: "Loss per degree C above T_ref, gas (combined cycle, gas turbine). Low: CAISO calibration in [CPUC2023]; high: [MOHANTY1995] and [SEN2018], both apud [CPUC2023] (docs/refs/REFERENCES_ABNT.md); D179, D182 (X2)"
+x2_a_steam_pct_per_c:
+  value: [0.1, 1.05]
+  tier: 3
+  source: "Loss per degree C above T_ref, steam (coal, nuclear, steam oil and gas, bioenergy by the author's premise Y1). Low: [SIEBER2013], secondary summary, original not read; high: steam part of the combined cycle in [SEN2018] apud [CPUC2023]; D179, D182 (X2)"
+x2_a_union_pct_per_c:
+  value: [0.1, 1.05]
+  tier: 3
+  source: "Union of the gas and steam ranges (gas low 0.165 is above the steam low 0.1; steam high 1.05 is above the gas high 1.0), for units whose GEM technology is missing or unknown; D179, D182 (X2)"
+x2_a_engine_pct_per_c:
+  value: [0.0, 1.05]
+  tier: 3
+  source: "Internal-combustion engines: author's premise, no source (D182 Y2); reported apart from the other classes"
+x2_class_by_technology:
+  value: {"combined cycle": gas, "gas turbine": gas, "steam turbine": steam, "subcritical": steam, "pressurized water reactor": steam, "internal combustion": engine}
+  tier: 3
+  source: "Map from the GEM Technology label to the D179 class (D182 Y3: multi-fuel units follow their own technology); the GEM has no 'open cycle' label, the gas turbine takes its place; judgement of the author"
+x2_class_without_technology:
+  value: {bioenergy: steam, other: union}
+  tier: 3
+  source: "Class of units with no usable GEM Technology: bioenergy has none in the GEM and goes to steam by the author's premise, without source (D182 Y1); gas, oil and multi-fuel units with Technology unknown go to the union range (D182 Y3)"
+x2_n_sim:
+  value: 5000
+  tier: 3
+  source: "Bootstrap draws of the X2 conditional, same size as E1 and the fleet null; D182 Y6"
+x2_ci_block_months:
+  value: 12
+  tier: 3
+  source: "Moving-block length of the paired bootstrap of the X2 conditional (one block index for the H and the thermal series), same block as E1; D182 Y6"
+x6_r_min:
+  value: 0.70
+  tier: 3
+  source: "Gate of the Pearson r of the anomalies (each series standardized by the calendar-month climatology of the fit half, D187 Z5a) on the 120 test months; judgement of the author; [MORIASI2015] uses R2 > 0.60 (r >= 0.775) for the raw series; D180, D187 (X6)"
+x6_pbias_max_pct:
+  value: 15
+  tier: 2
+  source: "Gate |PBIAS| <= 15% on the raw monthly series of the test half, watershed scale; [MORIASI2015]; PBIAS = 100 x sum(obs - sim) / sum(obs) (D187 Z5b); D180, D187 (X6)"
+x6_nse_min:
+  value: 0.50
+  tier: 2
+  source: "Gate NSE > 0.50 on the raw monthly series of the test half; [MORIASI2007], [MORIASI2015]; NSE = 1 - sum((obs - sim)^2) / sum((obs - mean of obs in the test half)^2) (D187 Z5b); D180, D187 (X6)"
+x6_grid_r:
+  value: [0.60, 0.70, 0.775]
+  tier: 3
+  source: "Sensitivity grid of the r gate, no power of decision; D180, D187 Z6 (X6)"
+x6_grid_pbias_pct:
+  value: [10, 15, 25]
+  tier: 3
+  source: "Sensitivity grid of the |PBIAS| gate (%), no power of decision; D180, D187 Z6 (X6)"
+x6_grid_nse:
+  value: [0.40, 0.50, 0.60]
+  tier: 3
+  source: "Sensitivity grid of the NSE gate, no power of decision; D180, D187 Z6 (X6)"
+x6_halves:
+  value: {1: [2000, 2009, 2010, 2019], 2: [2010, 2019, 2000, 2009]}
+  tier: 3
+  source: "Direction -> [fit first year, fit last year, test first year, test last year]; direction 1 fits 2000-2009 and tests 2010-2019, direction 2 the reverse; 120 months per half; D180, D187 (X6)"
+x6_min_models_secoc:
+  value: 2
+  tier: 3
+  source: "Minimum number of the 4 water models that must pass in SE/CO (mandatory subsystem) for the emulator to be validated; D180, D187 Z7 (X6)"
+x6_form:
+  value: {name: E3, equation: "ENA_month(subsystem) = a + b x R_month(subsystem)", R: "sum over the union of the catchment cells of the operating hydro plants of the subsystem (each cell once) of qtot (kg m-2 s-1) / 1000 x cell area (m2), in m3 s-1", lag: none, fit: "ordinary least squares, 2 parameters per subsystem and water model", anomaly: "each series standardized by the mean and the standard deviation (ddof 1) of each calendar month over the 10 values of the fit half", pbias: "100 x sum(obs - sim) / sum(obs)", nse: "1 - sum((obs - sim)^2) / sum((obs - mean(obs in the test half))^2)", ena: "monthly mean of the daily ena_bruta_regiao_mwmed, 2000-2019"}
+  tier: 3
+  source: "Form E3 fixed a priori, author's premise, no source (D183 V3, V4; D187 Z1, Z4, Z5a, Z5b); [MORIASI2007] and [MORIASI2015] for PBIAS and NSE"
+x6_n_boot:
+  value: 5000
+  tier: 3
+  source: "Bootstrap draws of the CI of the r (block bootstrap in each test half), informative, no power of decision; D187 Z6a (X6)"
+x6_block_months:
+  value: 12
+  tier: 3
+  source: "Moving-block length of the CI of the r, same block as E1 and X2; D187 Z6a (X6)"
+x6_seed_prefix:
+  value: [23, 46, 1]
+  tier: 3
+  source: "Seed [23, 46, 1, variant, direction, water model, subsystem]; variant 0 primary, 1 E1, 2 without Itaipu, 3 macro-region; direction 1 or 2; water model 1 cwatm, 2 h08, 3 miroc-integ-land, 4 watergap2-2e; subsystem 1 SE, 2 S, 3 NE, 4 N; D187 (X6), docs/baseline/SEEDS.md"
+x6_soc_variant:
+  value: default
+  tier: 3
+  source: "Socio-economic forcing variant read by the X6 qtot reader: default is histsoc in the baseline and 2015soc in the future (L34); any other value is refused until its set carries COMPLETE.json (D187 Z9)"
+x6_periods:
+  value: {baseline: [1985, 2014], future: [2041, 2070], dist_check: [2000, 2014]}
+  tier: 3
+  source: "Baseline and future windows of the Z8 descriptives and the window of the distribution check of Z6b; same windows as X1 and X2; D187 (X6)"
+x6_p10_quantile:
+  value: 0.10
+  tier: 3
+  source: "Quantile of the baseline below which a month counts as low emulated ENA (Z8); calendar-month P10 as the primary reading and the pooled P10 reported beside it; D187 Z8 (X6)"
+x6_earth_radius_m:
+  value: 6371008.8
+  tier: 3
+  source: "Mean Earth radius (IUGG) of the spherical cell area, 0.5 degree cells; D187 Z1 (X6)"
+x6_water_density_kg_m3:
+  value: 1000
+  tier: 3
+  source: "Density of water converting kg m-2 s-1 of runoff to m3 s-1 per m2; D187 Z1 (X6)"
+x7_scope:
+  value: {fleet: "operating thermal plants with water-dependent cooling units (39.635 GW, 620 plants)", coastal_exit_km: 25, sensitivity_coastal_km: [10, 50], air_only: excluded}
+  tier: 3
+  source: "Fleet of the trigger: the water-dependent operating thermal fleet, except the plants within 25 km of the coast (marine cooling), 10 and 50 km as sensitivities; the air-only thermal fleet has no water use and does not enter; author's premise, no source (D181, D183 V8, D189 H1)"
+x7_trigger:
+  value: {variable: dis, rule: "monthly dis strictly below the P10 of the calendar month of the member's own 1985-2014 baseline, at the snapped cell of the member", snap_window: 3, snap_rule: "cell with the largest mean baseline dis in the 3 x 3 neighbourhood of the plant cell, no minimum threshold, chosen per member (water model x GCM), ties to the first cell in latitude-longitude scan order", zero_p10: "never triggers, no plant excluded, GW reported by water model"}
+  tier: 3
+  source: "Trigger of D181 with the verdicts V5 to V8 of D183 and D189 H2; author's premise, no source"
+x7_trigger_quantile:
+  value: 0.10
+  tier: 3
+  source: "Quantile of the baseline below which a month triggers (P10); P5 and P20 are X8 sensitivities that do not run here; D181, D189 H2"
+x7_quantile_method:
+  value: linear
+  tier: 2
+  source: "Linear interpolation between order statistics, type 7 of [HYNDMAN1996] (numpy method linear); with 30 values per calendar month it gives exactly 3 of 30 baseline months below the P10 when there are no ties; D181 does not define the method; D189 H3"
+x7_periods:
+  value: {baseline: [1985, 2014], future: [2041, 2070]}
+  tier: 3
+  source: "Baseline and future windows (30 years each, 360 months, 30 values per calendar month); same windows as X1 and X2; D181, D189"
+x7_delta_pct:
+  value: [10, 25, 50, 100]
+  tier: 3
+  source: "Scaling delta of the derating: derate_GW = delta x GW under the trigger; the literature consulted holds no per-plant delta, the extremes are the envelope and the result is an envelope, never a forecast; author's premise, no source (D181, D189 H4)"
+x7_aggregation:
+  value: {models: "median of the 4 water models within each GCM", gcms: "median of the 5 GCMs", range: "minimum and maximum of the 5 per-GCM medians", dispersion: "minimum and maximum across water models of the median over GCMs"}
+  tier: 3
+  source: "Aggregation order of the X1 range (D176, D177); D189 H5"
+x7_n_boot:
+  value: 5000
+  tier: 3
+  source: "Bootstrap draws of the CI of the monthly national fraction under the trigger, same size as E1, X2 and X6; D189 H6"
+x7_block_months:
+  value: 12
+  tier: 3
+  source: "Moving-block length of the CI, same block as E1, X2 and X6; independent block indices for the baseline and for the future (different periods, no pairing); D189 H6"
+x7_ci_level:
+  value: 95
+  tier: 3
+  source: "Percentile interval of the CI (2.5 and 97.5); D189 H6"
+x7_seed_prefix:
+  value: [23, 47, 1]
+  tier: 3
+  source: "Seed [23, 47, 1, variant, scenario, GCM]; variant 0 primary, 1 consistent forcing in 3 water models, 2 primary restricted to the same 3 models; scenario 1 ssp126, 2 ssp370, 3 ssp585; GCM 1 to 5 in the order of datasets.yaml; the baseline indices are drawn first and the future indices next from the same generator; D189 H6, docs/baseline/SEEDS.md"
+x7_soc_variant:
+  value: default
+  tier: 3
+  source: "Socio-economic forcing variant read by the x7 dis reader: default is histsoc in the baseline and 2015soc in the future, 4 water models (L34); consistent is the historical 2015soc of CRAEI_isimip (watergap2-2e, h08, miroc-integ-land) plus the 2015soc future on disk, 3 water models, read only with COMPLETE.json and a verified sha256; D189 H7 (B5)"
+x7_soc_consistent_models:
+  value: [watergap2-2e, h08, miroc-integ-land]
+  tier: 3
+  source: "Water models that have 2015soc in both periods (ISIMIP_ACQUISITION_REPORT, D185, D186 O67); cwatm has only histsoc in the historical period"
+x7_coast:
+  value: {projection: "EPSG:5880", frame_lonlat: [-80, -40, -25, 12], zone_buffer_m: 30000, source: "Natural Earth ne_10m_coastline clipped to the frame before projecting, within 30 km of the Brazil outline"}
+  tier: 3
+  source: "Distance plant to coast by the Natural Earth 10 m coastline; the first attempt that projected the whole global file deformed the lines (X6_X7_AUDIT section 7); the line B of the audit; D189 H8"
+x1b_soc_variants:
+  value: {restricted: "default soc_variant (histsoc baseline, 2015soc future) restricted to the 3 water models of the consistent variant, SRI-12 read unchanged from x1_sri_<water model>.parquet", consistent: "soc_variant consistent: qtot historical 2015soc of CRAEI_isimip/_sets/b1_hist2015soc (COMPLETE.json present, sha256 verified) and qtot future 2015soc of raw_dir, 3 water models, SRI-12 recomputed by x1_sri.py"}
+  tier: 3
+  source: "Contrast that isolates the histsoc to 2015soc confounding of L34 in the SRI-12 of X1; author's premise, no source (D191 I1, I2)"
+x1b_models:
+  value: [h08, miroc-integ-land, watergap2-2e]
+  tier: 3
+  source: "Water models that have 2015soc in both periods (D185, D186 O67); cwatm has only histsoc in the historical period and stays out (D191 I1)"
+x1b_null:
+  value: {n_sim: 5000, protocol: "the protocol of x1_fleet_null.py and w4_fleet_null.py unchanged: threshold <= -1.5, R_D >= 2, operating hydro (Itaipu b, one site per plant) and water-dependent thermal (one site per cell), windows 360 (Jan/1985 to Dec/2014) and 349 (Dec/2041 to Dec/2070) of D173, capacity-weighted share, 12-month block bootstrap of each series with one block time index for all sites, each GCM simulated independently, GCM indicator = median over the water models, median of the 5 GCMs per simulation, cell distinguishable above the 97.5th percentile of the null", models_per_variant: 3, recomputed_for_each_variant: true}
+  tier: 3
+  source: "Same fleet null as x1null, recomputed with the same water models and the same variant so the excess is comparable (D177, D191 I2); the number of draws equals fleet_null_n_sim"
+x1b_seed:
+  value: {null_seed_key: null_seed, mark: 41, variant_marker: {restricted: 1, consistent: 2}, tail: "[fleet, indicator (3 = SRI), GCM index, water model index in [cwatm, h08, miroc-integ-land, watergap2-2e], 0]"}
+  tier: 3
+  source: "Seed [23, 41, variant marker, fleet, indicator, gcm, water model, 0]; marker 1 is the one of x1null (the restricted primary reproduces its published members), marker 2 marks the consistent variant (D191 I5); docs/baseline/SEEDS.md"
+x1b_output:
+  value: {tables: [x1b_excess, x1b_by_model, x1b_contrast], excess: "SRI-12 hydro excess in percentage points over the fleet null, median of the 5 GCMs (each GCM: median of its 3 water models), range across GCMs, by water model, by SSP, and the difference between variants (consistent minus restricted)", published_results_replaced: false}
+  tier: 3
+  source: "Outputs only in new x1b_* tables; no published X1 result is replaced (D191 I3, I4)"
+x3_h_indicators:
+  value: {primary: spi, range: [spei_hs, spei_pm, sri], sri_coupled_to_x7_trigger: true, sri_metric_level: "member (GCM x water model) then the median of the 4 water models per GCM", other_indicators_x7_series: "X7 aggregated by GCM: median of the water models in each month", x2_side_h: "the X2 series of x2_h_series (the SRI as the median of the 4 water-model shares)"}
+  tier: 3
+  source: "H of X3: SPI-12 as in E1 and X2; SPEI-HS, SPEI-PM and SRI-12 as the range; the SRI is flagged as mechanically coupled to the X7 trigger (same water model); author's premise, no source (D193 K1)"
+x3_window:
+  value: {baseline: ["1985-12", "2014-12"], future: ["2041-12", "2070-12"], months: 349, x7_truncated_to_window: true, x7_p10_baseline: "unchanged, the published one (30 years)", h_event: "share of operating hydro capacity (Itaipu b) with the 12-month index <= drought_spei_threshold, strictly above the P90 of the baseline share of the same GCM (E1 variant A; X2 Y7)"}
+  tier: 3
+  source: "Window of X2 (D182): 349 months in both periods; the X7 series is truncated to it; author's premise, no source (D193 K2)"
+x3_metric:
+  value: {primary: "E[G | H] - E[G] in GW", secondary: "ratio E[G | H] / E[G]", also: "P(H) in each window", change: "future minus baseline", G: ["GW under the X7 trigger scaled by delta", "GW derated by X2 (a low and high, tasmax; tmean as sensitivity)"]}
+  tier: 3
+  source: "Conditional difference of X2 (x2.conditional_difference) applied to the X7 series (D193 K3); author's premise, no source"
+x3_delta_pct:
+  value: [10, 25, 50, 100]
+  tier: 3
+  source: "Scaling delta of the X7 derating, derate_GW = delta x GW under the trigger (D189 H4); envelope, never a forecast; author's premise, no source (D193 K3)"
+x3_scope:
+  value: {coast_km_primary: 25, coast_km_sensitivity: [10, 50], x2_scopes: [water, air, total], x2_classes: [gas, steam, union, engine, all, all_ex_engine], x2_bounds: [low, high], x2_temperature: [tasmax, tmean], x2_primary: {scope: total, cls: all, bound: high, temperature: tasmax}}
+  tier: 3
+  source: "Coast scope of X7 (D189 H1) and fleet by scope and class of X2 (D182); author's premise, no source (D193 K4)"
+x3_thermal_sum:
+  value: {x2_term: "scope total, class all, bound high, temperature tasmax", x7_term: "delta 100%, coast 25 km", overlap: "not treated, the sum is a ceiling", c2_combined_derating: "not implemented"}
+  tier: 3
+  source: "Simple sum of X2 and X7 as a ceiling, with no treatment of the overlap of the two fleets (X7 fleet is a subset of the X2 water fleet), recorded as a limitation; author's premise, no source (D193 K5)"
+x3_hydro_exposed:
+  value: {hydro_capacity_gw: 103.450, formula: "excess_pp / 100 x hydro_capacity_gw", excess_source: "x1_fleet_null_indicators.csv, hydro, the 4 indicators of X1, by SSP", range: "min and max of the 4 indicators", derating_factor: none, added_to_thermal: false, c4_ratio: discarded}
+  tier: 3
+  source: "Hydro side in exposed capacity, beside the thermal side and never added (X6 did not validate the emulator); 103.450 GW is the operating hydro fleet (Itaipu b), FLEET_NULL_RESULTS.md; author's premise, no source (D193 K6, K7)"
+x3_ci:
+  value: {n_sim: 5000, block_months: 12, level_pct: 95, shared_index: "one index among H, X2 and X7 within a period", periods_independent: true, aggregation: "median of the 5 GCMs of the point, of the lower and of the upper bound, with the range of the point across GCMs"}
+  tier: 3
+  source: "Paired moving-block bootstrap of X2 (x2.bootstrap_weights); baseline and future drawn independently as in X7; 5,000 draws as in E1, X2 and X7 (D193 K8)"
+x3_seed:
+  value: {prefix: [23, 43, 1], layout: "[23, 43, 1, variant, indicator, scenario, GCM]", variant: {0: primary, 1: consistent forcing, 2: restricted to the same 3 water models}, indicator: {1: spi, 2: spei_hs, 3: spei_pm, 4: sri}, scenario: {0: baseline, 1: ssp126, 2: ssp370, 3: ssp585}, gcm: "1 to 5 in the order of datasets.yaml"}
+  tier: 3
+  source: "Seed of the X3 bootstrap; table of codes in docs/baseline/SEEDS.md (D193 K8)"
+x3_variants:
+  value: {primary: {code: 0, x7_forcing: "default soc_variant, 4 water models (histsoc baseline, 2015soc future)", label: "clima mais mudança de forçamento"}, consistent: {code: 1, x7_forcing: "2015soc in both periods, 3 water models"}, restricted: {code: 2, x7_forcing: "primary restricted to the same 3 water models"}, h_indicator: spi, coast_km: 25, side: "X7 only"}
+  tier: 3
+  source: "Forcing sensitivity on the X7 side with H by the SPI-12 (L34, D191, D193 K9)"
+x3_candidates:
+  value: {C1: "implemented (conditional thermal GW under the hydro drought)", C2: "not implemented", C3: "implemented as the hydro exposed capacity beside the thermal side (K6)", C4: "discarded", C5: "implemented as the paired CI (K8)", fig7: "left to the text phase (K11)"}
+  tier: 3
+  source: "Candidates of docs/extension/X3_AUDIT.md section 4 and the author's verdicts K5 to K8, K11 (D193)"
+x3_output:
+  value: {tables: [x3_conditional, x3_conditional_x2, x3_thermal_sum, x3_hydro_exposed, x3_side_by_side, x3_ci, x3_variants], label_primary: "clima mais mudança de forçamento", text_rule: "the coincidence comes from the same precipitation factor; the text does not call it causal amplification; the X3 is a sensitivity analysis with delta of tier 3, the author's premise", published_results_replaced: false}
+  tier: 3
+  source: "Output definition and text rule of X3 (D193 K10)"
+x8_sensitivities:
+  value:
+    primary: {quantile: 0.10, comparison: strict_below, snap: "3x3", p10_years: null}
+    S1: {quantile: 0.05, comparison: strict_below, snap: "3x3", p10_years: null}
+    S2: {quantile: 0.20, comparison: strict_below, snap: "3x3", p10_years: null}
+    S3: {quantile: 0.10, comparison: at_or_below, snap: "3x3", p10_years: null}
+    S4: {quantile: 0.10, comparison: strict_below, snap: own_cell, p10_years: null}
+    S5: {quantile: 0.10, comparison: strict_below, snap: "3x3", p10_years: [2000, 2014]}
+    scope: {base: "X7 primary (default soc_variant: histsoc baseline, 2015soc future; 4 water models)", fleet: "operating thermal plants with water-dependent cooling units, coastal exit 25 km (24.089 GW)", delta_pct: [10, 25, 50, 100], trigger_window: "months of 1985-2014 (baseline) and 2041-2070 (future)", x6_grid: "not part of X8 (already executed, D187)"}
+  tier: 3
+  source: "Five sensitivities of the X7 trigger: S1 P5, S2 P20 (D181), S3 at or below the P10 (D183 V7), S4 own cell without snap (D183 V6), S5 P10 of 2000-2014 with the trigger evaluated over 1985-2014 (D183 V5); author's premise, no source (D195 P1)"
+x8_quantile:
+  value: {method: linear, type: 7, reference: HYNDMAN1996, expected_below_months: {S1: "2 of 30", S2: "6 of 30", S3: "3 of 30", S4: "3 of 30", S5: "2 of 15 (the 2000-2014 window)"}, comparison_across_sensitivities: "increments (pp and GW) and ratios future over baseline, never levels"}
+  tier: 3
+  source: "Quantile type 7 as in the X7 (D189 H3); the baseline fraction under the trigger is not 10% by construction in S1, S2 and S5, so the sensitivities are compared by increments and ratios (D195 P2); HYNDMAN1996"
+x8_materiality:
+  value: {sensitivity: S5, statistic: "median over the 5 GCMs of the per-GCM increment (future minus baseline) of the fraction of the 24.089 GW fleet under the trigger, in percentage points (each GCM: monthly median of the 4 water models)", reference: "95% CI of the primary increment: x7_ci.csv, variant 0, stat diff, gcm median_of_5 (lo and hi, fraction)", rule: "material when the S5 median increment is outside that CI in at least one scenario", consequence: "if material the X7 result is not read as climate (D186) and the fact enters L37; the same test is reported for S1 to S4 as information only"}
+  tier: 3
+  source: "Level of 'materially' of D183 V5, fixed here before any result; author's premise, no source (D195 P3)"
+x8_p10_zero:
+  value: {S3: "months with a P10 equal to zero count as trigger (discharge at or below zero)", list_s3: "plants with a zero P10 in some calendar month, with their GW, by water model", S4: "a plant whose own cell has no valid discharge or an always-zero discharge is listed with its GW and is not excluded; under the strict rule it never fires"}
+  tier: 3
+  source: "Zero P10 and cells without discharge are listed, never excluded (D195 P4, P5; D183 V7)"
+x8_x3_c1:
+  value: {statistic: "E[G | H], E[G], their difference and ratio, baseline and future, as in X3 K3", H: "SPI-12 (X3 K1)", delta_pct: 100, coast_km: 25, window: "349 months of X3 K2 (1985-12 to 2014-12; 2041-12 to 2070-12)", G: "X7 GW under the trigger of the sensitivity, monthly median of the 4 water models", ci: "X3 K8: one block index of 12 months between H and G within a period, baseline and future independent, 5,000 draws, 95% percentile, median of the 5 GCMs and range"}
+  tier: 3
+  source: "Propagation of each sensitivity to the C1 of the X7 in the X3 (D195 P6)"
+x8_seed:
+  value: {prefix_c1: [23, 48, 1], prefix_ci: [23, 48, 2], layout: "[23, 48, 1 or 2, sensitivity, scenario, GCM]", sensitivity: {0: primary, 1: S1, 2: S2, 3: S3, 4: S4, 5: S5}, scenario: {0: baseline, 1: ssp126, 2: ssp370, 3: ssp585}, gcm: "1 to 5 in the order of datasets.yaml", prefix_1: "C1 of the X3 (P6)", prefix_2: "CI of the monthly national fraction (H6 of the X7)"}
+  tier: 3
+  source: "Seeds of the X8 bootstrap; table of codes in docs/baseline/SEEDS.md (D195 P6)"
+x8_output:
+  value: {tables: [x8_gw_trigger, x8_derate, x8_ci, x8_materiality, x8_p10_zero, x8_nosnap, x8_x3_c1], published_results_replaced: false, label: "clima mais mudança de forçamento (histsoc baseline, 2015soc future, 4 water models)"}
+  tier: 3
+  source: "Output definition of the X8; no published X7 or X3 output is changed (D195 P7)"
+
+# ---- X9 (D198): seasonality of the compound events, validation of the GEM fleet, partition of the variance
+x9_season:
+  value:
+    components: {1: x7_fraction_profile, 2: x2_derate_profile, 3: sum_profile, 4: e1_joint_events, 5: x7_conditional_by_season}
+    seasons: {DJF: [12, 1, 2], MAM: [3, 4, 5], JJA: [6, 7, 8], SON: [9, 10, 11]}
+    hemisphere: south
+    x7: {variant: 0, coast_km: 25, delta_pct: 100, windows: {baseline: "1985-01 to 2014-12 (360 months)", future: "2041-01 to 2070-12 (360 months)"}, quantities: ["fraction of the 24.089 GW fleet under the trigger (pp)", "GW under the trigger at delta 100%"], aggregation: "calendar-month means of each member (water model x GCM), median over the 4 water models, median over the 5 GCMs"}
+    x2: {selection: [total, all, high, tasmax], window: "349 months of X2 (1985-12 to 2014-12; 2041-12 to 2070-12)", quantity: "derated GW"}
+    sum: {definition: "X7 GW under the trigger at delta 100% plus the X2 derated GW as one series (X3 K5), 349-month window; a ceiling with no treatment of the overlap (L38)"}
+    profile: "calendar-month mean of the period weighted by the number of months of each calendar month; the increase is future minus baseline"
+    conditional: {H: "SPI-12 event: capacity share of the hydro fleet in drought strictly above the baseline P90 of the same GCM (E1 variant A, X3 K1)", G: "X7 GW under the trigger at delta 100%, 25 km, median of the 4 water models (X3)", window: "349 months of X3 K2", statistic: "E[G | H, season], E[G | season], difference, ratio and P(H | season) by season", note: "the SPI-12 and the other 12-month indicators smooth the seasonality, so H is detailed by season and never by month"}
+    ci: {n_sim: 5000, block_months: 12, level: 0.95, method: "one moving-block index of 12 months for all the series of the period (paired); baseline and future drawn independently; median of the per-GCM bounds for the median of the 5 GCMs"}
+  tier: 3
+  source: "Seasonal profiles of the increase of the X7 trigger, the X2 derating and their sum, and the conditional E[G | H] by season, with the K8 method of the X3 (D198 S1); author's definition (D197 R1), no external source"
+x9_events:
+  value:
+    source_series: "e1_hedge_series.csv, reused without recomputation (E1 definitions and windows)"
+    pairs: [[spi, spi], [spei, spei], [spei, heat], [spi, heat], [spei, any_spei], [spi, any_spi], [spei, heat_cal], [spi, heat_cal]]
+    primary_pair: [spi, spi]
+    fleet: operating
+    variant: A
+    event: "series strictly above the baseline P90 of the same GCM (E1 variant A), applied unchanged to the baseline and the future; joint event = H and T in the same month"
+    windows: {baseline: "1985-01 to 2014-12 (360 months)", future: "2042-01 to 2070-12 (348 months, E1)"}
+    statistic: "joint events per calendar month: count and frequency, baseline and future, by scenario and GCM; median of the 5 GCMs"
+    gate_g3: "the monthly counts add up exactly to the total count of the E1 (P_HT x months of e1_hedge_metrics.csv, variant A, block 12)"
+  tier: 3
+  source: "Seasonality of the compound events H and T of the E1 (D198 S1); definitions and windows of the E1 (D140, E1_spec)"
+x9_validation:
+  value:
+    fleets: {gem_raw: "GEM tracker 2026-08-09, Brazil, operating, as in the B4 (Itaipu 14,000 MW whole plant)", craei: "operating fleet of the pipeline after the fleet overrides of D172 (Itaipu b, 7,000 MW)"}
+    references: {aneel: "ANEEL SIGA daily snapshot 2026-11-12 (B4; Itaipu 7,000 MW, Brazilian part)", ons: "ONS CAPACIDADE_GERACAO snapshot in staging (effective power, units in operation)", epe: "EPE BEN 2026 synthesis (base year 2025) and BEN 2025 report table 8.4 (base year 2024)"}
+    categories: [hydro, thermal_total, thermal_gas, thermal_coal, thermal_oil, thermal_biomass, nuclear]
+    subsystem: "hydro and thermal by subsystem (N, NE, S, SE/CO) where the reference has the subsystem (ONS); the plant to subsystem map of the X6 for hydro and the macro-region of the plant state for thermal (D186)"
+    flag_pct: 5
+    flag_note: "difference above 5% of the reference is flagged; author's premise, tier 3, no power of decision"
+    b4_reproduction: "the B4 tables (GEM by source and status, SIGA by source and phase, SIGA thermal by fuel and phase, GEM against SIGA by type) are reproduced with the same values before any EPE or ONS row is added (gate G1)"
+    epe_reference_mw: {ben2026_base2025: {hydro: 110237, thermal: 49252, nuclear: 1990, wind: 34707, solar: 64793, total: 260979}, ben2025_base2024: {hydro: 109864, thermal: 46239, nuclear: 1990, wind: 29533, solar: 12576, total: 200202}}
+    epe_note: "the EPE documents acquired carry hydro, thermal in total, nuclear, wind and solar; thermal by fuel and by subsystem are not in them, so those rows have no EPE reference; the BEN 2026 thermal includes the distributed generation"
+  tier: 3
+  source: "Validation of the GEM fleet against ANEEL, EPE and ONS (D198 S2); ANEEL part from the B4 (AUDIT_GEM_SIGA); EPE BEN 2026 p. 51 and BEN 2025 table 8.4 (report p. 159, PDF p. 176); BEN 2026 synthesis p. 51; flag of 5% is the author's premise"
+x9_variance:
+  value:
+    method: "sum-of-squares partition of a balanced design, one value per cell: main effects and interactions, the highest-order interaction taken as the residual; the shares add up to 1"
+    x1: {quantity: "excess of the hydro exposure (pp) of the X1, hydro fleet", factors: {gcm: 5, ssp: 3, indicator: 4}, indicators: [SPI-12, SPEI-HS, SPEI-PM, SRI-12], source_tables: ["w4_fleet_null_cells.csv", "x1_fleet_null_cells.csv"], sri: "median of the 4 water models by GCM", cells: 60}
+    x7: {quantity: "increment of GW under the trigger (future minus baseline mean), X7 primary 25 km, histsoc to 2015soc", factors: {gcm: 5, ssp: 3, water_model: 4}, source_table: "x7_gw_trigger.csv (members)", cells: 60}
+    benchmark: "the drought indicator (author's reading); if the author defines another meaning the execution stops and asks"
+    reference: HAWKINS2009
+  tier: 3
+  source: "Partition of the variance among GCM, SSP and the drought indicator (X1) or the water model (X7), in the style of HAWKINS2009 (D198 S3); author's definition"
+x9_seed:
+  value: {prefix: [23, 49, 1], layout: "[23, 49, 1, component, scenario, GCM]", component: {1: x7_fraction_profile, 2: x2_derate_profile, 3: sum_profile, 4: e1_joint_events, 5: x7_conditional_by_season}, scenario: {0: baseline, 1: ssp126, 2: ssp370, 3: ssp585}, gcm: "1 to 5 in the order of datasets.yaml"}
+  tier: 3
+  source: "Seeds of the X9 bootstrap; table of codes in docs/baseline/SEEDS.md (D198 S1)"
+x9_output:
+  value: {tables: [x9_season_profiles, x9_season_events, x9_season_conditional, x9_fleet_validation, x9_variance_x1, x9_variance_x7], published_results_replaced: false, label: "clima mais mudança de forçamento (histsoc baseline, 2015soc future) on the X7 side, as in D197 R4"}
+  tier: 3
+  source: "Output definition of the X9; no published table is changed (D198)"

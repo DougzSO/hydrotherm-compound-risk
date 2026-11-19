@@ -1,0 +1,285 @@
+# Ordered phases of `python main.py <COUNTRY>` (Phase 7, docs/PIPELINE.md). Input tokens and the completion
+# criterion are described in src/craei/pipeline.py. `long: true` phases run only when named (--only / --force).
+# Scripts live in scripts/ and run with the repository root as working directory.
+phases:
+  - name: acquire
+    description: ISIMIP3b, W5E5 and auxiliary data acquisition (network, days; manual)
+    long: true
+    scripts: [02_acquire.py, 04_full_acquire.py]
+    inputs: []
+    outputs: ["raw:manifest.json"]
+
+  - name: geo
+    description: Natural Earth geometry cache; the GADM 4.1 map layers are a pinned input (pinned_inputs below), verified here and never rebuilt unless geo_base.py is run with --rebuild-gadm
+    scripts: [geo_base.py]
+    inputs: []
+    outputs: ["geo:natural_earth_brazil.gpkg", "geo:gadm_brazil.gpkg"]
+
+  - name: inventory
+    description: plant and unit inventory (Spec step 1), with the GEM overrides of config/fleet_overrides.yaml (D172); the plants.parquet written here (basin_id null) is an intermediate read by spatial, and its final version is an output of spatial
+    scripts: [05_plants.py, 05b_plant_units.py]
+    inputs: ["raw:gem/*.xlsx", "raw:boundaries/ne_10m_coastline.*", "config:fleet_overrides.yaml"]
+    outputs: ["processed:plant_units.parquet", "processed:plants_discarded.csv"]
+
+  - name: spatial
+    description: grid and catchment mapping (Spec step 3); 05_plants.py runs again after 06_spatial.py because it attaches basin_id from catchment_validation.csv, so plants.parquet comes out complete in a single pass
+    scripts: [06_spatial.py, 05_plants.py]
+    inputs: ["phase:inventory", "raw:gadm/gadm41_{iso}.gpkg", "raw:boundaries/hydrobasins/*.zip", "rawcov:climate/isimip3b/gfdl-esm4/historical/tasmax/gfdl-esm4_historical_tasmax_{iso}.nc"]
+    outputs: ["processed:plant_cell.parquet", "processed:catchment_weights.parquet", "processed:catchment_validation.csv", "processed:plants.parquet"]
+
+  - name: indices
+    description: daily heat and precipitation indices (Spec step 4)
+    long: true
+    scripts: [04_daily_indices.py]
+    inputs: ["phase:spatial", "rawcov:climate/isimip3b/*/*/tasmax/*_{iso}.nc", "rawcov:climate/isimip3b/*/*/pr/*_{iso}.nc"]
+    outputs: ["processed:indices_daily.parquet"]
+
+  - name: hydro
+    description: PET, monthly water balance and SPEI/SPI (Spec step 5)
+    long: true
+    scripts: [07_water_balance.py, audit_tx_tn_and_pet_truncation.py, 08_spei.py]
+    inputs: ["phase:spatial", "rawcov:climate/isimip3b/*/*/tasmax/*_{iso}.nc", "rawcov:climate/isimip3b/*/*/tasmin/*_{iso}.nc", "rawcov:climate/isimip3b/*/*/pr/*_{iso}.nc"]
+    outputs: ["processed:water_balance_cell.parquet", "processed:water_balance_catchment.parquet", "processed:spei.parquet", "processed:truncated_pet_cells.parquet"]
+
+  - name: hazards
+    description: plant-level hazard table (step 7)
+    scripts: [09_consolidate.py]
+    inputs: ["phase:hydro", "phase:indices", "phase:spatial"]
+    outputs: ["processed:plant_hazards.parquet", "processed:plant_hazards_r_d_baseline_zero.csv"]
+
+  - name: w5e5
+    description: "observed W5E5 SPEI/SPI and E1 inputs (the raw .nc files are not in the manifest, so they are hashed directly)"
+    scripts: [24_w5e5_spei_validation.py, e1_w5e5_inputs.py]
+    inputs: ["phase:spatial", "phase:hazards", "raw:climate/w5e5v2.0/*/*.nc"]
+    outputs: ["processed:spei_w5e5.parquet", "processed:water_balance_catchment_w5e5.parquet", "processed:w5e5_hydro_spi12.parquet", "processed:w5e5_thermal_cells_monthly.parquet"]
+
+  - name: w3
+    description: axis 1 heat exposure (W3a-W3g), thresholds, Table 1 and curves inputs
+    scripts: [w3_heat_fuel.py, w3_agreement.py, w3_influence.py, w3_bootstrap.py, w3_scenario.py, w3_sensitivity.py, w3_tx40.py, w3_gcm_exclusion.py, w3f7_sensitivity.py, w3_table1.py, w3_curves.py, th1_relative_threshold.py, th1_fleet_gw.py, w3g_heat_levels.py]
+    inputs: ["phase:hazards", "phase:inventory", "phase:spatial", "phase:indices", "rawcov:climate/isimip3b/*/*/tasmax/*_{iso}.nc"]
+    outputs: ["tables:w3_heat_summary.csv", "tables:w3_heat_agreement.csv", "tables:w3_heat_influence.csv", "tables:w3_heat_bootstrap_shares.csv", "tables:w3_heat_scenario_contrast.csv", "tables:w3_heat_sensitivity.csv", "tables:w3_tx40_curves.csv", "tables:w3_gcm_exclusion.csv", "tables:w3f7_planned_vs_operating.csv", "tables:w3_table1.csv", "tables:w3_curves_plot.csv", "tables:th1_fleet_gw.csv", "tables:w3g_heat_cell_class.csv", "tables:w3g_heat_level_classes.csv", "tables:th1_relative_threshold.csv", "tables:th1_thresholds.csv", "tables:th1_baseline_exceedance.csv", "tables:w3_gcm_exclusion_contrast.csv", "tables:w3_gcm_exclusion_rank.csv", "tables:w3_heat_bootstrap_paired.csv", "tables:w3_heat_by_gcm_wide.csv", "tables:w3_heat_curves_by_gcm.csv", "tables:w3_heat_planned_vs_operating.csv", "tables:w3_heat_scenario_by_gcm.csv", "tables:w3_heat_sensitivity_headline.csv", "tables:w3g_heat_change_classes.csv", "tables:w3g_heat_class_shift.csv", "tables:w3g_heat_level_x_delta.csv"]
+
+  - name: w4
+    description: axis 2 drought exposure, null models, leave-one-out, drought classes (W4a-W4h)
+    scripts: [w4_null.py, w4b_excess_over_null.py, w4c_null_spi.py, w4c_null_thermal.py, w4c_spi_vs_spei.py, w4d_leave_one_out.py, w4f_threshold_grid.py, w4g_drought_levels.py, w4r_null_production.py, w4g_rev.py, w4h_coexposure.py, w4i_null_mw_ci.py, w4j_null_tail_stability.py]
+    inputs: ["phase:hazards", "phase:inventory", "phase:spatial", "phase:w3"]
+    outputs: ["tables:w4_null_rates.csv", "tables:w4b_excess_over_null.csv", "tables:w4b_agreement.csv", "tables:w4c_null_rates_spi.csv", "tables:w4c_null_rates_thermal.csv", "tables:w4c_spi_vs_spei.csv", "tables:w4d_leave_one_out.csv", "tables:w4f_threshold_grid.csv", "tables:w4g_fd_unit_values.csv", "tables:w4g_null_percentiles.csv", "tables:w4h_coexposure.csv", "tables:w4grev_null_percentiles.csv", "tables:w4grev_drought_level_classes.csv", "tables:w4grev_drought_change_classes.csv", "tables:w4r_null_percentiles.csv", "tables:w4i_null_mw_ci.csv", "tables:w4j_null_tail_stability.csv", "tables:w4g_drought_change_classes.csv", "tables:w4g_drought_level_classes.csv", "tables:w4g_null_rd_bins.csv", "tables:w4r_emulator_validation.csv", "tables:w4r_null_rd.csv"]
+
+  - name: coexposure
+    description: Table 3 (w5_table3_gcm_mean.py writes table3_coexposure.csv, which w3h_state_coexposure.py reads, so it runs first), heat x drought co-exposure by state, W5 sensitivity table
+    scripts: [w5_table3_gcm_mean.py, w3h_state_coexposure.py, w5_sensitivity.py]
+    inputs: ["phase:w3", "phase:w4", "phase:inventory", "phase:spatial", "geo:natural_earth_brazil.gpkg"]
+    outputs: ["tables:w3h_state_coexposure.csv", "tables:table3_coexposure.csv", "tables:table3_coexposure_gcm_mean.csv", "tables:w5_sensitivity.csv"]
+
+  - name: e1
+    description: hydrothermal hedge failure (E1) and co-location check
+    scripts: [e1_hedge.py, e1_colocation.py, e1_shift_years.py]
+    inputs: ["phase:w5e5", "phase:hazards", "phase:inventory", "phase:spatial", "phase:coexposure", "geo:natural_earth_brazil.gpkg"]
+    outputs: ["tables:e1_hedge_observed.csv", "tables:e1_hedge_metrics.csv", "tables:e1_hedge_delta.csv", "tables:e1_hedge_summary.csv", "tables:e1_hedge_series.csv", "tables:e1_hedge_criterion.csv", "tables:e1_colocation.csv", "tables:e1_shift_years.csv"]
+
+  - name: e3
+    description: SPEI against observed natural inflow (ONS ENA) and hit rate
+    scripts: [e3_ena_validation.py, e3_hit_rate.py]
+    inputs: ["phase:w5e5", "phase:inventory", "phase:spatial", "rawcov:validation/ons_ena/ENA_Diario_por_Subsistema-*.csv"]
+    outputs: ["processed:ena_monthly.parquet", "tables:e3_spearman.csv", "tables:e3_regional_series.csv", "tables:e3_episodes.csv", "tables:e3_hit_rate.csv"]
+
+  - name: w6
+    description: 3-GCM subset, k/5 agreement, non-monotonicity
+    scripts: [w6_gcm_subset.py, w6_nonmonotonicity.py]
+    watch: ["../src/craei/nulls/fleet_null_core.py"]
+    inputs: ["phase:e1", "phase:w4", "phase:hazards", "phase:spatial", "phase:coexposure", "geo:natural_earth_brazil.gpkg"]
+    outputs: ["tables:w6_agreement_k.csv", "tables:w6_subset_coextreme.csv", "tables:w6_subset_e1.csv", "tables:w6_subset_excess.csv", "tables:w6_nonmono_gcm.csv", "tables:w6_nonmono_plants.csv"]
+
+  - name: article
+    description: article figures and tables (written to data/outputs/article)
+    scripts: ["article/build_all.py --promote"]
+    watch: ["article/*.py", "article_map_utils.py"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:w3", "phase:w4", "phase:coexposure", "phase:e1", "phase:e3", "phase:w6", "geo:gadm_brazil.gpkg", "geo:natural_earth_brazil.gpkg"]
+    outputs:
+      - "article:figures/fig1_heat_class_map.png"
+      - "article:figures/fig2_threshold_curves.png"
+      - "article:figures/fig3_drought_exposure_map.png"
+      - "article:figures/fig4_excess_over_null.png"
+      - "article:figures/fig5a_state_coexposure_hydro.png"
+      - "article:figures/fig5b_state_coexposure_thermal.png"
+      - "article:figures/fig6_thermal_heat_by_fuel.png"
+      - "article:figures/fig7_e1_hedge.png"
+      - "article:figures/fig8_e3_ena.png"
+      - "article:tables/table0_parameters.csv"
+      - "article:tables/table1_fleet_capacity.csv"
+      - "article:tables/table2_leave_one_out.csv"
+      - "article:tables/table3_coexposure_crosstab.csv"
+      - "article:tables/table3_crosstab_main.csv"
+      - "article:tables/table0_parameters.md"
+      - "article:tables/table1_fleet_capacity.md"
+      - "article:tables/table2_leave_one_out.md"
+      - "article:tables/table2_sensitivity_itaipu_a.csv"
+      - "article:tables/table2_sensitivity_itaipu_a.md"
+      - "article:tables/table3_coexposure_crosstab.md"
+      - "article:tables/table3_crosstab_main.md"
+      - "article:tables/table3_crosstab_supplementary.md"
+      - "article:tables/table3_median_reference.csv"
+      - "article:tables/table3_median_reference.md"
+
+  - name: fleetnull
+    description: fleet null for the stationary-variability test, block 12 on a common time index, own series, windows 360/349, capacity weighted, 5,000 draws (D1, D4, D5, D167 to D170; B19); sensitivities in separate labelled outputs. w4_null, w4b, w4c_* and w4i stay as they are
+    scripts: [w4_fleet_null.py]
+    watch: ["../src/craei/nulls/fleet_null_core.py"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:hydro", "phase:hazards", "phase:w4"]
+    outputs: ["tables:w4_fleet_null_cells.csv", "tables:w4_fleet_null_median.csv", "tables:w4_fleet_null_k.csv", "tables:w4_fleet_null_sensitivity.csv", "tables:w4_fleet_null_sens_k.csv", "tables:w4_fleet_null_assets_ci.csv", "tables:w4_fleet_null_sanity.csv"]
+
+  - name: x5
+    description: paired benchmark of the Pearson III fallback against the log-logistic PWM fit (B3); check_headlines reads x5_p3_share_stored.csv. x5_timing.csv and the seconds column of x5_decision.csv are wall-clock measurements
+    scripts: [x5_pearson3_tail.py]
+    watch: ["../src/craei/nulls/fleet_null_core.py"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:hydro", "phase:hazards"]
+    outputs: ["tables:x5_convergence.csv", "tables:x5_timing.csv", "tables:x5_fd_diff.csv", "tables:x5_baseline_share.csv", "tables:x5_p3_share_stored.csv", "tables:x5_headline_excess.csv", "tables:x5_decision.csv"]
+
+  - name: x1
+    description: "SPEI-PM-12 (FAO-56 Penman-Monteith on the GCM series bias-adjusted to W5E5) and SRI-12 (qtot, 5 GCMs x 4 water models) for the Brazilian hydro catchments and thermal cells, with gates G1-G5 (D176, X1_AUDIT; no excess and no null). Heavy parquet in path:x_dir. The inputs are hashed directly (raw:) because the extension files are not in manifest.json"
+    scripts: [x1_pm.py, x1_sri.py, x1_pm_hs_ratio.py, x1_gates.py]
+    watch: ["../src/craei/hazards/x1.py", "../src/craei/hazards/pet.py"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:hydro", "rawcov:climate/isimip3b/*/*/tasmax/*_{iso}.nc", "rawcov:climate/isimip3b/*/*/tasmin/*_{iso}.nc", "raw:climate/isimip3b/*/*/rsds/*.nc", "raw:climate/isimip3b/*/*/sfcwind/*.nc", "raw:climate/isimip3b/*/*/hurs/*.nc", "raw:climate/isimip3b_water/*/*/*/qtot/*.nc"]
+    outputs: ["path:x_dir", "tables:x1_gates.csv", "tables:x1_spei_pm_fit.csv", "tables:x1_sri_zero_counts.csv", "tables:x1_sri_fit.csv"]
+
+  - name: x1null
+    description: "fleet null (the protocol of fleetnull, D167 to D170) for SPEI-PM-12 and SRI-12 (20 members, D176 f) and the range of the four indicators SPEI-HS, SPEI-PM, SPI-12 and SRI-12 (D177); SPEI-HS and SPI-12 are read from the fleetnull tables, never rewritten"
+    scripts: [x1_fleet_null.py]
+    watch: ["w4_fleet_null.py", "../src/craei/nulls/fleet_null_core.py"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:hydro", "phase:hazards", "phase:fleetnull", "phase:x1"]
+    outputs: ["tables:x1_fleet_null_cells.csv", "tables:x1_fleet_null_median.csv", "tables:x1_fleet_null_k.csv", "tables:x1_fleet_null_members.csv", "tables:x1_fleet_null_wmodel.csv", "tables:x1_fleet_null_indicators.csv", "tables:x1_range.csv", "tables:x1_fleet_null_sanity.csv"]
+
+  - name: x2
+    description: "derating of thermal capacity by ambient temperature (D179, D182): monthly mean of max(0, T - 15 C) per GCM, scenario, cell and month (tasmax and Tmean, cache D174, independent of the range of a), derated GW by scope x class x bound x variant, the incremental table (future minus baseline) and the derating conditional on hydro drought with a paired block bootstrap (4 indicators), gates G1-G4. Heavy parquet in path:x_dir. The extension files are not in manifest.json, so the inputs are hashed directly"
+    scripts: [x2_excess.py, x2_derate.py, x2_conditional.py, x2_gates.py]
+    watch: ["x2_common.py", "../src/craei/hazards/x2.py", "../src/craei/hazards/x1.py", "e1_populations.py", "../src/craei/exposure/hedge.py"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:hydro", "phase:hazards", "phase:e1", "phase:x1", "raw:gem/*.xlsx", "config:fleet_overrides.yaml", "rawcov:climate/isimip3b/*/*/tasmax/*_{iso}.nc", "rawcov:climate/isimip3b/*/*/tasmin/*_{iso}.nc"]
+    outputs: ["path:x_dir", "tables:x2_unit_class.csv", "tables:x2_capacity.csv", "tables:x2_derate_mean.csv", "tables:x2_incremental.csv", "tables:x2_h_series.csv", "tables:x2_conditional_gcm.csv", "tables:x2_conditional.csv", "tables:x2_conditional_delta.csv", "tables:x2_gates.csv"]
+
+  - name: x6_map
+    description: "official plant-to-subsystem map of the hydro pool from the ONS capacity file (D184, D186): matching tiers, Itaipu in SE in the primary with the sensitivity flag, macro-region fallback; tables x6_subsystem_map.csv and companions. The ONS capacity file is hashed directly (raw:), adopted in raw_dir with SOURCE.json"
+    scripts: [x6_subsystem_map.py]
+    watch: ["../src/craei/inventory/ons_map.py", "e1_populations.py", "w3h_state_coexposure.py"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:coexposure", "geo:natural_earth_brazil.gpkg", "raw:validation/ons_capacidade/CAPACIDADE_GERACAO.parquet"]
+    outputs: ["tables:x6_subsystem_map.csv", "tables:x6_map_summary.csv", "tables:x6_subsystem_totals.csv", "tables:x6_itaipu_a4.csv", "tables:x6_uncertain_assignments.csv", "tables:x6_ons_unmatched.csv"]
+
+  - name: x6
+    description: "ENA emulator E3 (ENA of the subsystem on the qtot summed over the union of the catchment cells, 2 parameters, no lag), out-of-sample validation in both directions against the ONS ENA 2000-2019, gates, sensitivity grid, block-bootstrap CI of r, E1, no-Itaipu and macro-region sensitivities, distribution check on the historical GCMs and, only where validated, the future ENA and its descriptives (D180, D183, D187). Cache D174 in tmp_dir/x6_cache; heavy parquet in path:x_dir; digest of X6_PRERUN.txt checked before any metric. Inputs hashed directly (raw:)"
+    scripts: [x6_emulator.py, x6_gates.py]
+    watch: ["../src/craei/hazards/x6.py", "../src/craei/hazards/x1.py", "../src/craei/exposure/hedge.py", "../docs/extension/X6_PRERUN.txt"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:x6_map", "rawcov:validation/ons_ena/ENA_Diario_por_Subsistema-*.csv", "raw:climate/isimip3a_water/*/gswp3-w5e5/qtot/*.nc", "raw:climate/isimip3a_water/*/gswp3-w5e5/dis/*.nc", "raw:climate/isimip3b_water/*/*/*/qtot/*.nc"]
+    outputs: ["path:x_dir", "tables:x6_gates.csv", "tables:x6_params.csv", "tables:x6_grid.csv", "tables:x6_ci.csv", "tables:x6_dist_check.csv", "tables:x6_ena_summary.csv", "tables:x6_cells.csv", "tables:x6_nan_cells.csv", "tables:x6_sens_e1.csv", "tables:x6_sens_no_itaipu.csv", "tables:x6_sens_macro.csv", "tables:x6_params_sens.csv", "tables:x6_construction_gates.csv"]
+
+  - name: x7
+    description: "low-flow trigger for the water-cooled thermal fleet (D181, D183, D189): distance of each plant to the Natural Earth coast, monthly dis of each member strictly below the P10 of its own calendar-month baseline at its own 3 x 3 snapped cell (linear quantile), GW under the trigger per month, member and scenario for the 25, 10 and 50 km coastal scopes, derating by delta, block-bootstrap CI and the forcing contrast of the soc_variant (default 4 water models, consistent 3 water models read only with COMPLETE.json and a verified sha256). Cache D174 in tmp_dir/x7_cache; heavy parquet in path:x_dir; digest of X7_PRERUN.txt checked before any result. Inputs hashed directly (raw:); the COMPLETE.json of CRAEI_isimip/_sets/b1_hist2015soc is hashed through raw_dir"
+    scripts: [x7_coast.py, x7_trigger.py, x7_gates.py]
+    watch: ["x2_common.py", "../src/craei/hazards/x7.py", "../src/craei/hazards/x2.py", "../src/craei/hazards/x1.py", "../src/craei/exposure/hedge.py", "../docs/extension/X7_PRERUN.txt"]
+    inputs: ["phase:inventory", "phase:spatial", "raw:gem/*.xlsx", "config:fleet_overrides.yaml", "geo:natural_earth_brazil.gpkg", "raw:boundaries/ne_10m_coastline.*", "raw:climate/isimip3b_water/*/*/*/dis/*.nc", "raw:../../CRAEI_isimip/_sets/b1_hist2015soc/COMPLETE.json"]
+    outputs: ["path:x_dir", "tables:x7_coast.csv", "tables:x7_gw_trigger.csv", "tables:x7_derate.csv", "tables:x7_ci.csv", "tables:x7_soc_contrast.csv", "tables:x7_p10_zero.csv", "tables:x7_snap.csv", "tables:x7_gates.csv"]
+
+  - name: x1b
+    description: "SRI-12 of X1 under a consistent socio-economic forcing (L34, D189 H7, D191): x1_sri.py with soc_variant consistent (qtot historical 2015soc of CRAEI_isimip, COMPLETE.json and sha256 verified, plus the 2015soc SSP files of raw_dir, 3 water models), the fleet null of x1null recomputed for the primary restricted to the same 3 water models and for the consistent variant (5,000 draws, windows of D173, seeds [23, 41, marker, ...]), hydro excess over the null, by water model and the contrast; gates G1 (default variant reproduces the published SRI-12 files), G2, G3, G5. Cache D174 in tmp_dir/x1b_cache; heavy parquet in path:x_dir under x1b_sri_consistent_*; digest of X1B_PRERUN.txt checked before any result. No published X1 result is replaced"
+    scripts: ["x1_sri.py --soc-variant consistent --models h08,miroc-integ-land,watergap2-2e --prefix x1b_sri_consistent", x1b_null.py, x1b_gates.py]
+    watch: ["x1_fleet_null.py", "w4_fleet_null.py", "x1_pm.py", "../src/craei/hazards/x1.py", "../src/craei/hazards/x1b.py", "../src/craei/hazards/x7.py", "../src/craei/hazards/spei.py", "../src/craei/exposure/hedge.py", "../docs/extension/X1B_PRERUN.txt"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:hydro", "phase:hazards", "phase:fleetnull", "phase:x1", "phase:x1null", "raw:climate/isimip3b_water/*/*/*/qtot/*.nc", "raw:manifest_extension_b12.json", "raw:../../CRAEI_isimip/_sets/b1_hist2015soc/COMPLETE.json"]
+    outputs: ["path:x_dir", "tables:x1b_sri_consistent_zero_counts.csv", "tables:x1b_sri_consistent_fit.csv", "tables:x1b_excess.csv", "tables:x1b_by_model.csv", "tables:x1b_contrast.csv", "tables:x1b_sanity.csv", "tables:x1b_gates.csv"]
+
+  - name: x3
+    description: "thermal capacity under the hydro drought (D193, X3): E[G | H] minus E[G] in GW and the ratio for the X7 GW under the trigger (delta 10 to 100%, coast 25 km primary, 10 and 50 km) and the X2 derated GW, H by the SPI-12 (range SPEI-HS, SPEI-PM, SRI-12 per member), 349-month window of X2, one block index among H, X2 and X7, baseline and future independent, 5,000 draws, the simple sum X2 plus X7 as a ceiling, the hydro exposed capacity of the X1 indicators beside it, and the forcing sensitivity on the X7 side; gates G1 to G6 and G8. Cache D174 in tmp_dir/x3_cache; digest of X3_PRERUN.txt checked before any result. No published result is replaced"
+    scripts: [x3_conditional.py, x3_gates.py]
+    watch: ["x2_conditional.py", "x2_common.py", "e1_populations.py", "../src/craei/hazards/x3.py", "../src/craei/hazards/x2.py", "../src/craei/hazards/x7.py", "../src/craei/hazards/x1.py", "../src/craei/exposure/hedge.py", "../docs/extension/X3_PRERUN.txt"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:hydro", "phase:hazards", "phase:x1", "phase:x1null", "phase:x2", "phase:x7"]
+    outputs: ["tables:x3_conditional.csv", "tables:x3_conditional_x2.csv", "tables:x3_thermal_sum.csv", "tables:x3_hydro_exposed.csv", "tables:x3_side_by_side.csv", "tables:x3_ci.csv", "tables:x3_variants.csv", "tables:x3_sanity.csv", "tables:x3_gates.csv"]
+
+  - name: x10
+    description: "sensitivity of the water-dependence classification (D205, D211, X10): capacity under the X7 trigger and the X3 coincidence for V0 (base), V1 (steam bioenergy out) and V2 (combined cycle at one third); only the capacity weights of the water fleet change, the trigger flags and the X2 total component are those of the base; gate G1 reproduces the published X7 and X3 values; digest of X10_PRERUN.txt checked before any result; settings in config/x10.yaml (not in params.yaml, which enters every phase hash). No published result is replaced"
+    scripts: [x10_variants.py]
+    watch: ["x7_trigger.py", "x3_conditional.py", "x2_common.py", "e1_populations.py", "../src/craei/hazards/x10.py", "../src/craei/hazards/x7.py", "../src/craei/hazards/x3.py", "../src/craei/hazards/x2.py", "../docs/extension/X10_PRERUN.txt"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:hydro", "phase:x1", "phase:x2", "phase:x7", "phase:x3", "config:fleet_overrides.yaml", "config:x10.yaml"]
+    outputs: ["tables:x10_fleets.csv", "tables:x10_gw_trigger.csv", "tables:x10_coincidence.csv", "tables:x10_gates.csv"]
+
+  - name: x11
+    description: "E3 extended to SPEI-PM-12 (FAO-56 Penman-Monteith on W5E5 v2.0) and SRI-12 (ISIMIP3a obsclim qtot, median of 4 water models, each model beside it) against the observed ONS ENA (D206, D212, X11): rho at lag 0 to 6 with block bootstrap, hit rate, reading rule on the 95% intervals; gate G1 reproduces e3_spearman.csv and e3_hit_rate.csv for SPEI-HS and SPI-12; digest of X11_PRERUN.txt checked before any result; settings in config/x11.yaml (not in params.yaml, which enters every phase hash). Heavy parquet in path:x_dir. No published result is replaced"
+    scripts: [x11_extension.py]
+    watch: ["e3_ena_validation.py", "e3_hit_rate.py", "e1_colocation.py", "24_w5e5_spei_validation.py", "../src/craei/hazards/x11.py", "../src/craei/hazards/x1.py", "../src/craei/hazards/pet.py", "../docs/extension/X11_PRERUN.txt", "../docs/extension/X11_W5E5_PM_SHA256.txt"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:hydro", "phase:w5e5", "phase:e3", "config:x11.yaml", "raw:climate/isimip3a_water/*/gswp3-w5e5/qtot/*.nc"]
+    outputs: ["path:x_dir", "tables:x11_regional_series.csv", "tables:x11_spearman.csv", "tables:x11_hit_rate.csv", "tables:x11_reading.csv", "tables:x11_construction.csv", "tables:x11_gates.csv"]
+
+  - name: x13
+    description: "change in water availability in both directions (D214, X13): per hydro catchment and per water-dependent thermal plant cell, the change in the mean qtot 2041-2070 against 1985-2014 over 5 GCMs x 4 water models (20 members) with classes wetter / drier / uncertain and a more-variable flag (months below the baseline P10 and above the P90), GW by subsystem, class and SSP with the range between members, capacity-weighted complementarity between subsystems (Spearman, block-12 bootstrap) and a climate-only SPEI-12 check; gate G1 prime (quantile function equals x7.p10_by_month), G3 valid members, G4 no energy translation; digest of X13_PRERUN.txt checked before any metric; settings in config/x13.yaml (not in params.yaml, which enters every phase hash). Label: climate plus forcing change. No published result is replaced"
+    scripts: [x13_runoff_change.py]
+    watch: ["e1_colocation.py", "../src/craei/hazards/x13.py", "../src/craei/hazards/x7.py", "../src/craei/exposure/hedge.py", "../docs/extension/X13_PRERUN.txt"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:hydro", "phase:hazards", "phase:x1", "phase:x6_map", "phase:x7", "config:x13.yaml"]
+    outputs: ["tables:x13_plant_class.csv", "tables:x13_subsystem_gw.csv", "tables:x13_complementarity.csv", "tables:x13_spei_check.csv", "tables:x13_valid_members.csv", "tables:x13_gates.csv"]
+
+  - name: figs_v3
+    description: "Figs. 1 to 5 of the article v3 (command 59, D203 to D206): Fig. 1 E1 Design A, Fig. 2 X7 trigger by period, Fig. 3 map RD >= 2, Fig. 4 excess over the fleet null (4 indicators x 3 SSPs), Fig. 5 heat-class map with the inferred water-dependence class legend; PNG 300 dpi and vector PDF in data/outputs/article/v3 (new folder, old figures untouched) plus captions.md with the source files. Frozen tables only; plus the micro-scale SI figure (Itumbiara and Bio Alvorada, D213)"
+    scripts: [figs_v3.py]
+    watch: ["article/_common.py", "article/_style.py", "article/_maps.py", "article/fig7_e1_hedge.py", "article/fig3_drought_exposure_map.py", "article/fig1_heat_class_map.py", "article_map_utils.py", "headline_counts.py"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:w3", "phase:w4", "phase:e1", "phase:x1", "phase:x7", "geo:gadm_brazil.gpkg", "geo:natural_earth_brazil.gpkg"]
+    outputs: ["article:v3/figures/fig7_e1_hedge.png", "article:v3/figures/fig7_e1_hedge.pdf", "article:v3/figures/fig2_gw_trigger.png", "article:v3/figures/fig2_gw_trigger.pdf", "article:v3/figures/fig3_drought_exposure_map.png", "article:v3/figures/fig3_drought_exposure_map.pdf", "article:v3/figures/fig4_excess_fleet_null.png", "article:v3/figures/fig4_excess_fleet_null.pdf", "article:v3/figures/fig1_heat_class_map.png", "article:v3/figures/fig1_heat_class_map.pdf", "article:v3/figures/figS_micro_itumbiara_bio_alvorada.png", "article:v3/figures/figS_micro_itumbiara_bio_alvorada.pdf", "article:v3/captions.md"]
+
+  - name: figs_v4
+    description: "figures of the article v4 and of the SI (command 63, D214, D215): Fig. 3 X13 water-availability map with GW by subsystem and class, S1 pipeline diagram, S2 micro-scale example with the SPI-12 of the thermal cell and the joint drought months, S3 earlier pooled null, S4 map RD >= 2, S5 heat by fuel, S6 co-extremes by state, S7 X10 variants, S8 X11 rho by indicator and region; PNG 300 dpi and vector PDF in data/outputs/article/v4 (new folder, v3 untouched) plus captions.md with the source files. Only tables, no number computed except two counts of months in S2"
+    scripts: [figs_v4.py]
+    watch: ["article/_common.py", "article/_style.py", "article/_maps.py", "article/fig3_drought_exposure_map.py", "article/fig4_excess_over_null.py", "article/fig5_state_maps.py", "article/fig6_thermal_heat_by_fuel.py", "article_map_utils.py", "headline_counts.py"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:w3", "phase:w4", "phase:w5e5", "phase:x10", "phase:x11", "phase:x13", "geo:gadm_brazil.gpkg", "geo:natural_earth_brazil.gpkg"]
+    outputs: ["article:v4/figures/fig3_x13_water_availability_map.png", "article:v4/figures/fig3_x13_water_availability_map.pdf", "article:v4/figures/figS1_pipeline.png", "article:v4/figures/figS1_pipeline.pdf", "article:v4/figures/figS2_micro_itumbiara_bio_alvorada.png", "article:v4/figures/figS2_micro_itumbiara_bio_alvorada.pdf", "article:v4/figures/fig4_excess_over_null.png", "article:v4/figures/fig4_excess_over_null.pdf", "article:v4/figures/fig3_drought_exposure_map.png", "article:v4/figures/fig3_drought_exposure_map.pdf", "article:v4/figures/fig6_thermal_heat_by_fuel.png", "article:v4/figures/fig6_thermal_heat_by_fuel.pdf", "article:v4/figures/fig5a_state_coexposure_hydro.png", "article:v4/figures/fig5a_state_coexposure_hydro.pdf", "article:v4/figures/fig5b_state_coexposure_thermal.png", "article:v4/figures/fig5b_state_coexposure_thermal.pdf", "article:v4/figures/figS7_x10_variants.png", "article:v4/figures/figS7_x10_variants.pdf", "article:v4/figures/figS8_x11_rho_by_indicator.png", "article:v4/figures/figS8_x11_rho_by_indicator.pdf", "article:v4/captions.md"]
+
+  - name: x8
+    description: "five sensitivities of the X7 trigger (D181, D183 V5 to V7, D189 H9, D195): S1 P5, S2 P20, S3 at or below the P10, S4 own cell without the 3 x 3 snap, S5 P10 of 2000-2014, on the X7 primary (4 water models, 25 km, GW under the trigger, delta 10 to 100%), compared by increments and ratios, the materiality criterion of the S5 against the CI of the primary, the zero-P10 and own-cell lists, and the C1 of the X7 in the X3 under each sensitivity (paired bootstrap, seeds [23, 48, ...]); gates G1 (x7_trigger.py with the defaults reproduces the published X7 outputs, sha256), G2, G3, G8. Cache D174 of the dis windows in tmp_dir/x7_cache; digest of X8_PRERUN.txt checked before any result. No published result is replaced"
+    scripts: [x8_sensitivities.py, x8_gates.py]
+    watch: ["x7_trigger.py", "x3_conditional.py", "x2_common.py", "x2_conditional.py", "e1_populations.py", "../src/craei/hazards/x8.py", "../src/craei/hazards/x7.py", "../src/craei/hazards/x3.py", "../src/craei/hazards/x2.py", "../src/craei/hazards/x1.py", "../src/craei/exposure/hedge.py", "../docs/extension/X8_PRERUN.txt"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:hydro", "phase:hazards", "phase:x1", "phase:x2", "phase:x7", "phase:x3", "raw:climate/isimip3b_water/*/*/*/dis/*.nc"]
+    outputs: ["tables:x8_gw_trigger.csv", "tables:x8_derate.csv", "tables:x8_ci.csv", "tables:x8_materiality.csv", "tables:x8_p10_zero.csv", "tables:x8_nosnap.csv", "tables:x8_x3_c1.csv", "tables:x8_sanity.csv", "tables:x8_gates.csv"]
+
+  - name: siga_b4
+    description: "B4 reference tables of the GEM fleet and the ANEEL SIGA (D200 E13), derived from the stored raw snapshots (SIGA 2026-11-12, sha256 registered in config/sources.yaml and verified; GEM 2026-08-09); independent of x9_fleet_validation, which only compares the fleet against them"
+    scripts: [siga_b4_tables.py]
+    watch: ["../src/craei/acquire/verify.py", "../src/craei/hazards/x9.py", "../src/craei/inventory/plants.py", "../config/sources.yaml"]
+    inputs: ["raw:validation/aneel_siga/siga-empreendimentos-geracao-diario.csv", "raw:gem/*.xlsx"]
+    outputs: ["processed:validation/gem_siga_gem_totals_by_source_status.csv", "processed:validation/gem_siga_siga_totals_by_source_phase.csv", "processed:validation/gem_siga_siga_totals_ute_by_fuel_phase.csv"]
+
+  - name: x9
+    description: "small additions of the X9 (D197 R1, D198): seasonality (calendar-month profiles of the increase of the X7 trigger, the X2 derating and their sum, joint H and T events of the E1 by calendar month, E[G | H] of the X7 by season), validation of the GEM fleet against the ANEEL SIGA (B4 tables reproduced), the EPE and the ONS, and the partition of the variance among GCM, SSP and the indicator or water model; tables x9_*.csv; digest of X9_PRERUN.txt; EPE read from the PDFs of the pre-acquired epe_reference_dir (D200 E36)"
+    scripts: [x9_season.py, x9_fleet_validation.py, x9_variance.py, x9_gates.py]
+    watch: ["x3_conditional.py", "x2_common.py", "x2_conditional.py", "e1_populations.py", "../src/craei/hazards/x9.py", "../src/craei/hazards/x3.py", "../src/craei/hazards/x2.py", "../src/craei/hazards/x1.py", "../src/craei/exposure/hedge.py", "../src/craei/geo/state_assignment.py", "../docs/extension/X9_PRERUN.txt"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:hydro", "phase:hazards", "phase:x1", "phase:x2", "phase:x6_map", "phase:x7", "phase:x3", "phase:x8", "raw:validation/ons_capacidade/CAPACIDADE_GERACAO.parquet", "raw:validation/aneel_siga/siga-empreendimentos-geracao-diario.csv", "phase:siga_b4", "raw:../../CRAEI_staging/epe/Anuario_2025_factsheet.pdf", "raw:../../CRAEI_staging/epe/BEN_2025_Relatorio_Final.pdf", "raw:../../CRAEI_staging/epe/BEN_Sintese_2026_PT.pdf", "raw:../../CRAEI_staging/epe/SOURCE.json"]
+    outputs: ["tables:x9_season_profiles.csv", "tables:x9_season_events.csv", "tables:x9_season_conditional.csv", "tables:x9_fleet_validation.csv", "tables:x9_variance_x1.csv", "tables:x9_variance_x7.csv", "tables:x9_season_sanity.csv", "tables:x9_validation_sanity.csv", "tables:x9_variance_sanity.csv", "tables:x9_gates.csv"]
+
+  - name: figs_x
+    description: "article figures that come from the X1 to X9 tables (D200 E9): fig9 X7 trigger (x7_gw_trigger), fig10 X3 conditional (x8_x3_c1), fig11 X1b forcing contrast (x1b_excess), fig12 X9 variance (x9_variance_x1, x9_variance_x7), fig13 hydro fleet by ONS subsystem (x6_subsystem_map, one row per plant); PNG 300 dpi and SVG; reads existing tables only, no new number"
+    scripts: [article/figs_x.py]
+    watch: ["article/_style.py"]
+    inputs: ["tables:x7_gw_trigger.csv", "tables:x8_x3_c1.csv", "tables:x1b_excess.csv", "tables:x9_variance_x1.csv", "tables:x9_variance_x7.csv"]
+    outputs: ["article:figures/fig9_x7_trigger.png", "article:figures/fig9_x7_trigger.svg", "article:figures/fig10_x3_conditional.png", "article:figures/fig10_x3_conditional.svg", "article:figures/fig11_x1b_forcing.png", "article:figures/fig11_x1b_forcing.svg", "article:figures/fig12_x9_variance.png", "article:figures/fig12_x9_variance.svg", "article:figures/fig13_x6_subsystem_map.png", "article:figures/fig13_x6_subsystem_map.svg"]
+
+  - name: headlines
+    description: regression gate on the headline numbers (always the last phase, never skipped)
+    always: true
+    scripts: [check_headlines.py]
+    inputs: ["phase:inventory", "phase:spatial", "phase:w3", "phase:w4", "phase:coexposure", "phase:x5", "phase:fleetnull", "phase:x1null", "phase:x2", "phase:x6", "phase:x7", "phase:x1b", "phase:x3", "phase:x8", "phase:siga_b4", "phase:x9"]
+    outputs: []
+
+# Phases of other countries: none (the Portugal validation phase was quarantined, docs/baseline/QUARANTINE_REPORT.md).
+not_implemented: {}
+
+# Inputs fixed by hash: files that no declared phase produces (or that the current script does not reproduce).
+# They are hashed as inputs of the phases that read them; geo_base.py checks the GADM pin before it finishes.
+pinned_inputs:
+  - token: "geo:gadm_brazil.gpkg"
+    sha256: "fb5e9921c73518de50c5876c8d60e7daa9d199c1d120a53ac92418655906e638"
+    date: "2026-10-08"
+    provenance: "GADM 4.1 Brazil, mainland (gadm41_BRA_0_mainland, gadm41_BRA_1_mainland), simplified 0.01 degree; layers brazil_admin0_gadm and brazil_admin1_gadm; not redistributable (gadm.org/license). Used only by the article maps (Figs 1, 3, 5a, 5b). The current geo_base.py does not reproduce this file (docs/baseline/REPRO_PROOF.md)."
+  - token: "epe:Anuario_2025_factsheet.pdf"
+    sha256: "d4f3d82079fdc6b0db306e0c6c47f914853615be32c24a709b14a9bca24c768c"
+    date: "2026-11-17"
+    provenance: "EPE, Anuario Estatistico de Energia Eletrica 2025 factsheet; pre-acquired input of x9 (D200 E36); sha256 of the SOURCE.json of epe_reference_dir"
+  - token: "epe:BEN_2025_Relatorio_Final.pdf"
+    sha256: "588cd1f9f84310251405b07256848e801b33521c0728da161fcdc13c321c6459"
+    date: "2026-11-17"
+    provenance: "EPE, Balanco Energetico Nacional 2025, relatorio final; pre-acquired input of x9 (D200 E36); sha256 of the SOURCE.json of epe_reference_dir"
+  - token: "epe:BEN_Sintese_2026_PT.pdf"
+    sha256: "0b4327c52cf695adc38c97e23533422dbdd5ea40f3098f43602801796061375b"
+    date: "2026-11-17"
+    provenance: "EPE, Balanco Energetico Nacional 2026, sintese; pre-acquired input of x9 (D200 E36); sha256 of the SOURCE.json of epe_reference_dir"

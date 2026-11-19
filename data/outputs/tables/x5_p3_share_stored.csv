@@ -1,0 +1,13 @@
+group,model,n_series,n_pearson3_stored,n_loglogistic_stored,n_no_fit_stored,p3_share_stored_pct
+hydro,gfdl-esm4,224,131,93,0,58.48214285714286
+hydro,ipsl-cm6a-lr,224,68,156,0,30.357142857142854
+hydro,mpi-esm1-2-hr,224,43,181,0,19.196428571428573
+hydro,mri-esm2-0,224,126,98,0,56.25
+hydro,ukesm1-0-ll,224,59,165,0,26.339285714285715
+hydro,ALL,1120,427,693,0,38.125
+thermal_water_dependent,gfdl-esm4,341,169,172,0,49.56011730205279
+thermal_water_dependent,ipsl-cm6a-lr,341,76,265,0,22.28739002932551
+thermal_water_dependent,mpi-esm1-2-hr,341,83,258,0,24.34017595307918
+thermal_water_dependent,mri-esm2-0,341,136,205,0,39.882697947214076
+thermal_water_dependent,ukesm1-0-ll,341,98,243,0,28.739002932551323
+thermal_water_dependent,ALL,1705,562,1143,0,32.961876832844574

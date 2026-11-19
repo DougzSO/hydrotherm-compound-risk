@@ -1,0 +1,8 @@
+term,df,ss,share,levels,ss_total,n_cells,mean,quantity,source
+GCM,4,22533.38775,0.5162978737,"gfdl-esm4,ipsl-cm6a-lr,mpi-esm1-2-hr,mri-esm2-0,ukesm1-0-ll",43644.16144,60,33.13040242,"excess of the hydro exposure (pp) of the X1, hydro fleet","w4_fleet_null_cells.csv, x1_fleet_null_cells.csv"
+SSP,2,3944.883012,0.09038741682,"ssp126,ssp370,ssp585",43644.16144,60,33.13040242,"excess of the hydro exposure (pp) of the X1, hydro fleet","w4_fleet_null_cells.csv, x1_fleet_null_cells.csv"
+indicator,3,11473.78544,0.2628939372,"SPI-12,SPEI-HS,SPEI-PM,SRI-12",43644.16144,60,33.13040242,"excess of the hydro exposure (pp) of the X1, hydro fleet","w4_fleet_null_cells.csv, x1_fleet_null_cells.csv"
+GCM:SSP,8,362.810263,0.008312916344,,43644.16144,60,33.13040242,"excess of the hydro exposure (pp) of the X1, hydro fleet","w4_fleet_null_cells.csv, x1_fleet_null_cells.csv"
+GCM:indicator,12,2693.927591,0.06172481041,,43644.16144,60,33.13040242,"excess of the hydro exposure (pp) of the X1, hydro fleet","w4_fleet_null_cells.csv, x1_fleet_null_cells.csv"
+SSP:indicator,6,129.4074325,0.002965057139,,43644.16144,60,33.13040242,"excess of the hydro exposure (pp) of the X1, hydro fleet","w4_fleet_null_cells.csv, x1_fleet_null_cells.csv"
+GCM:SSP:indicator,24,2505.959955,0.05741798839,,43644.16144,60,33.13040242,"excess of the hydro exposure (pp) of the X1, hydro fleet","w4_fleet_null_cells.csv, x1_fleet_null_cells.csv"

@@ -1,0 +1,22 @@
+gate,item,value,threshold,status
+G1,"tests of es, delta, gamma by z, Rnl (Eq. 39), u2 (Eq. 47) and PM against independent values",9 passed,all pass,PASS
+G1,"FAO-56 Example 18 (Uccle, July) ETo within the tolerance of tests/test_hazards_pm_fao56_example18.py",2 passed,all pass,PASS
+G2,rows compared with the scratch output (5 GCMs x 12 months x cells),119580,119580,PASS
+G2,max relative difference PM against scratch,3.80e-15,<= 1e-04,PASS
+G2,max relative difference HS against scratch,2.12e-07,<= 1e-04,PASS
+G2,max |ratio - X1_AUDIT table| over 12 months + year x 6 scopes,0.000,<= 0.01,PASS
+G3,SPEI-PM-12 catchment: series with |mean| <= 0.05 and |sd - 1| <= 0.1,100.00% of 1120,>= 95.0%,PASS
+G3,SPEI-PM-12 catchment: NaN index outside the accumulation start,0,0,PASS
+G3,"SPEI-PM-12 catchment: Pearson III fallback share (recorded, not gated)",42.41% of baseline rows; 42.41% of series with one,record,PASS
+G3,SPEI-PM-12 cell: series with |mean| <= 0.05 and |sd - 1| <= 0.1,100.00% of 1710,>= 95.0%,PASS
+G3,SPEI-PM-12 cell: NaN index outside the accumulation start,0,0,PASS
+G3,"SPEI-PM-12 cell: Pearson III fallback share (recorded, not gated)",36.20% of baseline rows; 36.20% of series with one,record,PASS
+G3,SRI-12 members present (GCM x water model),20,20,PASS
+G3,SRI-12 catchment: series with |mean| <= 0.05 and |sd - 1| <= 0.1,100.00% of 4480,>= 95.0%,PASS
+G3,SRI-12 catchment: NaN index outside the accumulation start,0,0,PASS
+G3,"SRI-12 catchment: Pearson III fallback share (recorded, not gated)",0.00% of baseline rows; 0.00% of series with one,record,PASS
+G3,SRI-12 cell: series with |mean| <= 0.05 and |sd - 1| <= 0.1,99.77% of 6840,>= 95.0%,PASS
+G3,SRI-12 cell: NaN index outside the accumulation start,0,0,PASS
+G3,"SRI-12 cell: Pearson III fallback share (recorded, not gated)",0.00% of baseline rows; 0.00% of series with one,record,PASS
+G4,content digest of the Brazil rows of spei.parquet (SPI-12 and SPEI-12) against the reference frozen before the build,7fa4751f7555f4e3... (16095420 rows),7fa4751f7555f4e3... (16095420 rows),PASS
+G5,"month seconds (Feb 28/29, 365_day), qtot conversion and year/month filter tests",8 passed,all pass,PASS

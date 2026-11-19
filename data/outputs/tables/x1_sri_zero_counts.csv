@@ -1,0 +1,9 @@
+water_model,scale,n_series,n_series_all_nan,n_series_with_valid_baseline,n_baseline_acc12,n_zero_acc12,n_series_with_zero
+cwatm,catchment,1120,0,1120,403200,0,0
+cwatm,cell,1710,0,1710,615600,0,0
+h08,catchment,1120,0,1120,403200,0,0
+h08,cell,1710,0,1710,615600,0,0
+miroc-integ-land,catchment,1120,0,1120,403200,0,0
+miroc-integ-land,cell,1710,0,1710,615600,0,0
+watergap2-2e,catchment,1120,0,1120,403200,0,0
+watergap2-2e,cell,1710,0,1710,615600,0,0

@@ -1,0 +1,14 @@
+X7 PRE-RUN RECORD (G8). Written before any X7 result was computed (no discharge was read for the trigger, no GW under the trigger, no fraction, no snap and no distance to the coast existed when this file was written).
+Written: 2026-11-16 18:11:21 local. Decisions: D181, D183 (V5 to V8), D186, D188, D189 (H1 to H9).
+
+sha256 of the canonical JSON of the scope, trigger, quantile and method, windows, deltas, aggregation, bootstrap, seeds, soc variants and coast settings (keys x7_scope, x7_trigger, x7_trigger_quantile, x7_quantile_method, x7_periods, x7_delta_pct, x7_aggregation, x7_n_boot, x7_block_months, x7_ci_level, x7_seed_prefix, x7_soc_variant, x7_soc_consistent_models, x7_coast of config/params.yaml; function craei.hazards.x7.prerun_digest):
+a89044170e111f3e16c31ca6f9bccff0aa09802c719999b282c065a474004a40
+
+Scope (H1): operating thermal plants with water-dependent cooling units (39.635 GW, 620 plants), except plants within 25 km of the coast (primary), sensitivities [10, 50] km; the air-only thermal fleet does not enter.
+Trigger (H2, H3): monthly dis strictly below the P10 of the calendar month of the member's own [1985, 2014] baseline, at the member's own 3 x 3 snapped cell (largest mean baseline dis in the neighbourhood, no minimum); quantile by linear interpolation (type 7 of Hyndman and Fan, 30 values per calendar month, exactly 3 of 30 baseline months below the P10 without ties); P10 equal to zero never fires and no plant is excluded.
+Output (H4, H5): GW under the trigger per month, member and scenario; derating by delta [10, 25, 50, 100] % = delta x GW under the trigger; median of the 4 water models within each GCM, then median of the 5 GCMs, range across GCMs and dispersion across water models reported.
+CI (H6): 5000 draws, blocks of 12 months, 95% percentile interval, independent indices for the baseline and the future, seeds [23, 47, 1] + [variant, scenario, GCM].
+Variants (H7): default (histsoc baseline, 2015soc future, 4 water models; label "climate plus forcing change"), consistent (historical 2015soc of CRAEI_isimip plus the 2015soc future on disk, ['watergap2-2e', 'h08', 'miroc-integ-land']), and the primary restricted to the same 3 models.
+Coast (H8): Natural Earth ne_10m_coastline of raw_dir/boundaries (shp sha256 459a4a97c09db19aadf5244026612de9d43748be27f83a360242b99f7fabb3c1), clipped to the frame [-80, -40, -25, 12] before projecting to EPSG:5880.
+X8 sensitivities (P5, P20, no snap, P10 at or below, P10 of 2000-2014) do not run here (H9).
+Nothing above is changed after the result is seen. The phase script refuses to run if the digest recomputed from params.yaml differs from the one recorded here.

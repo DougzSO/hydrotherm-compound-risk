@@ -1,0 +1,7 @@
+water_model,scale,n_series,n_failed_months
+h08,catchment,1120,0
+h08,cell,1710,0
+miroc-integ-land,catchment,1120,0
+miroc-integ-land,cell,1710,0
+watergap2-2e,catchment,1120,0
+watergap2-2e,cell,1710,0

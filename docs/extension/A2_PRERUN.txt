@@ -1,0 +1,4 @@
+A2 PRERUN (addendum to command 65, 2026-11-19), written before the E1 computation.
+Criterion: stable if the difference in the excess is <= 0.2 pp and no decision against the 97.5th percentile (observed above P97.5 of the null) changes.
+Fleet null: w4_fleet_null_sensitivity.csv already holds N = 2,000, 5,000 and 10,000 (n_sim_label, variant own, block 12, rep 0, 5 GCMs, hydro SPEI-HS); read as is, nothing recomputed.
+E1 interval of D: observed W5E5 1986-2014, SPI x SPI, operating, variant B, block 12, N = 2,000 and 10,000 resamples, seeds [23, 3, 20000 + k]; compared with the published N = 5,000 interval. Stable if the limits move by <= 0.1 in D and the interval keeps excluding 1 (author's reading of the same criterion).

@@ -1,0 +1,8 @@
+term,df,ss,share,levels,ss_total,n_cells,mean,quantity,source
+GCM,4,144.1104135,0.3897571233,"gfdl-esm4,ipsl-cm6a-lr,mpi-esm1-2-hr,mri-esm2-0,ukesm1-0-ll",369.7441429,60,2.521752898,"increment of GW under the trigger (future minus baseline mean), X7 primary 25 km, histsoc to 2015soc","x7_gw_trigger.csv (members, variant 0, 25 km)"
+SSP,2,19.69620962,0.05326983538,"ssp126,ssp370,ssp585",369.7441429,60,2.521752898,"increment of GW under the trigger (future minus baseline mean), X7 primary 25 km, histsoc to 2015soc","x7_gw_trigger.csv (members, variant 0, 25 km)"
+water_model,3,129.9279356,0.3513995774,"cwatm,h08,miroc-integ-land,watergap2-2e",369.7441429,60,2.521752898,"increment of GW under the trigger (future minus baseline mean), X7 primary 25 km, histsoc to 2015soc","x7_gw_trigger.csv (members, variant 0, 25 km)"
+GCM:SSP,8,19.48157095,0.05268932944,,369.7441429,60,2.521752898,"increment of GW under the trigger (future minus baseline mean), X7 primary 25 km, histsoc to 2015soc","x7_gw_trigger.csv (members, variant 0, 25 km)"
+GCM:water_model,12,52.04302781,0.1407541642,,369.7441429,60,2.521752898,"increment of GW under the trigger (future minus baseline mean), X7 primary 25 km, histsoc to 2015soc","x7_gw_trigger.csv (members, variant 0, 25 km)"
+SSP:water_model,6,1.812293339,0.004901479507,,369.7441429,60,2.521752898,"increment of GW under the trigger (future minus baseline mean), X7 primary 25 km, histsoc to 2015soc","x7_gw_trigger.csv (members, variant 0, 25 km)"
+GCM:SSP:water_model,24,2.672692097,0.007228490698,,369.7441429,60,2.521752898,"increment of GW under the trigger (future minus baseline mean), X7 primary 25 km, histsoc to 2015soc","x7_gw_trigger.csv (members, variant 0, 25 km)"

@@ -1,0 +1,13 @@
+item,value,detail
+g1_b4_gem_by_source_status,0,rows compared 41; rows differing from gem_siga_gem_totals_by_source_status.csv
+g1_b4_siga_by_source_phase,0,rows compared 23; rows differing from gem_siga_siga_totals_by_source_phase.csv
+g1_b4_siga_ute_by_fuel_phase,0,rows compared 46; rows differing from gem_siga_siga_totals_ute_by_fuel_phase.csv
+g1_b4_section4_hydro,0,"GEM 102667.0 MW (Itaipu 7,000) against SIGA 110293.3 MW; max abs difference between the published and the recomputed values"
+g1_b4_section4_thermal,0,"GEM 47668.2 MW (Itaipu 7,000) against SIGA 51591.8 MW; max abs difference between the published and the recomputed values"
+craei_thermal_units_without_coordinates,0,operating thermal units of the pipeline
+epe_numbers_in_pdf|ben2026_base2025,0,BEN_Sintese_2026_PT.pdf PDF page 51: numbers not found in the text []
+epe_numbers_in_pdf|ben2025_base2024,0,BEN_2025_Relatorio_Final.pdf PDF page 176: numbers not found in the text []
+ons_units_in_operation,4726,"units without deactivation date, Paraguay side excluded"
+thermal_plants_without_ons_subsystem_of_the_state,2,state without an ONS unit; the plant is left out of the subsystem comparison
+validation_rows,55,flagged above 5%: 29
+subsystem_capacity_sums,0,x6 map hydro GW x 1000 minus the pipeline hydro MW (max abs)

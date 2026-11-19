@@ -1,0 +1,9 @@
+kind,reason,water_model,plants_any_gcm,gw_any_gcm,plant_members,gw_mean_over_gcms
+summary,no_valid_discharge,cwatm,0,0,0,0
+summary,always_zero_baseline,cwatm,0,0,0,0
+summary,no_valid_discharge,h08,0,0,0,0
+summary,always_zero_baseline,h08,0,0,0,0
+summary,no_valid_discharge,miroc-integ-land,0,0,0,0
+summary,always_zero_baseline,miroc-integ-land,0,0,0,0
+summary,no_valid_discharge,watergap2-2e,0,0,0,0
+summary,always_zero_baseline,watergap2-2e,0,0,0,0

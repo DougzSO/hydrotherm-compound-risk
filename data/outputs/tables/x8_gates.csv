@@ -1,0 +1,14 @@
+gate,item,value,threshold,status
+G1,"x7_trigger.py with the defaults against the published X7 outputs (7 files, divergent sha256)",0,0,PASS
+G1,the primary recomputed by the X8 code against the published monthly series (max abs),0.0,1e-09,PASS
+G1,"median increment of the primary against x7_ci.csv (max ratio to half a unit of the last published digit, 10 significant digits; D194 M1)",0.881,1.0 (half unit),PASS
+G1,"the C1 of the primary under the X8 seeds has the point of x3_conditional (max abs, GW)",3.552713679e-15,1e-09,PASS
+G2,"baseline_months_under_trigger_primary: cell-member-calendar-months with another count (expected 3 of 30 per calendar month; cell-member-calendar-months 75120: {'as_expected': 73986, 'zero_p10': 200, 'tie': 934, 'nan_cell': 0, 'other': 0})",0,0,PASS
+G2,"baseline_months_under_trigger_S1: cell-member-calendar-months with another count (expected 2 of 30 per calendar month; cell-member-calendar-months 75120: {'as_expected': 73847, 'zero_p10': 361, 'tie': 912, 'nan_cell': 0, 'other': 0})",0,0,PASS
+G2,"baseline_months_under_trigger_S2: cell-member-calendar-months with another count (expected 6 of 30 per calendar month; cell-member-calendar-months 75120: {'as_expected': 74186, 'zero_p10': 32, 'tie': 902, 'nan_cell': 0, 'other': 0})",0,0,PASS
+G2,"baseline_months_under_trigger_S3: cell-member-calendar-months with another count (expected 3 of 30 per calendar month; cell-member-calendar-months 75120: {'as_expected': 73986, 'zero_p10': 200, 'tie': 934, 'nan_cell': 0, 'other': 0})",0,0,PASS
+G2,"baseline_months_under_trigger_S4: cell-member-calendar-months with another count (expected 3 of 30 per calendar month; cell-member-calendar-months 75120: {'as_expected': 74414, 'zero_p10': 353, 'tie': 353, 'nan_cell': 0, 'other': 0})",0,0,PASS
+G2,"baseline_months_under_trigger_S5: cell-member-calendar-months with another count (expected 2 of 15 per calendar month; cell-member-calendar-months 75120: {'as_expected': 73941, 'zero_p10': 133, 'tie': 1046, 'nan_cell': 0, 'other': 0)",0,0,PASS
+G3,"E[G_sum | H] minus (X2 term + X7 term), every GCM and period (max abs, GW; rows)","7.105e-15, 20",1e-09,PASS
+G8,digest of X8_PRERUN.txt equals the recomputed one,976c37ddfd36a7f0,equal,PASS
+G8,X8_PRERUN.txt is older than every result table,True,True,PASS

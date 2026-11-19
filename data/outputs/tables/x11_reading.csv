@@ -1,0 +1,12 @@
+item,value
+label,comparable
+pair SPEI-HS vs SPEI-PM,comparable
+pair SPEI-HS vs SPI-12,comparable
+pair SPEI-HS vs SRI-12,comparable
+pair SPEI-PM vs SPI-12,comparable
+pair SPEI-PM vs SRI-12,comparable
+pair SPI-12 vs SRI-12,comparable
+rho SE/CO lag 0 SPEI-HS,0.3701 (0.1743 to 0.5704)
+rho SE/CO lag 0 SPEI-PM,0.3701 (0.1810 to 0.5580)
+rho SE/CO lag 0 SPI-12,0.3964 (0.1968 to 0.5761)
+rho SE/CO lag 0 SRI-12,0.2927 (0.0661 to 0.5054)

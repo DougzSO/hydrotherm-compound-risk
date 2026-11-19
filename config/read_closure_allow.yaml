@@ -1,0 +1,88 @@
+# Allowlist of the read-closure check (src/craei/read_closure.py, D200 E25): CSV/parquet names a phase script reads that are not
+# declared as outputs of that phase or of an earlier one, are not raw inputs and are not versioned files.
+# producer: a phase (the reader's phase must not be earlier), `self` (written and read inside the phase), `optional` (guarded by an
+# existence test, the script runs without it).
+allow:
+  - {name: catchment_validation.csv, producer: optional, reason: "05_plants.py attaches basin_id only if spatial already wrote it (guarded by .exists(); the first pass leaves basin_id null)"}
+  - {name: plants.parquet, producer: self, reason: "05_plants.py (inventory) writes the intermediate plants.parquet that 05b_plant_units.py reads; the final one is declared by spatial"}
+  - {name: w4_fleet_null_runtime.csv, producer: self, reason: "diagnostic written by w4_fleet_null.py to outputs/diagnostics (generated, not published; D200 null map)"}
+  - {name: x1_spei_pm.parquet, producer: x1, reason: "heavy parquet written by x1_pm.py into path:x_dir (declared by the directory token); read by x1 gates and by x1null, x2, x3"}
+  - {name: x1_wb_catchment_pm.parquet, producer: x1, reason: "heavy parquet written by x1_pm.py into path:x_dir"}
+  - {name: x11_hydro_indices.parquet, producer: x11, reason: "heavy parquet written by x11_extension.py into path:x_dir"}
+  - {name: x2_derate_monthly.parquet, producer: x2, reason: "heavy parquet written by x2_derate.py into path:x_dir; read by x2, x3 and x9"}
+  - {name: x2_excess.parquet, producer: x2, reason: "heavy parquet written by x2_excess.py into path:x_dir"}
+  - {name: x2_excess_max_daily.parquet, producer: x2, reason: "heavy parquet written by x2_excess.py into path:x_dir"}
+  - {name: x6_ena_future.parquet, producer: x6, reason: "heavy parquet written by x6_emulator.py into path:x_dir"}
+  - {name: x7_default_cwatm_gfdl-esm4_historical.npz, producer: x7, reason: "cache D174 of x7_trigger.py in tmp_dir/x7_cache (dis baseline of one member); x13_runoff_change.py reads it only for the quantile-function gate G1 prime"}
+  - {name: x7_national_monthly.parquet, producer: x7, reason: "heavy parquet written by x7_trigger.py into path:x_dir; read by x3, x7 gates, x8, x9 and check_headlines"}
+  - {name: SOURCE.txt, producer: self, reason: "geo_base.py writes the source note of the geo root (never read back as data)"}
+  - {name: SOURCE_GADM.txt, producer: self, reason: "geo_base.py writes the GADM note of the geo root"}
+  - {name: gadm41_BRA_0_mainland.shp, producer: optional, reason: "read by geo_base.py only with --rebuild-gadm, which a rerun never uses (the GADM layer is the pinned copy)"}
+  - {name: gadm41_BRA_1_mainland.shp, producer: optional, reason: "read by geo_base.py only with --rebuild-gadm, which a rerun never uses"}
+  - {name: report.md, producer: self, reason: "05b_plant_units.py writes the audit report of the inventory"}
+  - {name: x3_h.npz, producer: self, reason: "cache D174 of x3_conditional.py in tmp_dir/x3_cache, written and validated by signature in the phase"}
+  - {name: DOWNLOAD_DATE.txt, producer: raw, reason: "sidecar of the ANEEL SIGA snapshot in raw/validation/aneel_siga (the CSV is the declared, hashed input)"}
+  - {name: SOURCE.json, producer: raw, reason: "x9_fleet_validation.py reads the sidecar of raw/validation/ons_capacidade (sha256 of the parquet, in the manifest)"}
+
+# Reads through a variable path (hidden-pattern (c) of docs/audits/HIDDEN_DEPENDENCIES_SCAN.md): each script and function was read; the path
+# is rooted in a root of the run (tables, processed, x_dir, audit, raw_dir, tmp_dir) or in a verified input. A new read through a variable needs an entry here.
+indirect_reads:
+  - {script: 08_spei.py, function: main, reason: "processed_dir parquet (catchment/cell water balance, truncated cells) read with filters"}
+  - {script: 24_w5e5_spei_validation.py, function: find_files, reason: "raw_dir/climate/w5e5v2.0 glob"}
+  - {script: 24_w5e5_spei_validation.py, function: load_cell_series_multi, reason: "NetCDF paths returned by find_files (raw_dir)"}
+  - {script: check_headlines.py, function: register_checks, reason: "tables of the run (tdir)"}
+  - {script: check_headlines.py, function: x9_checks, reason: "tables of the run (tdir)"}
+  - {script: e3_ena_validation.py, function: ena_monthly, reason: "raw_dir/validation/ons_ena CSV glob (sha256 in the manifest)"}
+  - {script: x6_emulator.py, function: ena_monthly, reason: "raw/validation/ons_ena CSV glob (sha256 in the manifest)"}
+  - {script: figs_x.py, function: r, reason: "tables_dir() of the run"}
+  - {script: figs_x.py, function: rd, reason: "tables_dir() of the run"}
+  - {script: geo_base.py, function: check_pinned_gadm, reason: "gadm_brazil.gpkg of the geo root, sha256 against the pin"}
+  - {script: geo_base.py, function: place_pinned_gadm, reason: "pin folder geo_pinned_dir_readonly, sha256 against the pin"}
+  - {script: geo_base.py, function: fetch, reason: "Natural Earth through the cartopy cache (public domain)"}
+  - {script: siga_b4_tables.py, function: load_siga, reason: "stored SIGA snapshot, sha256 verified by verify_registered"}
+  - {script: w3_curves.py, function: main, reason: "tables of the run (tdir)"}
+  - {script: w3_table1.py, function: main, reason: "tables of the run (tdir)"}
+  - {script: w3h_state_coexposure.py, function: load_macro_map, reason: "config/params.yaml"}
+  - {script: w3h_state_coexposure.py, function: main, reason: "audit/w4r draws and tables of the run"}
+  - {script: w4g_rev.py, function: load_all_draws, reason: "audit/w4r/draws_*.npz written by w4r_null_production.py (same phase, earlier script)"}
+  - {script: w4h_coexposure.py, function: check_drought_marginal, reason: "tables of the run (w4g_drought_level_classes, w4grev_drought_level_classes)"}
+  - {script: w4h_coexposure.py, function: main, reason: "audit/w4r draws of the run"}
+  - {script: w4r_null_production.py, function: get_draws, reason: "audit/w4r/draws_*.npz written by this script"}
+  - {script: x1_fleet_null.py, function: main, reason: "x_dir parquet of x1"}
+  - {script: x1_gates.py, function: g2, reason: "x_dir/x1_pm_hs_*.pkl written by x1_pm_hs_ratio.py (same phase, earlier script) and x1 parquet"}
+  - {script: x1_gates.py, function: main, reason: "x_dir parquet of x1 and processed spei.parquet"}
+  - {script: x1_pm.py, function: main, reason: "x_dir parquet and caches of the run"}
+  - {script: x1_pm.py, function: monthly_pm, reason: "cache_dir npz of the run (tmp_dir)"}
+  - {script: x1_pm_hs_ratio.py, function: load, reason: "raw_dir/climate/isimip3b NetCDF (manifest)"}
+  - {script: x1_pm_hs_ratio.py, function: one_gcm, reason: "raw_dir/climate/isimip3b NetCDF through load()"}
+  - {script: x1_sri.py, function: qtot_cells, reason: "raw_dir qtot NetCDF (COMPLETE.json or manifest_extension_b12)"}
+  - {script: x1b_gates.py, function: sha, reason: "sha256 helper of files of the run"}
+  - {script: x1b_null.py, function: long_frames, reason: "x_dir parquet of x1"}
+  - {script: x1b_null.py, function: simulate_cached, reason: "cache_dir npz of the run (tmp_dir)"}
+  - {script: x2_conditional.py, function: h_series, reason: "processed spei.parquet and x_dir parquet of x1"}
+  - {script: x2_excess.py, function: one, reason: "cache_dir npz of the run (tmp_dir)"}
+  - {script: x3_conditional.py, function: h_arrays, reason: "x_dir parquet of x1/x2"}
+  - {script: x3_conditional.py, function: member_sri, reason: "x_dir parquet of x1"}
+  - {script: x3_conditional.py, function: sha_file, reason: "sha256 helper of files of the run"}
+  - {script: x5_pearson3_tail.py, function: main, reason: "tables of the run"}
+  - {script: x6_emulator.py, function: future_cache, reason: "cache_dir npz of the run (tmp_dir)"}
+  - {script: x6_emulator.py, function: load_cells_series, reason: "raw_dir NetCDF (extension manifest)"}
+  - {script: x7_coast.py, function: coast_lines, reason: "gpkg of the geo root (geo_gpkg) or the argument"}
+  - {script: x7_trigger.py, function: main, reason: "x_dir parquet and raw NetCDF of the run"}
+  - {script: x10_variants.py, function: main, reason: "raw NetCDF grid of the X7 members (dis file) and x_dir parquet of the run, as x7_trigger.py main"}
+  - {script: x13_runoff_change.py, function: load_runoff, reason: "x_dir/x1_sri_<water model>.parquet written by x1_sri.py (phase x1, earlier); the path is built from the water model name"}
+  - {script: x11_extension.py, function: files_of, reason: "glob of the W5E5 files under raw_dir and under the isimip sets dir; the 15 acquired files are pinned by the sha256 list in the pre-run digest"}
+  - {script: x7_trigger.py, function: member_cache, reason: "cache_dir npz of the run (tmp_dir)"}
+  - {script: x8_gates.py, function: sha, reason: "sha256 helper of files of the run"}
+  - {script: x8_sensitivities.py, function: build_grid, reason: "raw_dir dis NetCDF (extension manifest)"}
+  - {script: x9_gates.py, function: main, reason: "tables of the run"}
+  - {script: x9_fleet_validation.py, function: epe_reference, reason: "PDFs of epe_reference_dir (read-only key, D200 E36), declared in x9 as raw:../../CRAEI_staging/epe/*.pdf and pinned by sha256 in pinned_inputs"}
+
+# Names of scratch files that stay inside the roots of the run (hidden-pattern (b)).
+scratch_names:
+  - {script: x1_pm_hs_ratio.py, contains: ".pkl", reason: "writes x_dir/x1_pm_hs_<gcm>.pkl (D200 E29)"}
+  - {script: x1_gates.py, contains: "x1_pm_hs_", reason: "reads x_dir/x1_pm_hs_*.pkl written by x1_pm_hs_ratio.py in the same phase"}
+
+# Roots derived from storage_root in a phase script (hidden-pattern (f), D200 E34). A script listed here names the declared input that its
+# derived root equals. Empty: the pre-acquired ISIMIP sets come from `isimip_sets_dir` (load_paths).
+storage_root_roots: []

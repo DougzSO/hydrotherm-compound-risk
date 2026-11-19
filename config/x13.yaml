@@ -1,0 +1,56 @@
+# X13: change in water availability in both directions (D214; docs/extension/X13_PRERUN.txt).
+# A separate file on purpose: config/params.yaml enters the hash of every phase (src/craei/pipeline.py, config_files). Read only by
+# scripts/x13_runoff_change.py and tests/test_x13.py.
+x13_variable:
+  value: {runoff: "qtot_mm of x_dir/x1_sri_<water model>.parquet (ISIMIP3b monthly qtot in mm per month; hydro = weighted catchment mean of each of the 224 hydro plants, thermal = the plant cell; 224 + 313 = 537 series used out of the 566 of the cache)", members: "5 GCMs x 4 water models = 20", baseline: "1985-01 to 2014-12 (360 months; the 1984 year of the cache is dropped)", future: "2041-01 to 2070-12 (360 months), ssp126, ssp370, ssp585", label: "climate plus forcing change"}
+  source: "Author's text of 2026-11-18 (command 62), items 1, 2, 3 and 7"
+x13_classes:
+  value:
+    change: "per member, 100 * (mean of the 360 future months / mean of the 360 baseline months - 1); the series value is the median over the valid members"
+    wetter: "median change >= +10 and at least 14 members with change > 0"
+    drier: "median change <= -10 and at least 14 members with change < 0"
+    more_variable: "per member, the frequency of future months below the P10 and, separately, above the P90 of the baseline of the same calendar month (linear quantile of the 30 baseline values, strict inequalities), each divided by the baseline frequency of the same series and member; both medians over members >= 1.5; independent of the change in the mean"
+    uncertain: "none of wetter or drier; a series can be wetter or drier and also more_variable"
+    min_valid_members: 16
+    below_min: "fewer than 16 valid members: class uncertain and the series is listed"
+  source: "Author's text of 2026-11-18, item 4 and G3; the quantile method is the one of x7_quantile_method (linear, type 7)"
+x13_gw:
+  value:
+    hydro_operating: "196 operating hydro plants, capacity gw of x6_subsystem_map.csv (Itaipu at 7 GW), subsystem id_subsistema of the ONS map; primary"
+    hydro_planned: "28 planned hydro plants (planned_adv and planned_early), capacity of plants.parquet, subsystem by macro-region fallback; reported beside the operating plants, never added to them"
+    thermal_primary: "549 water-dependent operating thermal plants of x7_coast.csv with within_25_km false (24.0891 GW)"
+    thermal_secondary: "616 water-dependent operating thermal plants of plants.parquet (42.572 GW)"
+    subsystem_of_thermal_and_planned: "state of the plant (E1 rule, col.region_of_plants) to macro-region, then Centro-Oeste and Sudeste -> SE, Sul -> S, Nordeste -> NE, Norte -> N"
+    sums: "GW of the plants of each class by subsystem and SSP, with the ensemble class as the headline; range between members = minimum and maximum over the 20 members of the GW whose single-member change is >= +10 (wetter), <= -10 (drier) or whose two single-member multipliers are both >= 1.5 (more_variable)"
+  source: "Author's text of 2026-11-18 (command 62) and the author's answers to the audit (G1 prime accepted; planned hydro kept in the analysis, set apart only in the sums; subsystem proposal accepted)"
+x13_complementarity:
+  value:
+    series: "operating hydro plants of each subsystem (SE, S, NE, N), capacity-weighted mean of qtot_mm, each period and member"
+    anomaly: "series standardized by calendar month with the mean and the standard deviation (ddof 1) of its own period (baseline 1985-2014 or future 2041-2070), so the correlation is not driven by the change in the mean"
+    statistic: "Spearman rho for the 6 pairs of the 4 subsystems, member by member; median over the 20 members, baseline and future by SSP; difference = future - baseline"
+    bootstrap: "moving blocks of 12 months, 2,000 resamples, 95% percentile interval; the same block indices for the 20 members of a resample; baseline and future resampled independently"
+    changes: "only if the 95% interval of the difference excludes zero"
+  source: "Author's text of 2026-11-18, item 5; the anomaly definition is Claude's (accepted by the author in the audit answer)"
+x13_spei_check:
+  value:
+    series: "SPEI_12 of processed/spei.parquet (5 GCM members, catchment and cell scales), baseline 1985-2014, future 2041-2070 by SSP; the 12-month accumulation of a scenario file starts in 2041-01, so the first 11 future months are NaN by construction and the future frequencies use the 349 valid months (2041-12 to 2070-12)"
+    tails: "frequency of SPEI_12 >= +1.5 (wet tail) and <= -1.5 (dry tail) in each period and GCM"
+    sign: "delta = (wet frequency - dry frequency) in the future minus the same in the baseline; the SPEI sign of a series is the sign of the median of delta over the 5 GCMs, 0 if it is zero"
+    agreement: "for the series of class wetter (drier), the share with SPEI sign > 0 (< 0); reported by SSP, fleet and class, with the number of GCMs that agree in the series"
+  source: "Author's text of 2026-11-18, item 6; the 5-member and delta definitions are Claude's, stated in the audit"
+x13_statistics:
+  value: {block_months: 12, n_resamples: 2000, ci_level: 95, subsystems: ["SE", "S", "NE", "N"], ssps: ["ssp126", "ssp370", "ssp585"], headline_ssp: "ssp585"}
+  source: "E3 and X11 bootstrap convention"
+x13_seeds:
+  value: {complementarity: "[23, 413, 1, ssp_index, pair_index, period_index]; the baseline resample uses ssp_index 0 so that the baseline interval is the same in the three SSPs", ssp_index: {baseline: 0, ssp126: 1, ssp370: 2, ssp585: 3}, pair_index: {"SE-S": 1, "SE-NE": 2, "SE-N": 3, "S-NE": 4, "S-N": 5, "NE-N": 6}, period_index: {baseline: 0, future: 1}}
+  source: "docs/baseline/SEEDS.md rule [23, 4k, ...] for Xk"
+x13_gates:
+  value:
+    G1: "G1 prime (accepted by the author): (a) the quantile function of x13 reproduces x7.p10_by_month on the dis baseline of the X7 cache (cwatm, gfdl-esm4, 1107 cells) with maximum relative difference <= 1e-6; (b) the same function reproduces x7.p10_by_month on the qtot baseline of one member (cwatm, gfdl-esm4, all 566 series) with maximum relative difference <= 1e-6; the median P10 / mean of the qtot series and of the X7 dis cells are reported side by side (variable and cell differ, so they are not expected to be equal)"
+    G2: "digest of X13_PRERUN.txt committed before any metric"
+    G3: "valid members per series reported; a series with fewer than 16 goes to uncertain and is listed"
+    G4: "no translation into energy; the script does not read any X6 output"
+  source: "Author's text of 2026-11-18 (command 62) with G1 as amended by the author's answer"
+x13_inputs:
+  value: {runoff: "x_dir/x1_sri_{cwatm,h08,miroc-integ-land,watergap2-2e}.parquet (sha256 of each file in the digest)", tables: ["x6_subsystem_map.csv", "x7_coast.csv"], processed: ["plants.parquet", "plant_cell.parquet", "spei.parquet"], x7_cache: "tmp_dir/x7_cache/x7_default_cwatm_gfdl-esm4_historical.npz"}
+  source: "R2 and R4"

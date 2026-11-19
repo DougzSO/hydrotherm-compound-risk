@@ -1,0 +1,13 @@
+fleet,hazard,scenario,label,obs_median_pct,null_mw_pct,excess_mw_median_pp,ci95_lo_pp,ci95_hi_pp
+hydro,spei,ssp126,"sensitivity: sampling of assets (w4i, independent assets, plant bootstrap)",59.80376993716772,18.17452759260188,41.62924234456584,32.94008878234603,55.85906622540305
+hydro,spei,ssp370,"sensitivity: sampling of assets (w4i, independent assets, plant bootstrap)",62.24069598840019,18.17452759260188,44.06616839579832,29.332870968126457,57.56198849035934
+hydro,spei,ssp585,"sensitivity: sampling of assets (w4i, independent assets, plant bootstrap)",72.89995166747221,18.17452759260188,54.72542407487033,48.7050375209602,65.8068747150881
+hydro,spi,ssp126,"sensitivity: sampling of assets (w4i, independent assets, plant bootstrap)",37.58530691155148,19.107035478051717,18.478271433499764,0.95946763238089,36.62277795158033
+hydro,spi,ssp370,"sensitivity: sampling of assets (w4i, independent assets, plant bootstrap)",23.32431126147897,19.107035478051717,4.217275783427262,-10.15790419333402,22.576510474037867
+hydro,spi,ssp585,"sensitivity: sampling of assets (w4i, independent assets, plant bootstrap)",58.61962300628323,19.107035478051717,39.51258752823151,19.778782867122207,51.15019491274021
+thermal_water_dependent,spei,ssp126,"sensitivity: sampling of assets (w4i, independent assets, plant bootstrap)",38.49614412379865,18.221442885771545,20.274701238027102,11.455533006254152,30.55276237490886
+thermal_water_dependent,spei,ssp370,"sensitivity: sampling of assets (w4i, independent assets, plant bootstrap)",46.04827223384189,18.221442885771545,27.826829348070348,16.878771097988878,38.96918387818416
+thermal_water_dependent,spei,ssp585,"sensitivity: sampling of assets (w4i, independent assets, plant bootstrap)",65.67615772522551,18.221442885771545,47.45471483945396,35.656669220289075,55.84848550122968
+thermal_water_dependent,spi,ssp126,"sensitivity: sampling of assets (w4i, independent assets, plant bootstrap)",16.46619532162242,19.41591945098432,-2.949724129361904,-8.093237643968605,2.1166085945514683
+thermal_water_dependent,spi,ssp370,"sensitivity: sampling of assets (w4i, independent assets, plant bootstrap)",23.353649930068137,19.41591945098432,3.937730479083815,-6.036250683939168,12.67659852461736
+thermal_water_dependent,spi,ssp585,"sensitivity: sampling of assets (w4i, independent assets, plant bootstrap)",45.49112699369972,19.41591945098432,26.075207542715397,14.390915026959588,33.72130496794558

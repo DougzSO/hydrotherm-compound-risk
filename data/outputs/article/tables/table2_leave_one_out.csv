@@ -1,0 +1,16 @@
+Bucket,Scenario,Plant Removed,Capacity (MW),Share Full Fleet (%),Share Leave-One-Out (%),Delta (pp),gw_total,n_units
+Hydro (reservoir),SSP1-2.6,Belo Monte hydroelectric plant,11233.0,55.97,57.15,1.19,67.065,136
+Hydro (reservoir),SSP1-2.6,Tucuruí hydroelectric plant,8535.0,55.97,54.52,-1.45,67.065,136
+Hydro (reservoir),SSP1-2.6,Itaipu hydroelectric plant,7000.0,55.97,62.49,6.52,67.065,136
+Hydro (reservoir),SSP3-7.0,Belo Monte hydroelectric plant,11233.0,55.53,46.58,-8.95,67.065,136
+Hydro (reservoir),SSP3-7.0,Tucuruí hydroelectric plant,8535.0,55.53,49.04,-6.49,67.065,136
+Hydro (reservoir),SSP3-7.0,Itaipu hydroelectric plant,7000.0,55.53,62.0,6.47,67.065,136
+Hydro (reservoir),SSP5-8.5,Belo Monte hydroelectric plant,11233.0,74.28,78.61,4.33,67.065,136
+Hydro (reservoir),SSP5-8.5,Tucuruí hydroelectric plant,8535.0,74.28,70.53,-3.75,67.065,136
+Hydro (reservoir),SSP5-8.5,Itaipu hydroelectric plant,7000.0,74.28,71.28,-3.0,67.065,136
+Hydro (run-of-river),SSP1-2.6,Jirau hydroelectric plant,3750.0,66.88,63.07,-3.81,36.385,60
+Hydro (run-of-river),SSP1-2.6,Santo Antônio hydroelectric plant (Rondônia),3568.0,66.88,63.28,-3.6,36.385,60
+Hydro (run-of-river),SSP3-7.0,Jirau hydroelectric plant,3750.0,71.73,68.48,-3.25,36.385,60
+Hydro (run-of-river),SSP3-7.0,Santo Antônio hydroelectric plant (Rondônia),3568.0,71.73,68.66,-3.07,36.385,60
+Hydro (run-of-river),SSP5-8.5,Jirau hydroelectric plant,3750.0,79.35,76.98,-2.37,36.385,60
+Hydro (run-of-river),SSP5-8.5,Santo Antônio hydroelectric plant (Rondônia),3568.0,79.35,77.11,-2.25,36.385,60

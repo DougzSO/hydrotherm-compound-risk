@@ -1,0 +1,61 @@
+number,scenario,median,k_of_5,n_gcm
+"hydro spei excess over null (block12), operating",ssp126,42.59353411177885,5,5
+"hydro spei excess over null (block12), operating",ssp370,45.03046016301133,5,5
+"hydro spei excess over null (block12), operating",ssp585,55.689715842083345,5,5
+"hydro spi excess over null (block12), operating",ssp126,16.97347140503192,3,5
+"hydro spi excess over null (block12), operating",ssp370,2.712475754959417,3,5
+"hydro spi excess over null (block12), operating",ssp585,38.007787499763666,3,5
+"thermal_water_dependent spei excess over null (block12), operating",ssp126,20.760673181914882,4,5
+"thermal_water_dependent spei excess over null (block12), operating",ssp370,28.312801291958124,4,5
+"thermal_water_dependent spei excess over null (block12), operating",ssp585,47.94068678334174,5,5
+"thermal_water_dependent spi excess over null (block12), operating",ssp126,-1.369476021062951,3,5
+"thermal_water_dependent spi excess over null (block12), operating",ssp370,5.517978587382768,3,5
+"thermal_water_dependent spi excess over null (block12), operating",ssp585,27.655455651014346,4,5
+E1 dP(HT) speixany_spei,ssp126,0.1344827586206896,5,5
+E1 dP(HT) speixany_spei,ssp370,0.1402298850574712,5,5
+E1 dP(HT) speixany_spei,ssp585,0.364367816091954,5,5
+E1 dP(HT) speixheat,ssp126,0.1277777777777777,5,5
+E1 dP(HT) speixheat,ssp370,0.1619731800766283,5,5
+E1 dP(HT) speixheat,ssp585,0.3461685823754789,5,5
+E1 dP(HT) speixheat_cal,ssp126,0.1943486590038314,5,5
+E1 dP(HT) speixheat_cal,ssp370,0.2541187739463602,5,5
+E1 dP(HT) speixheat_cal,ssp585,0.4960727969348659,5,5
+E1 dP(HT) speixspei,ssp126,0.1147509578544061,5,5
+E1 dP(HT) speixspei,ssp370,0.0938697318007663,4,5
+E1 dP(HT) speixspei,ssp585,0.2519157088122605,5,5
+E1 dP(HT) spixany_spi,ssp126,0.0739463601532567,5,5
+E1 dP(HT) spixany_spi,ssp370,0.0509578544061302,5,5
+E1 dP(HT) spixany_spi,ssp585,0.1946360153256705,5,5
+E1 dP(HT) spixheat,ssp126,0.093103448275862,5,5
+E1 dP(HT) spixheat,ssp370,0.0785440613026819,5,5
+E1 dP(HT) spixheat,ssp585,0.2166666666666666,5,5
+E1 dP(HT) spixheat_cal,ssp126,0.1309386973180076,5,5
+E1 dP(HT) spixheat_cal,ssp370,0.1190613026819923,5,5
+E1 dP(HT) spixheat_cal,ssp585,0.2771072796934866,5,5
+E1 dP(HT) spixspi,ssp126,0.0342911877394636,4,5
+E1 dP(HT) spixspi,ssp370,0.0115900383141762,3,5
+E1 dP(HT) spixspi,ssp585,0.0946360153256705,5,5
+E1 dD (B) speixany_spei,ssp126,-0.5926530612244898,4,5
+E1 dD (B) speixany_spei,ssp370,-2.1780952380952368,5,5
+E1 dD (B) speixany_spei,ssp585,-2.9736054421768694,5,5
+E1 dD (B) speixheat,ssp126,0.0504308390022676,3,5
+E1 dD (B) speixheat,ssp370,-0.8685714285714283,5,5
+E1 dD (B) speixheat,ssp585,-0.2147392290249428,3,5
+E1 dD (B) speixheat_cal,ssp126,-0.7702947845804982,5,5
+E1 dD (B) speixheat_cal,ssp370,-1.0795918367346935,5,5
+E1 dD (B) speixheat_cal,ssp585,-1.0858956916099771,5,5
+E1 dD (B) speixspei,ssp126,-0.6008163265306123,3,5
+E1 dD (B) speixspei,ssp370,0.0279942279942289,3,5
+E1 dD (B) speixspei,ssp585,-0.1138775510204066,3,5
+E1 dD (B) spixany_spi,ssp126,-0.4294784580498856,3,5
+E1 dD (B) spixany_spi,ssp370,-3.017732426303854,5,5
+E1 dD (B) spixany_spi,ssp585,-1.9066213151927431,5,5
+E1 dD (B) spixheat,ssp126,0.056734693877551,3,5
+E1 dD (B) spixheat,ssp370,-1.0795918367346935,5,5
+E1 dD (B) spixheat,ssp585,-0.7892063492063488,5,5
+E1 dD (B) spixheat_cal,ssp126,0.056734693877551,3,5
+E1 dD (B) spixheat_cal,ssp370,-1.0795918367346935,5,5
+E1 dD (B) spixheat_cal,ssp585,-1.3384580498866208,4,5
+E1 dD (B) spixspi,ssp126,0.1765079365079369,3,5
+E1 dD (B) spixspi,ssp370,0.1197732426303863,3,5
+E1 dD (B) spixspi,ssp585,0.1071655328798195,3,5

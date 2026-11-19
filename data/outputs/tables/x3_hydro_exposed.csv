@@ -1,0 +1,16 @@
+scenario,indicator,excess_pp,exposed_gw,hydro_capacity_gw,role,forcing_label,level,min_gw,max_gw,min_excess_pp,max_excess_pp,min_indicator,max_indicator
+ssp126,SPEI-HS,47.14306420999199,48.769499925236715,103.45,range,"X1 publicado, 4 modelos hídricos: clima mais mudança de forçamento (SRI-12)",indicator,,,,,,
+ssp126,SPEI-PM,57.05818490625676,59.02669228552262,103.45,range,"X1 publicado, 4 modelos hídricos: clima mais mudança de forçamento (SRI-12)",indicator,,,,,,
+ssp126,SPI-12,25.22861027163336,26.098997326004714,103.45,primary H of X3,"X1 publicado, 4 modelos hídricos: clima mais mudança de forçamento (SRI-12)",indicator,,,,,,
+ssp126,SRI-12,11.093551533131192,11.476279061024218,103.45,range; coupled mechanically to the X7 trigger,"X1 publicado, 4 modelos hídricos: clima mais mudança de forçamento (SRI-12)",indicator,,,,,,
+ssp370,SPEI-HS,49.57999026122447,51.29049992523671,103.45,range,"X1 publicado, 4 modelos hídricos: clima mais mudança de forçamento (SRI-12)",indicator,,,,,,
+ssp370,SPEI-PM,55.70874073032636,57.63069228552263,103.45,range,"X1 publicado, 4 modelos hídricos: clima mais mudança de forçamento (SRI-12)",indicator,,,,,,
+ssp370,SPI-12,10.967614621560855,11.345997326004706,103.45,primary H of X3,"X1 publicado, 4 modelos hídricos: clima mais mudança de forçamento (SRI-12)",indicator,,,,,,
+ssp370,SRI-12,3.2814258101612257,3.3946350006117885,103.45,range; coupled mechanically to the X7 trigger,"X1 publicado, 4 modelos hídricos: clima mais mudança de forçamento (SRI-12)",indicator,,,,,,
+ssp585,SPEI-HS,60.239245940296485,62.31749992523671,103.45,range,"X1 publicado, 4 modelos hídricos: clima mais mudança de forçamento (SRI-12)",indicator,,,,,,
+ssp585,SPEI-PM,72.72082386227416,75.22969228552263,103.45,range,"X1 publicado, 4 modelos hídricos: clima mais mudança de forçamento (SRI-12)",indicator,,,,,,
+ssp585,SPI-12,46.26292636636511,47.858997326004705,103.45,primary H of X3,"X1 publicado, 4 modelos hídricos: clima mais mudança de forçamento (SRI-12)",indicator,,,,,,
+ssp585,SRI-12,47.3149145104149,48.94727906102422,103.45,range; coupled mechanically to the X7 trigger,"X1 publicado, 4 modelos hídricos: clima mais mudança de forçamento (SRI-12)",indicator,,,,,,
+ssp126,,,,103.45,,,range_of_4_indicators,11.476279061024218,59.02669228552262,11.093551533131192,57.05818490625676,SRI-12,SPEI-PM
+ssp370,,,,103.45,,,range_of_4_indicators,3.3946350006117885,57.63069228552263,3.2814258101612257,55.70874073032636,SRI-12,SPEI-PM
+ssp585,,,,103.45,,,range_of_4_indicators,47.858997326004705,75.22969228552263,46.26292636636511,72.72082386227416,SPI-12,SPEI-PM

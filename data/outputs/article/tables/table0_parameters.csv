@@ -1,0 +1,16 @@
+Parameter,Value
+GCMs (n=5),"GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL"
+Baseline period,1985-2014 (model-native historical)
+Future period,2041-2070
+Scenarios,"SSP1-2.6, SSP3-7.0, SSP5-8.5"
+Bias adjustment,"W5E5 v2.0, ISIMIP3BASD v2.5.0"
+"Itaipu capacity (b, headline)","7,000 MW (Brazil share)"
+"Itaipu capacity (a, sensitivity)","14,000 MW (full binational plant)"
+Planned hydro units,"28 units: 5,605 MW advanced-stage + 2,019 MW early-stage"
+Heat thresholds,"TX35, TX40 (deg C)"
+Drought threshold (SPEI),SPEI <= -1.5
+Drought exposure ratio,R_D >= 2.0 (future F_D / baseline F_D)
+SPEI clipping range,"[-3, 3]"
+GEM inventory cutoff,2026-08-09
+"Bootstrap n (CI, production default)","5,000"
+"Bootstrap n (robustness check only, W3d/W3f-3)","5,000 (C80/D126; not the project default)"

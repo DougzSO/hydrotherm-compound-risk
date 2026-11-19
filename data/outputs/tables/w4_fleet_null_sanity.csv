@@ -1,0 +1,65 @@
+check,fleet,hazard,scenario,value,reference,ok
+observed (disk convention) reproduces w4i_null_mw_ci.csv obs_median_pct,hydro,spei,ssp126,59.803769937167715,59.80376993716772,True
+loader from spei.parquet (361-month baseline) reproduces plant_hazards shares,hydro,spei,ssp126,0.0,0.0,True
+"unified windows (360/349) change of the observed median share, pp (information)",hydro,spei,ssp126,0.0,0.0,True
+observed (disk convention) reproduces w4i_null_mw_ci.csv obs_median_pct,hydro,spei,ssp370,62.24069598840019,62.24069598840019,True
+loader from spei.parquet (361-month baseline) reproduces plant_hazards shares,hydro,spei,ssp370,0.0,0.0,True
+"unified windows (360/349) change of the observed median share, pp (information)",hydro,spei,ssp370,0.0,0.0,True
+observed (disk convention) reproduces w4i_null_mw_ci.csv obs_median_pct,hydro,spei,ssp585,72.89995166747221,72.89995166747221,True
+loader from spei.parquet (361-month baseline) reproduces plant_hazards shares,hydro,spei,ssp585,0.0,0.0,True
+"unified windows (360/349) change of the observed median share, pp (information)",hydro,spei,ssp585,0.0,0.0,True
+observed (disk convention) reproduces w4i_null_mw_ci.csv obs_median_pct,hydro,spi,ssp126,37.58530691155148,37.58530691155148,True
+loader from spei.parquet (361-month baseline) reproduces plant_hazards shares,hydro,spi,ssp126,0.0,0.0,True
+"unified windows (360/349) change of the observed median share, pp (information)",hydro,spi,ssp126,0.0,0.0,True
+observed (disk convention) reproduces w4i_null_mw_ci.csv obs_median_pct,hydro,spi,ssp370,23.324311261478975,23.32431126147897,True
+loader from spei.parquet (361-month baseline) reproduces plant_hazards shares,hydro,spi,ssp370,0.0,0.0,True
+"unified windows (360/349) change of the observed median share, pp (information)",hydro,spi,ssp370,0.0,0.0,True
+observed (disk convention) reproduces w4i_null_mw_ci.csv obs_median_pct,hydro,spi,ssp585,58.61962300628323,58.61962300628323,True
+loader from spei.parquet (361-month baseline) reproduces plant_hazards shares,hydro,spi,ssp585,0.0,0.0,True
+"unified windows (360/349) change of the observed median share, pp (information)",hydro,spi,ssp585,0.0,0.0,True
+observed (disk convention) reproduces w4i_null_mw_ci.csv obs_median_pct,thermal_water_dependent,spei,ssp126,38.49614412379865,38.49614412379865,True
+loader from spei.parquet (361-month baseline) reproduces plant_hazards shares,thermal_water_dependent,spei,ssp126,1.0658141036401503e-14,0.0,True
+"unified windows (360/349) change of the observed median share, pp (information)",thermal_water_dependent,spei,ssp126,-7.105427357601002e-15,0.0,True
+observed (disk convention) reproduces w4i_null_mw_ci.csv obs_median_pct,thermal_water_dependent,spei,ssp370,46.04827223384189,46.04827223384189,True
+loader from spei.parquet (361-month baseline) reproduces plant_hazards shares,thermal_water_dependent,spei,ssp370,2.842170943040401e-14,0.0,True
+"unified windows (360/349) change of the observed median share, pp (information)",thermal_water_dependent,spei,ssp370,-2.842170943040401e-14,0.0,True
+observed (disk convention) reproduces w4i_null_mw_ci.csv obs_median_pct,thermal_water_dependent,spei,ssp585,65.67615772522551,65.67615772522551,True
+loader from spei.parquet (361-month baseline) reproduces plant_hazards shares,thermal_water_dependent,spei,ssp585,1.4210854715202004e-14,0.0,True
+"unified windows (360/349) change of the observed median share, pp (information)",thermal_water_dependent,spei,ssp585,1.6663031065146043,0.0,True
+observed (disk convention) reproduces w4i_null_mw_ci.csv obs_median_pct,thermal_water_dependent,spi,ssp126,16.46619532162242,16.46619532162242,True
+loader from spei.parquet (361-month baseline) reproduces plant_hazards shares,thermal_water_dependent,spi,ssp126,1.0658141036401503e-14,0.0,True
+"unified windows (360/349) change of the observed median share, pp (information)",thermal_water_dependent,spi,ssp126,-7.105427357601002e-15,0.0,True
+observed (disk convention) reproduces w4i_null_mw_ci.csv obs_median_pct,thermal_water_dependent,spi,ssp370,23.353649930068137,23.353649930068137,True
+loader from spei.parquet (361-month baseline) reproduces plant_hazards shares,thermal_water_dependent,spi,ssp370,2.1316282072803006e-14,0.0,True
+"unified windows (360/349) change of the observed median share, pp (information)",thermal_water_dependent,spi,ssp370,-1.0658141036401503e-14,0.0,True
+observed (disk convention) reproduces w4i_null_mw_ci.csv obs_median_pct,thermal_water_dependent,spi,ssp585,45.491126993699716,45.49112699369972,True
+loader from spei.parquet (361-month baseline) reproduces plant_hazards shares,thermal_water_dependent,spi,ssp585,2.1316282072803006e-14,0.0,True
+"unified windows (360/349) change of the observed median share, pp (information)",thermal_water_dependent,spi,ssp585,-7.105427357601002e-15,0.0,True
+"k of 15 vs B2 (own, block 12), |diff| <= 1",hydro,spei,all,8.0,8.0,True
+"k of 15 vs B2 (own, block 12), |diff| <= 1",hydro,spi,all,3.0,3.0,True
+"k of 15 vs B2 (own, block 12), |diff| <= 1",thermal_water_dependent,spei,all,7.0,7.0,True
+"k of 15 vs B2 (own, block 12), |diff| <= 1",thermal_water_dependent,spi,all,2.0,2.0,True
+"k of 15 vs B2 (own, block 24), |diff| <= 1",hydro,spei,all,8.0,7.0,True
+"k of 15 vs B2 (own, block 24), |diff| <= 1",hydro,spi,all,3.0,3.0,True
+"k of 15 vs B2 (own, block 24), |diff| <= 1",thermal_water_dependent,spei,all,7.0,7.0,True
+"k of 15 vs B2 (own, block 24), |diff| <= 1",thermal_water_dependent,spi,all,2.0,2.0,True
+"k of 15 vs B2 (own, block 36), |diff| <= 1",hydro,spei,all,8.0,8.0,True
+"k of 15 vs B2 (own, block 36), |diff| <= 1",hydro,spi,all,3.0,3.0,True
+"k of 15 vs B2 (own, block 36), |diff| <= 1",thermal_water_dependent,spei,all,7.0,7.0,True
+"k of 15 vs B2 (own, block 36), |diff| <= 1",thermal_water_dependent,spi,all,2.0,2.0,True
+"k of 15 vs B2 (pooled, block 12), |diff| <= 1",hydro,spei,all,12.0,12.0,True
+"k of 15 vs B2 (pooled, block 12), |diff| <= 1",hydro,spi,all,7.0,6.0,True
+"k of 15 vs B2 (pooled, block 12), |diff| <= 1",thermal_water_dependent,spei,all,11.0,10.0,True
+"k of 15 vs B2 (pooled, block 12), |diff| <= 1",thermal_water_dependent,spi,all,4.0,4.0,True
+"k of 15 vs B2 (pooled, block 24), |diff| <= 1",hydro,spei,all,11.0,12.0,True
+"k of 15 vs B2 (pooled, block 24), |diff| <= 1",hydro,spi,all,6.0,6.0,True
+"k of 15 vs B2 (pooled, block 24), |diff| <= 1",thermal_water_dependent,spei,all,9.0,9.0,True
+"k of 15 vs B2 (pooled, block 24), |diff| <= 1",thermal_water_dependent,spi,all,4.0,4.0,True
+"k of 15 vs B2 (pooled, block 36), |diff| <= 1",hydro,spei,all,11.0,11.0,True
+"k of 15 vs B2 (pooled, block 36), |diff| <= 1",hydro,spi,all,6.0,6.0,True
+"k of 15 vs B2 (pooled, block 36), |diff| <= 1",thermal_water_dependent,spei,all,9.0,9.0,True
+"k of 15 vs B2 (pooled, block 36), |diff| <= 1",thermal_water_dependent,spi,all,4.0,3.0,True
+"k of 15 vs B2 (ar1, block 0), |diff| <= 1",hydro,spei,all,6.0,6.0,True
+"k of 15 vs B2 (ar1, block 0), |diff| <= 1",hydro,spi,all,1.0,1.0,True
+"k of 15 vs B2 (ar1, block 0), |diff| <= 1",thermal_water_dependent,spei,all,5.0,5.0,True
+"k of 15 vs B2 (ar1, block 0), |diff| <= 1",thermal_water_dependent,spi,all,0.0,0.0,True

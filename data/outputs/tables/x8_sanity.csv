@@ -1,0 +1,10 @@
+item,sensitivity,value,detail
+primary_vs_published_monthly_series_max_abs,primary,0,"x7_national_monthly.parquet, variant 0, 25 km, 20 members x 4 periods x 360 months"
+baseline_months_under_trigger_primary,primary,0,"expected 3 of 30 per calendar month; cell-member-calendar-months 75120: {'as_expected': 73986, 'zero_p10': 200, 'tie': 934, 'nan_cell': 0, 'other': 0}"
+baseline_months_under_trigger_S1,S1,0,"expected 2 of 30 per calendar month; cell-member-calendar-months 75120: {'as_expected': 73847, 'zero_p10': 361, 'tie': 912, 'nan_cell': 0, 'other': 0}"
+baseline_months_under_trigger_S2,S2,0,"expected 6 of 30 per calendar month; cell-member-calendar-months 75120: {'as_expected': 74186, 'zero_p10': 32, 'tie': 902, 'nan_cell': 0, 'other': 0}"
+baseline_months_under_trigger_S3,S3,0,"expected 3 of 30 per calendar month; cell-member-calendar-months 75120: {'as_expected': 73986, 'zero_p10': 200, 'tie': 934, 'nan_cell': 0, 'other': 0}"
+baseline_months_under_trigger_S4,S4,0,"expected 3 of 30 per calendar month; cell-member-calendar-months 75120: {'as_expected': 74414, 'zero_p10': 353, 'tie': 353, 'nan_cell': 0, 'other': 0}"
+baseline_months_under_trigger_S5,S5,0,"expected 2 of 15 per calendar month; cell-member-calendar-months 75120: {'as_expected': 73941, 'zero_p10': 133, 'tie': 1046, 'nan_cell': 0, 'other': 0}"
+primary_increment_pp_vs_published_ratio_to_half_unit,primary,0.8812985897,"median of 5 GCMs of the per-GCM increment: this run against x7_ci.csv (variant 0), as a ratio to half a unit of the last published digit (10 significant digits)"
+primary_c1_point_vs_x3_conditional_max_abs,primary,3.552713679e-15,"20 rows, E[G|H], E[G] and the difference of x3_conditional (variant 0, SPI-12, 25 km, delta 100%)"

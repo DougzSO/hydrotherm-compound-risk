@@ -1,0 +1,18 @@
+# Classification of the path keys that phase scripts use (src/craei/path_keys.py, D200 E36, K2; table in docs/audits/PATH_KEYS_SCAN.md).
+# kind: run_root (written by the run), declared_input (read-only, named by an input token), readonly_key (read-only key of load_paths and the
+# declared input it equals), phase_output (a file that an earlier phase declares as output), not_run (command that a rerun does not run).
+keys:
+  data_root: {kind: phase_output, covered_by: "geo root (geo:natural_earth_brazil.gpkg, geo:gadm_brazil.gpkg, outputs of phase geo); x1_pm_hs_ratio and x9 read external/geo/ of the run"}
+  processed_dir: {kind: run_root, covered_by: "processed: outputs of the phases (inventory, spatial, ...)"}
+  outputs_dir: {kind: run_root, covered_by: "outputs/article and outputs/tables written by the run (article, figs_x, check_headlines read them)"}
+  outputs_tables_dir: {kind: run_root, covered_by: "tables: outputs of the phases"}
+  x_dir: {kind: run_root, covered_by: "path:x_dir tokens (heavy parquet and pickles of the phases)"}
+  tmp_dir: {kind: run_root, covered_by: "caches written and validated inside the phase (D174)"}
+  raw_dir: {kind: declared_input, covered_by: "raw:/rawcov: tokens (sha256 in the raw manifest); read-only key raw_dir_readonly"}
+  gem_file: {kind: declared_input, covered_by: "raw:gem/*.xlsx (its parent is raw_dir/gem)"}
+  isimip_sets_dir: {kind: readonly_key, covered_by: "raw:../../CRAEI_isimip/_sets/b1_hist2015soc/COMPLETE.json (x7, x1b); equals raw_dir/../../CRAEI_isimip (D200 E34)"}
+  epe_reference_dir: {kind: readonly_key, covered_by: "raw:../../CRAEI_staging/epe/*.pdf and SOURCE.json (x9) plus pinned_inputs epe:*; equals raw_dir/../../CRAEI_staging/epe (D200 E36)"}
+  isimip_global_cache_dir: {kind: not_run, covered_by: "acquire phase (--acquire-test); read-only key isimip_global_cache_dir_readonly"}
+  isimip_staging_dir: {kind: not_run, covered_by: "acquisition command line (04_full_acquire.py); no phase reads data from it after D200 E36"}
+  gadm_bra_dir: {kind: not_run, covered_by: "geo_base.py --rebuild-gadm only (a rerun uses the pinned GADM copy)"}
+  geo_pinned_dir_readonly: {kind: readonly_key, covered_by: "pinned_inputs geo:gadm_brazil.gpkg (sha256 of the pin, checked by geo_base.py and by the preflight); the geo phase copies it into the empty geo root"}
