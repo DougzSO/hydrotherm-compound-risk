@@ -11,7 +11,7 @@ from craei.acquire import isimip
 from craei.config import CONFIG_DIR, load_paths
 from craei.manifest import Manifest
 
-HEAVY_KEYS = ("raw_dir", "isimip_global_cache_dir", "isimip_staging_dir", "tmp_dir", "x_dir")
+HEAVY_KEYS = ("raw_dir", "isimip_global_cache_dir", "isimip_staging_dir", "tmp_dir", "x_dir", "review_dir")
 
 
 def _write_cfg(tmp_path: Path, storage_root: str, extra: dict | None = None) -> Path:

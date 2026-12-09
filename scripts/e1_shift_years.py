@@ -8,8 +8,9 @@ exactly, by enumerating every admissible lag, on the stored series of e1_hedge_s
   year      : lags 12, 24, ..., n - 12          (keeps the calendar month aligned, so the null is
                                                  independence conditional on the season)
 
-p = (1 + #{D_null >= D_obs}) / (1 + number of lags). With whole-year lags there are only n/12 - 2
-distinct shifts (28 for 348 months, 29 for 360), so the smallest attainable p is about 0.03.
+p = (1 + #{D_null >= D_obs}) / (1 + number of lags). With whole-year lags there are only n/12 - 1
+distinct shifts (28 for 348 months, 29 for 360), so the smallest attainable p is 1/29 = 0.034 (348 months)
+or 1/30 = 0.033 (360 months).
 Main pair (SPI-12, SPI-12), operating fleet; variants A (baseline P90 fixed) and B (own P90).
 Reads e1_hedge_series.csv; writes e1_shift_years.csv.
 """

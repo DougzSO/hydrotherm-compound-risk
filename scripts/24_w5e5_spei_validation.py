@@ -161,7 +161,7 @@ def main() -> None:
     in_baseline = wb["month"].dt.year.between(spei.BASELINE_START_YEAR, spei.BASELINE_END_YEAR)
     wb["period"] = in_baseline.map({True: "baseline", False: "observed"})
 
-    acc12 = spei.accumulate(wb[d_cols], window=12, value_col="D")
+    acc12 = spei.accumulate_calendar(wb[d_cols], window=12, value_col="D")
     baseline_acc = acc12[
         (acc12["period"] == "baseline") & (acc12["month"] >= f"{spei.BASELINE_START_YEAR}-01-01")
     ]

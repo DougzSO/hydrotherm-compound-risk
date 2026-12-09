@@ -18,8 +18,9 @@ LAYOUT = {
     "isimip_staging_dir": Path("CRAEI_staging"),
     "tmp_dir": Path("CRAEI_tmp"),
     "x_dir": Path("CRAEI_x"),  # parquet outputs of the extension phases (X_PROTOCOL; x1 first)
+    "review_dir": Path("CRAEI_review"),  # downloads and caches of the exploratory post-hoc review phases (D221)
 }
-LEGACY_KEYS = ("raw_dir", "isimip_global_cache_dir", "isimip_staging_dir", "tmp_dir", "x_dir")
+LEGACY_KEYS = ("raw_dir", "isimip_global_cache_dir", "isimip_staging_dir", "tmp_dir", "x_dir", "review_dir")
 
 
 class StorageGuardError(OSError):

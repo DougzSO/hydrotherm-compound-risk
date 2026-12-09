@@ -32,6 +32,9 @@ indirect_reads:
   - {script: 24_w5e5_spei_validation.py, function: load_cell_series_multi, reason: "NetCDF paths returned by find_files (raw_dir)"}
   - {script: check_headlines.py, function: register_checks, reason: "tables of the run (tdir)"}
   - {script: check_headlines.py, function: x9_checks, reason: "tables of the run (tdir)"}
+  - {script: check_headlines.py, function: review_checks, reason: "review tables of the run (outputs_review_dir) and the stored fingerprint"}
+  - {script: review_c_trigger_g.py, function: setup, reason: "ISIMIP discharge NetCDF path from x7.dis_path (raw_dir/isimip sets)"}
+  - {script: review_d6_d8_heat.py, function: build_counts, reason: "ISIMIP3b tasmax NetCDF under raw_dir/climate/isimip3b, parquet cache"}
   - {script: e3_ena_validation.py, function: ena_monthly, reason: "raw_dir/validation/ons_ena CSV glob (sha256 in the manifest)"}
   - {script: x6_emulator.py, function: ena_monthly, reason: "raw/validation/ons_ena CSV glob (sha256 in the manifest)"}
   - {script: figs_x.py, function: r, reason: "tables_dir() of the run"}

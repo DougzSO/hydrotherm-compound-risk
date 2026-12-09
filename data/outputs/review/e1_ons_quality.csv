@@ -1,0 +1,5 @@
+id_subsistema,months,first,last,ena_missing,ear_missing,hydro_missing,thermal_zero_months,thermal_missing,status
+N,300,2000-01-01,2024-12-01,0,0,0,143,0,exploratory_posthoc
+NE,300,2000-01-01,2024-12-01,0,0,0,11,0,exploratory_posthoc
+S,300,2000-01-01,2024-12-01,0,0,0,0,0,exploratory_posthoc
+SE,300,2000-01-01,2024-12-01,0,0,0,0,0,exploratory_posthoc

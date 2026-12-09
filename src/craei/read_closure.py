@@ -195,7 +195,7 @@ def check(repo: Path, pipeline_yaml: Path | None = None, allow_yaml: Path | None
     for i, ph in enumerate(pl["phases"]):
         for o in ph.get("outputs", []):
             kind, _, val = o.partition(":")
-            if kind in ("tables", "processed", "geo", "article", "raw"):
+            if kind in ("tables", "processed", "geo", "article", "raw", "review"):
                 declared_at.setdefault(val.replace("{iso}", "*").split("/")[-1], i)
     unresolved, by_rule, used, n = [], {"declared": 0, "raw": 0, "versioned": 0, "allowlist": 0}, set(), 0
     for i, ph in enumerate(pl["phases"]):

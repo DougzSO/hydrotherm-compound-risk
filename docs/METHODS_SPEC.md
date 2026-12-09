@@ -1227,3 +1227,87 @@ Four additional pre-C66 documents were archived in C86/D132, each already fully 
 - docs/archive/REORG_pre_C66.md
 
 Also new in C86/D132: docs/refs/GLOSSARY.md (abbreviation and id-prefix reference; did not exist before).
+
+## Appendix H. Exploratory post-hoc review analyses (D221)
+
+Analyses answering the co-author comments. They are exploratory and post-hoc: they change no pre-registered criterion and no V0 result. Tables go to `outputs_review_dir`, one per block A to E, each with `status = exploratory_posthoc`. Each new methodological choice is added below with its source (ABNT).
+
+### H.1 Observed ONS series (E1, D222)
+
+Monthly series by subsystem (N, NE, S, SE) for 2000-2024: ENA bruta and armazenável (mean of the daily MWmed), EAR (value of the last day of the month, MWmes and % of the maximum) and hydraulic, thermal, wind, solar generation and load (mean of the hourly MWmed). Months are calendar months; no gap filling. Source: OPERADOR NACIONAL DO SISTEMA ELÉTRICO (Brasil). **Dados abertos do ONS**: ENA diária por subsistema, EAR diário por subsistema e balanço de energia nos subsistemas. Rio de Janeiro: ONS, [2026]. Disponível em: https://dados.ons.org.br/. Acesso em: 9 dez. 2026 (data exata por arquivo no manifesto).
+
+### H.2 Small hydro (E5, D222)
+
+PCH and CGH are read from the operating records of the ANEEL SIGA snapshot of 2026-11-12 by `SigTipoGeracao` and `MdaPotenciaFiscalizadaKw`, assigned to macro-regions by `SigUFPrincipal` and compared with the operating hydro of the inventory (macro-region by point-in-polygon). Source: AGÊNCIA NACIONAL DE ENERGIA ELÉTRICA (Brasil). **SIGA: Sistema de Informações de Geração da ANEEL**. Brasília, DF: ANEEL, 2026. Disponível em: https://dadosabertos.aneel.gov.br/dataset/siga-sistema-de-informacoes-de-geracao-da-aneel. Acesso em: 12 nov. 2026.
+
+### H.3 SPI of other windows (B1, D223)
+
+SPI-3 and SPI-6 are computed from the monthly precipitation tables with the production functions (rolling sum by group, baseline 1985-2014 of each series only, clip at the configured bound). SPI-12 keeps the single gamma fit of the V0 and is recomputed only as a gate. SPI-3 and SPI-6 fit one gamma per series and calendar month with the zero-inflated form H(x) = q + (1 - q) G(x), q the share of zero accumulations in the baseline and G the gamma of the positive values; with fewer than 8 positive baseline values the index is undefined (NaN, never replaced; an undefined unit is never counted as in drought). Sources: MCKEE, T. B.; DOESKEN, N. J.; KLEIST, J. The relationship of drought frequency and duration to time scales. In: CONFERENCE ON APPLIED CLIMATOLOGY, 8., 1993, Anaheim. **Proceedings** [...]. Boston: American Meteorological Society, 1993. p. 179-184. EDWARDS, D. C.; MCKEE, T. B. **Characteristics of 20th century drought in the United States at multiple time scales**. Fort Collins: Colorado State University, 1997. (Climatology Report, 97-2).
+
+### H.4 Grid of the dependence D (B1, D223)
+
+Control pair (SPI x SPI, same window for hydro and thermal), operating fleet, Itaipu b. Each cell of window x drought threshold (-1.0, -1.5, -2.0) x event percentile (P80, P90, P95) uses the E1 definitions: capacity share in drought, event = share above the percentile, D = P(H and T) / (P(H) P(T)). Variant A takes the percentile from the baseline of the same GCM, variant B from the series itself. Windows are those of the E1 (baseline 1985-2014, SSP 2042-2070, W5E5 1986-2014).
+
+### H.5 Episodes and effective sample size (B2, D223)
+
+A run is a maximal sequence of consecutive joint-event months; independent episodes merge runs separated by fewer than 12 months without a joint event (the accumulation window). Severity of a run is the sum over its months of (H share + T share) / 2. The effective sample size is n / (1 + 2 sum of rho_k), rho_k the autocorrelation of the indicator, summed from lag 1 up to the first non-positive value and at most 36. Source for the effective sample size: BARTLETT, M. S. Some aspects of the time-correlation problem in regard to tests of significance. **Journal of the Royal Statistical Society**, v. 98, n. 3, p. 536-543, 1935.
+
+### H.6 Multiple regions (B4, D223)
+
+Hydro national, thermal restricted to each of the 5 macro-regions, as in the E1 co-location. Holm step-down adjustment of the p-values of D > 1 (circular shift, arbitrary lags and whole-year lags; both enumerated). Simultaneous intervals from one moving-block bootstrap (block 12, 5,000 draws) with the same resampled months for all regions: Bonferroni percentile interval at alpha / 5 and max-t interval (critical value from the 95th percentile of the maximum standardized deviation). Source: HOLM, S. A simple sequentially rejective multiple test procedure. **Scandinavian Journal of Statistics**, v. 6, n. 2, p. 65-70, 1979.
+
+### H.7 Relocation counterfactual (A1/A2, D224)
+
+The observed water-dependent thermal fleet is redrawn over land cells of the 0.5 degree grid whose center is more than 25 km from the coast, keeping capacity per plant and the hydro series. The dependence D is recomputed per draw with the V0 definition (SPI-12, own-P90 events). The position of the observed D is reported as the mid-rank percentile (ties count half) and as p = (1 + #{sim >= obs}) / (1 + n) (Davison; Hinkley, 1997; North; Curtis; Sham, 2002). Variants: global, cluster (occupied cells as blocks) and stratified by macro-region. Random relocation as a null follows the permutation logic of Good (2005).
+
+REFERENCES: DAVISON, A. C.; HINKLEY, D. V. Bootstrap methods and their application. Cambridge: Cambridge University Press, 1997. NORTH, B. V.; CURTIS, D.; SHAM, P. C. A note on the calculation of empirical P values from Monte Carlo procedures. American Journal of Human Genetics, v. 71, n. 2, p. 439-441, 2002. GOOD, P. Permutation, parametric, and bootstrap tests of hypotheses. 3. ed. New York: Springer, 2005.
+
+### H.8 Adaptation configurations and correlogram (A3 and A4, D225)
+
+A configuration assigns a capacity weight per 0.5 degree cell to the drought series and another to the heat series; the monthly share series are weighted sums of the per-cell flags and the metrics are those of the hedge (Appendix of the E1). Dry cooling removes the plants from the drought series only. Relocation moves the plants of the Southeast that lie in the catchment cells of the large Southeast and Center-West UHEs to the nearest cell outside them (great-circle distance, haversine) or to a random Southeast cell outside, over the cells that have a heat index. The correlogram correlates the SPI-12 of each hydro catchment with that of each thermal cell (Pearson) as a function of the great-circle distance between the basin centroid and the cell; the dependence by distance band is the pooled co-occurrence lift sum w_j w_c P(j and c) / sum w_j w_c P(j) P(c), with intervals by moving-block bootstrap (Kunsch, 1989). The lift is equivalent to D for binary drought flags and equals 1 under independence (Cressie, 1993, for the use of the correlogram).
+
+REFERENCES: CRESSIE, N. A. C. Statistics for spatial data. Rev. ed. New York: Wiley, 1993. KUNSCH, H. R. The jackknife and the bootstrap for general stationary observations. The Annals of Statistics, v. 17, n. 3, p. 1217-1241, 1989. SINNOTT, R. W. Virtues of the haversine. Sky and Telescope, v. 68, n. 2, p. 159, 1984.
+
+### H.9 Per-SSP and per-GCM decomposition and GCM against W5E5 (B5 and B6, D226)
+
+P(H and T) = P(H) P(T) D with D = P(H and T) / (P(H) P(T)) under variant A. The change between baseline and future is split among the three factors by the Shapley value: for each of the 3! orderings of the factors, the contribution of a factor is the change of the product when it is switched from its baseline to its future value after the factors that precede it; the parts are the average over the orderings and add up to the change exactly (Shapley, 1953). The interval of the changes is the bootstrap interval stored by the E1 (moving blocks of 12 months, 5,000 draws) and the range over the GCMs. The GCM against W5E5 comparison uses the 348 months common to both (1986-2014): unit-level drought frequency, mean episode duration (runs of months with SPI-12 at or below the threshold) and mean SPI-12 in drought months, weighted by capacity; fleet-level events as the E1 (own P90 of the share series); correlation of SPI-12 between units by distance band and an exponential decay length (the L in r = exp(-d / L) that minimises the squared error over the pairs).
+
+REFERENCES: SHAPLEY, L. S. A value for n-person games. In: KUHN, H. W.; TUCKER, A. W. (ed.). Contributions to the theory of games, v. 2. Princeton: Princeton University Press, 1953. p. 307-317.
+
+### H.10 Trigger grid and split of G (block C, D227)
+
+The trigger of the X7 is a calendar-month discharge below the P10 of the member's own baseline (strict), with the coastal exit filter at distance >= km. The grid varies the quantile (P5, P10, P20), the distance (5, 10, 25, 50 km) and the forcing (all four water models, the three whose forcing is consistent, the default restricted to those three). The conditional difference E[G given H] - E[G] is split into water (curtailed capacity), heat (derated capacity) and overlap (capacity in both states in the same month, counted twice in the sum); the net value subtracts the overlap once. The low-flow percentile as a trigger follows the flow-duration practice (Smakhtin, 2001).
+
+REFERENCES: SMAKHTIN, V. U. Low flow hydrology: a review. Journal of Hydrology, v. 240, n. 3-4, p. 147-186, 2001.
+
+### H.11 Fleet null with other thresholds, blocks and season (D1 to D3, D228)
+
+R_D = F_D(future) / F_D(baseline), F_D the share of months with the index <= -1.5. For each draw of the fleet null (all sites share the block time index) the capacity share with R_D >= 1.5, 2 and 3, the mean change F_f - F_b in percentage points and the share of capacity with F_f > F_b are computed; emergence is F_b = 0 with F_f > 0, counted as exceeding in one metric and always kept in the denominator. A cell is distinguishable when the observed value exceeds the 97.5th percentile of the null. Block lengths 12, 24 and 36 follow the dependence-adapted block bootstrap (Kunsch, 1989; Lahiri, 2003); the season-preserving version draws the start of each block among the calendar months equal to the first month of its target so the annual cycle of the resampled series is kept.
+
+REFERENCES: LAHIRI, S. N. Resampling methods for dependent data. New York: Springer, 2003.
+
+### H.12 Runoff classes and SPEI-runoff divergence (D4 and D5, D229)
+
+The classes of the X13 are extended. A plant is 'limited change' when the absolute median change of the runoff is below the threshold, 'wetter' or 'drier' when it is at or above it and the agreement rule holds, and 'model disagreement' when it is at or above it and the rule fails. The agreement rule counts the members (water model x GCM) with the median sign, or the GCMs (the sign of the median over water models, at least 4 of 5), or the water models (at least 3 of 4). The simple counting of agreement on the sign of change follows Tebaldi, Arblaster and Knutti (2011). The divergence cases cross the runoff class with the sign of the SPEI-12 change of the wet minus dry tail frequency (+-1.5).
+
+REFERENCES: TEBALDI, C.; ARBLASTER, J. M.; KNUTTI, R. Mapping model agreement on future climate projections. Geophysical Research Letters, v. 38, n. 23, L23701, 2011.
+
+### H.13 Heat thresholds and compound events (D6 to D9, D230 and D231)
+
+The annual hot-day count is the number of days with tasmax >= T (30, 35, 40 C), the delta is the future minus the baseline mean of the annual count, and the units are classed as in the W3g (delta cuts 10, 20, 30 days); operating and planned fleets are reported apart. A compound event is a month in which a site is in drought (SPEI-12 or SPI-12 <= -1.5, valid month) and in the heat event, the monthly count of days at or above 35 C strictly above the P90 of the cell's own baseline (as the hedge events). Frequency is the number of runs of consecutive compound months per decade, duration the mean run length in months (both weighted by capacity) and GW the capacity in the compound state (mean over months, peak, and ever). The co-location lift is P(both) / (P(drought) P(heat)) over the capacity with a defined R_D. Compound hot and dry extremes follow Zscheischler et al. (2018).
+
+REFERENCES: ZSCHEISCHLER, J. et al. Future climate risk from compound events. Nature Climate Change, v. 8, n. 6, p. 469-477, 2018.
+
+### H.14 ONS series against exposure, correlation differences, SPI windows and lags (E2 to E4, D232)
+
+Events of the ONS series are strict exceedances of the own P90 over Jan/2000-Dec/2019 (high monthly thermal generation, in level and as the residual of a linear trend; low EAR as the P90 event of the negated series) and are compared with the events of H and T by the hedge metrics (P, conditional probability, D = P(AB) / (P(A)P(B))), with moving-block bootstrap intervals (blocks of 12) and the circular-shift test (Politis; Romano, 1994; Kunsch, 1989). The hazard enters at t - L, L = 0 to 3. Differences of Spearman correlations use the same block resamples for both correlations (paired bootstrap) and the p-value is the two-sided percentile-bootstrap value (1 + count) / (1 + n) (Davison; Hinkley, 1997). The Holm step-down procedure controls the family-wise error over each table (Holm, 1979). SPI-6, 12 and 24 come from a gamma fit to the 1985-2014 sums of the W5E5 catchment precipitation, accumulated over one continuous series (McKee; Doesken; Kleist, 1993). The equal weight per basin averages the capacity-weighted index of each basin with the same weight.
+
+REFERENCES: HOLM, S. A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, v. 6, n. 2, p. 65-70, 1979. POLITIS, D. N.; ROMANO, J. P. The stationary bootstrap. Journal of the American Statistical Association, v. 89, n. 428, p. 1303-1313, 1994. MCKEE, T. B.; DOESKEN, N. J.; KLEIST, J. The relationship of drought frequency and duration to time scales. In: CONFERENCE ON APPLIED CLIMATOLOGY, 8., 1993, Anaheim. Proceedings [...]. Boston: American Meteorological Society, 1993. p. 179-184.
+
+### H.15 Bias-adjusted forcing only (B7, D233, L44)
+
+The dependence D of drought and heat is computed on the ISIMIP3b bias-adjusted forcing; its comparison with the raw GCM output is not made because the ISIMIP catalogue does not hold the raw atmospheric fields (limitation L44).
+
+### H.16 Continuous accumulation of the W5E5 series and the observed window (D235)
+
+The 12-month sums of the W5E5 SPI-12 and SPEI-12 run over the calendar, one continuous monthly series per cell or catchment (`spei.accumulate_calendar`), and do not restart at the change of the `period` label nor run across the gap between the 1984 and the 2015-2019 blocks. The baseline fit keeps the sums whose window lies entirely in 1985-2014 (Dec/1985 to Dec/2014), so Rule 4 and the fitted parameters are those of the earlier versions. The headline observed window of the hedge stays 1986-2014 (348 months, common to the W5E5 x GCM comparison); 1985-2014 (360 months) is a sensitivity line (`f1_w5e5_window.csv`).

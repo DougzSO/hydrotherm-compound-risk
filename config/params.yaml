@@ -467,3 +467,69 @@ x9_output:
   value: {tables: [x9_season_profiles, x9_season_events, x9_season_conditional, x9_fleet_validation, x9_variance_x1, x9_variance_x7], published_results_replaced: false, label: "clima mais mudança de forçamento (histsoc baseline, 2015soc future) on the X7 side, as in D197 R4"}
   tier: 3
   source: "Output definition of the X9; no published table is changed (D198)"
+review_b1_grid:
+  value: {spi_scales: [3, 6, 12], thresholds: [-1.0, -1.5, -2.0], event_percentiles: [80, 90, 95], fit_kind: {3: calendar_month, 6: calendar_month, 12: single}}
+  tier: 3
+  source: "Exploratory post-hoc grid of the review round (D223); values listed by the author in the command of 2026-12-09; SPI-12 keeps the single baseline fit of the V0 (D54), SPI-3 and SPI-6 a gamma fit per calendar month (MCKEE; DOESKEN; KLEIST, 1993)"
+review_b2_episodes:
+  value: {gap_months: 12, acf_max_lag: 36, severity: "sum over the months of an episode of (H share + T share) / 2"}
+  tier: 3
+  source: "Declustering gap equal to the 12-month accumulation window of the V0 index; autocorrelation cut at 36 months, the largest bootstrap block of the E1 (D223); severity definition by the code author, to be confirmed"
+review_b4_regions:
+  value: {alpha: 0.05, n_boot: 5000, block: 12, seed_prefix: [23, 68], layout: "[23, 68, dataset index]"}
+  tier: 3
+  source: "Holm (1979) step-down and simultaneous intervals (Bonferroni percentile and max-t) over the 5 macro-regions of the control pair (D223); same bootstrap size and block as the E1 (D140)"
+review_a1_relocation:
+  value: {n_draws: 1000, seed_prefix: [23, 69], min_coast_km: 25, variants: {global: 0, cluster: 1, stratified: 2}, unit_of_relocation: plant, series: "W5E5 SPI-12 x SPI-12, 1986-2014, own P90 (variant B)"}
+  tier: 3
+  source: "Configuration counterfactual of the review round (D224); N, seed and the 25 km coast distance given by the author on 2026-12-09; plants move with all their units; seed layout [23, 69, variant code]"
+
+review_a3_adaptation:
+  value: {large_uhe_mw: 1000, sensitivity_uhe_mw: [500, 2000], uhe_basin_regions: [Sudeste, Centro-Oeste], dry_cooling_region: Sudeste, n_random_draws: 100, seed_prefix: [23, 70], placements: {nearest: "each SE plant inside the basins goes to the nearest cell outside them", random_se: "each SE plant inside the basins goes to a random cell of the Southeast outside them"}, fleet: "operating water-dependent thermal fleet (617 plants)", stages: [operating, operating_plus_planned_adv, operating_plus_planned_early, operating_plus_planned]}
+  tier: 3
+  source: "Adaptation configurations of the review round (D225); the 1,000 MW cut for a large UHE, the Southeast for dry cooling and the basins of the large Southeast and Center-West UHEs follow the author's request of 2026-12-09; sensitivity cuts 500 and 2,000 MW and 100 random draws are the analyst's choice (O83)"
+
+review_a4_correlogram:
+  value: {series: "W5E5 SPI-12, 1986-2014", bands_km: [0, 250, 500, 750, 1000, 1500, 2000], n_boot: 1000, block: 12, seed_prefix: [23, 71], basin_distance: "capacity-weighted centroid of the catchment cells; plant location when the plant has none", lift: "sum w_j w_c P(j and c) / sum w_j w_c P(j) P(c)"}
+  tier: 3
+  source: "Correlogram of the review round (D225); distance bands and 1,000 block-bootstrap draws are the analyst's choice (O83); the lift is the dependence D of the hedge restricted to the pairs of a band, with drought flags in place of share-series events"
+
+review_b5_b6:
+  value: {b5_variant: A, b5_block: 12, b5_pairs: [[spi, spi], [spi, heat]], b5_fleet: operating, shapley_factors: [P_H, P_T, D_A], g_row: "x3_thermal_sum.csv, indicator spi, coast 25 km, delta 100%, level gcm (X2 + X7 sum)", b6_window: "1986-01..2014-12 (348 months, common to W5E5)", b6_bands_km: [0, 250, 500, 750, 1000, 1500, 2000], b6_decay: "exponential r = exp(-d/L), grid 25..5000 km step 25"}
+  tier: 3
+  source: "B5 and B6 of the review round (D226); Shapley over the three factors of P(H and T) = P(H) P(T) D (Shapley, 1953), the factor D under variant A is P(H and T) / (P(H) P(T)) with the baseline thresholds; B6 compares the GCM historical SPI-12 with the W5E5 one on the common window; bands as the A4 (O84)"
+
+review_c_trigger:
+  value: {quantiles: [0.05, 0.10, 0.20], coast_km: [5, 10, 25, 50], variants: {0: "default soc_variant, 4 water models", 1: "consistent forcing, 3 water models", 2: "primary restricted to the 3 water models of variant 1"}, discharge: "dis (river discharge) of the water models, the variable of the X7; no qtot", g_primary: {variant: 0, quantile: 0.10, coast_km: 25, delta_pct: 100, heat: "X2 total, a high, tasmax", h: "SPI-12 (E1 H series)"}, overlap: "heat derating of the water-dependent units of the plants under the trigger in the same month (their capacity is already counted in full by the trigger at delta 100%)"}
+  tier: 3
+  source: "Block C of the review round (D227); quantiles, coastal exits and variants as requested by the author on 2026-12-09 (P5/P10/P20, 5/10/25/50 km, V0/V1/V2); the X7 reads dis already; the definition of the overlap is the analyst's choice (O85)"
+
+review_d1_d3_null:
+  value: {thresholds_rd: [1.5, 2.0, 3.0], blocks: [12, 24, 36], variants: [own, own_seasonal], seed_layout: "default_rng([null_seed, 300, role, fleet, hazard, block, variant, gcm, rep]) with role 7 and variant code 0 own, 3 own_seasonal; the own block-12 run of the main protocol (role 1) is replayed as the gate", baseline_start_calendar_month_index: 0, future_start_calendar_month_index: 11, metrics: [rd_ge_1.5, rd_ge_2, rd_ge_3, rd_ge_2_or_emergence, mean_dF_pp, share_dF_positive], absolute_change: "capacity-weighted mean of F_f - F_b in percentage points (all sites) and share of the capacity with F_f > F_b", emergence: "F_b = 0 and F_f > 0; in rd_ge_2_or_emergence it counts as exceeding and every site stays in the denominator", n_sim: "fleet_null_n_sim"}
+  tier: 3
+  source: "D1 to D3 of the review round (D228); thresholds 1.5, 2 and 3 and blocks 12, 24 and 36 as requested by the author on 2026-12-09; the season-preserving version starts every resampled block in the calendar month of its target (baseline January, future December), analyst's choice (O86); same fleets, windows and 97.5th percentile criterion as the w4 fleet null (D167 to D170)"
+
+review_d4_d5_runoff:
+  value: {change_pct: [5, 10, 20], min_sign_members: [12, 14, 16], variability_factor: [1.25, 1.5, 2.0], min_valid_members: 16, gcm_agreement_min: 4, ghm_agreement_min: 3, rules: [members, gcm, ghm], classes: [wetter, drier, limited_change, model_disagreement, more_variable], fleets: [hydro_operating, hydro_planned, thermal_primary, thermal_secondary], subsystems: [SE, S, NE, N, ALL], default_cell: "members rule, +-10%, 14 members, factor 1.5 (the X13 classes, gate)", limited_change: "|median change| below the threshold", model_disagreement: "|median change| at or above the threshold but the agreement rule fails", spei: "sign of the median over the 5 GCMs of the change of (wet - dry tail frequency) at +-1.5 as in x13_spei_check; strong when at least 4 of 5 GCMs have that sign"}
+  tier: 3
+  source: "D4 and D5 of the review round (D229); thresholds +-5/10/20%, members 12/14/16 and factor 1.25/1.5/2 as requested by the author on 2026-12-09; the GCM agreement (at least 4 of 5) is the author's, the water-model agreement (at least 3 of 4) is the analyst's analogue (O87); same members, windows and fleets as the X13 (D214)"
+
+review_d6_d8_heat:
+  value: {tx_thresholds_c: [30, 35, 40], delta_cuts_days: [10, 20, 30], groups: [all_thermal, thermal_water_dependent, thermal_air_only], fleets: [operating, planned_adv, planned_early, planned_all], country: BRA, headline_cell: "35 C, delta >= 30 days (gate against w3_heat_curves_by_gcm threshold 30)", day_rule: "tasmax >= threshold, same rule as TX35 and TX40 in 04_daily_indices.py", cache: "tmp_dir/review_d6_cache"}
+  tier: 3
+  source: "D6 and D8 of the review round (D230); thresholds 30, 35 and 40 C as requested by the author on 2026-12-09; the delta cuts are heat_delta_cuts; operating and planned fleets are kept separate (planned_adv, planned_early, pooled planned_all as in W3g); hydro stays outside H1 (scripts/w3g_heat_levels.py:43)"
+
+review_d7_d9_compound:
+  value: {fleets: [hydro, thermal_water_dependent], hazards: [spei, spi], drought_threshold: -1.5, rd_threshold: 2.0, heat_delta_days: 30, heat_index: n35, heat_event: "monthly count of days with tasmax >= 35 C strictly above the P90 of the cell's own GCM baseline (Jan/1985 to Dec/2014, 360 months); a zero P90 means any hot day", compound_event: "month in which the site is in drought (index <= -1.5, valid month) and in the heat event", windows: {baseline: "Jan/1985 to Dec/2014 (360 months)", future: "Dec/2041 to Dec/2070 (349 months)"}, duration: "mean length in months of the runs of consecutive compound months, weighted by site capacity", frequency: "runs per decade, capacity weighted over sites", gw: "mean over months of the capacity in the compound state, the peak month, and the capacity with at least one compound month"}
+  tier: 3
+  source: "D7 and D9 of the review round (D231); the heat event as the strict P90 exceedance of the hedge events (src/craei/exposure/hedge.py events), the drought threshold -1.5 and the windows of the fleet null (scripts/w4_fleet_null.py); same fleets and sites as the fleet null; analyst's choice of the monthly heat event (O88)"
+
+review_e2_e4_ons:
+  value: {window: "Jan/2000 to Dec/2019 (240 months, ONS and W5E5 in common)", groups: [SE/CO, S, NE, N, SIN], group_of_region: {Sudeste: SE/CO, Centro-Oeste: SE/CO, Sul: S, Nordeste: NE, Norte: N}, lags: [0, 1, 2, 3], spi_scales: [6, 12, 24], fit_kind: {6: calendar_month, 12: single, 24: single}, thermal_variants: [level, detrended], ear_event: "ear_end_pct strictly below its own P10 (the P90 event of the negated series)", thermal_event: "monthly mean thermal generation strictly above its own P90; detrended = residual of a linear trend fitted on the window", hazard_events: "H and T shares of the group in drought (W5E5 SPI-12 <= drought_spei_threshold), strictly above the own P90 (variant B)", lag_rule: "the hazard at t - L against the ONS variable at t", n_boot: 5000, n_shift: 20000, block: 12, correlation: spearman, p_value_correlation: "percentile bootstrap, two sided, (1 + count) / (1 + n)", holm: "one family per table and weighting", basin_weighting: "SE/CO only: capacity-weighted index per basin_id, then the mean over basins with equal weights", episodes: [2001, 2014, 2015, 2021], hazard_missing_years: [2020, 2021, 2022, 2023, 2024]}
+  tier: 3
+  source: "E2 to E4 of the review round (D232); the lags 0 to 3, SPI-6 and SPI-24, Holm and the basin weighting as requested by the author on 2026-12-09; the ONS and ENA conventions of the E3 validation (D144, groups SE/CO, S, NE, N); the event rules of the hedge (src/craei/exposure/hedge.py); the thermal and EAR events, the detrended variant and the equal weight per basin are the analyst's choices (O89); S and SE/CO are primary and N and NE carry the O82 flag"
+
+review_f_w5e5_window:
+  value: {headline_window: "1986-01..2014-12 (348 months, common W5E5 x GCM window of B6)", sensitivity_window: "1985-01..2014-12 (360 months, continuous accumulation)", sensitivity_start: "1985-01-01", headline_start: "1986-01-01", end: "2014-12-01", block: 12, n_sim: 5000, seed_k0: 10000}
+  tier: 3
+  source: "Item 102 of the audit and the author's verdict of 2026-12-09 (D235): the headline observed D stays on 1986-2014; 1985-2014 is reported as a sensitivity line after the W5E5 SPI-12 and SPEI-12 accumulation was made continuous over the calendar; the block of 12 and 5,000 draws are those of the E1 headline (scripts/e1_hedge.py)"

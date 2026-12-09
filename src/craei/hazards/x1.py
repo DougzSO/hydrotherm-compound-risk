@@ -119,14 +119,16 @@ def monthly_pm_pet(index: pd.DatetimeIndex, tx_k, tn_k, rsds, sfcwind, hurs, lat
 
 
 # ---- standardization --------------------------------------------------------------------------------------
-def standardize_12m(monthly: pd.DataFrame, value_col: str, group_cols: list[str], fit_fn, clip_bound: float, out_col: str):
+def standardize_12m(monthly: pd.DataFrame, value_col: str, group_cols: list[str], fit_fn, clip_bound: float, out_col: str, calendar: bool = False):
     """12-month accumulation, single baseline fit per series (1985-2014) and standardization.
 
     The same steps as `scripts/08_spei.py` (`_fit_and_standardize`, fit_kind="single"). `monthly` carries
-    `group_cols`, scenario, period, month and `value_col`. Returns (frame with the accumulation, the index
+    `group_cols`, scenario, period, month and `value_col`. `calendar=True` accumulates over the calendar across `period` labels
+    (`spei.accumulate_calendar`, series observed in disjoint blocks, D235). Returns (frame with the accumulation, the index
     and the fitted distribution name; per-series fit summary).
     """
-    acc = spei.accumulate(monthly[[*group_cols, "scenario", "period", "month", value_col]], 12, value_col)
+    acc_fn = spei.accumulate_calendar if calendar else spei.accumulate
+    acc = acc_fn(monthly[[*group_cols, "scenario", "period", "month", value_col]], 12, value_col)
     acc_col = f"{value_col}_acc12"
     baseline = acc[(acc["period"] == "baseline") & (acc["month"] >= f"{spei.BASELINE_START_YEAR}-01-01")]
     fitted = spei.fit_baseline_single(baseline, acc_col, group_cols, fit_fn)

@@ -41,7 +41,7 @@ def index_12(balance, value_col, out_col, fit_fn, clip):
     group_cols = ["id", "model"]
     d = label_period(balance)
     src = d.rename(columns={value_col: "x"})[[*group_cols, "scenario", "period", "month", "x"]]
-    acc = spei.accumulate(src, window=12, value_col="x")
+    acc = spei.accumulate_calendar(src, window=12, value_col="x")
     base = acc[(acc["period"] == "baseline") & (acc["month"] >= f"{spei.BASELINE_START_YEAR}-01-01")]
     fitted = spei.fit_baseline_single(base, "x_acc12", group_cols, fit_fn)
     out = spei.standardize(acc, "x_acc12", fitted, group_cols, clip_bound=clip, out_col=out_col)

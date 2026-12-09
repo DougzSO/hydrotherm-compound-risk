@@ -1,0 +1,10 @@
+macro_region,eligible,n_cells,observed_capacity_within_limit_share,status
+Centro-Oeste,True,562,0.4011394402884529,exploratory_posthoc
+Nordeste,False,60,0.4011394402884529,exploratory_posthoc
+Nordeste,True,493,0.4011394402884529,exploratory_posthoc
+Norte,False,50,0.4011394402884529,exploratory_posthoc
+Norte,True,1307,0.4011394402884529,exploratory_posthoc
+Sudeste,False,27,0.4011394402884529,exploratory_posthoc
+Sudeste,True,312,0.4011394402884529,exploratory_posthoc
+Sul,False,33,0.4011394402884529,exploratory_posthoc
+Sul,True,216,0.4011394402884529,exploratory_posthoc

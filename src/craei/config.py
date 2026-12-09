@@ -47,7 +47,7 @@ def load_datasets(config_dir: Path = CONFIG_DIR) -> dict:
     return datasets
 
 
-OUTPUTS_SUBDIRS = ("tables", "audit", "diagnostics", "figures")
+OUTPUTS_SUBDIRS = ("tables", "audit", "diagnostics", "figures", "review")
 READONLY_KEYS = {"raw_dir_readonly": "raw_dir", "isimip_global_cache_dir_readonly": "isimip_global_cache_dir"}
 
 
@@ -64,7 +64,7 @@ def load_paths(config_dir: Path = CONFIG_DIR) -> dict:
     `tmp_dir` (see `craei.storage`); loading also sets TMP/TEMP/TMPDIR to `tmp_dir`.
 
     `outputs_dir` itself is never written to directly (COMANDO 22-B, Part 3):
-    every writer uses one of the four subdirectory keys below instead, so a
+    every writer uses one of the subdirectory keys below (`review`: exploratory post-hoc tables, D221) instead, so a
     fresh command cannot reintroduce a file at the outputs root by omission.
     The subdirectories are created here (not lazily inside each script) so
     every caller of `load_paths()` gets an existing, writable tree.

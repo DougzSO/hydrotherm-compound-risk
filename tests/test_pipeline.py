@@ -222,7 +222,7 @@ def test_repo_pipeline_yaml_is_consistent():
     phases = load_phases(REPO / "config" / "pipeline.yaml")
     names = [p.name for p in phases]
     assert names[-1] == "headlines" and phases[-1].always
-    assert {p.name for p in phases if p.long} == {"acquire", "indices", "hydro"}
+    assert {p.name for p in phases if p.long} == {"acquire", "indices", "hydro", "review_e1", "review_c", "review_d_heat"}
     for p in phases:
         for s in p.scripts:
             assert (REPO / "scripts" / s.split()[0]).exists(), s
@@ -323,3 +323,14 @@ def test_a_phase_that_wrote_nothing_in_the_directory_is_complete(tmp_path):
     assert p.outputs_of(x)[0][0] == "tables:x.txt"
     (tmp_path / "tables" / "x.txt").write_text("1")
     assert p.outputs_present(x)
+
+
+def test_review_token_resolves_under_the_review_root(tmp_path):
+    (tmp_path / "review").mkdir()
+    (tmp_path / "review" / "r.csv").write_text("x")
+    phases, ctx = make_repo(tmp_path)
+    ctx.roots["review"] = tmp_path / "review"
+    p = Pipeline(phases, ctx, log=lambda *_: None)
+    got = p.resolve("review:r.csv")
+    assert got[0][0] == "review:r.csv" and got[0][1] is not None
+    assert p.resolve("review:absent.csv")[0][1] is None

@@ -117,7 +117,7 @@ def build_spei_pm(proc, raw, extra_root, params, cells, weights):
 
 def standardize_spei_pm(catch, clip):
     group = ["id", "model"]
-    acc = spei.accumulate(catch[[*group, "scenario", "period", "month", "D_PM"]], window=12, value_col="D_PM")
+    acc = spei.accumulate_calendar(catch[[*group, "scenario", "period", "month", "D_PM"]], window=12, value_col="D_PM")
     base = acc[(acc["period"] == "baseline") & (acc["month"] >= f"{spei.BASELINE_START_YEAR}-01-01")]
     fitted = spei.fit_baseline_single(base, "D_PM_acc12", group, spei.fit_spei_distribution)
     out = spei.standardize(acc, "D_PM_acc12", fitted, group, clip_bound=clip, out_col="SPEI_PM_12")
@@ -145,12 +145,12 @@ def build_sri(raw, cells, weights, hydro_ids, clip):
                            "month": np.repeat(month.values, len(hydro_ids)), "qtot_mm": hy.ravel()})
         df["period"] = np.where(pd.DatetimeIndex(df["month"]).year.isin(range(spei.BASELINE_START_YEAR, spei.BASELINE_END_YEAR + 1)), "baseline", "observed")
         group = ["id", "model", "water_model"]
-        acc = spei.accumulate(df[[*group, "scenario", "period", "month", "qtot_mm"]], 12, "qtot_mm")
+        acc = spei.accumulate_calendar(df[[*group, "scenario", "period", "month", "qtot_mm"]], 12, "qtot_mm")
         zc = x1.baseline_zero_counts(acc, "qtot_mm_acc12", group)
         zero_rows.append({"water_model": wm, "n_series": len(zc), "n_zero_acc12": int(zc["n_zero"].sum()), "n_nan_series": int(df.groupby("id")["qtot_mm"].apply(lambda s: s.isna().all()).sum())})
         if zero_rows[-1]["n_zero_acc12"] > 0:
             raise SystemExit(f"{wm}: zeros in the baseline 12-month accumulation of the observed runoff (stop, D176 e)")
-        std, _ = x1.standardize_12m(df, "qtot_mm", group, spei.gamma_fit_fn, clip, "SRI_12")
+        std, _ = x1.standardize_12m(df, "qtot_mm", group, spei.gamma_fit_fn, clip, "SRI_12", calendar=True)
         out[wm] = std[["id", "month", "SRI_12"]]
         log(f"  SRI-12 obsclim {wm}: {len(std)} rows")
     return out, pd.DataFrame(zero_rows)
@@ -243,7 +243,7 @@ def main():
     d = float(max((mg["rho"] - mg["rho_ref"]).abs().max(), (mg["ci_lo"] - mg["ci_lo_ref"]).abs().max(), (mg["ci_hi"] - mg["ci_hi_ref"]).abs().max()))
     gate("G1", "SPEI-HS and SPI-12 rho and interval equal e3_spearman.csv, 56 rows (max abs)", d, 1e-9, d <= 1e-9 and len(mg) == len(ref_s))
     se = mine[(mine["group"] == "SE/CO") & (mine["lag"] == 0)].set_index("index")["rho"]
-    gate("G1", "SE/CO lag 0 rho SPEI-HS and SPI-12 (published 0.370094 and 0.396399)", f"{se['SPEI-HS']:.6f} and {se['SPI-12']:.6f}", "0.370094 and 0.396399", abs(se["SPEI-HS"] - 0.370094) < 5e-7 and abs(se["SPI-12"] - 0.396399) < 5e-7)
+    gate("G1", "SE/CO lag 0 rho SPEI-HS and SPI-12 (published after D235: 0.372437 and 0.394577)", f"{se['SPEI-HS']:.6f} and {se['SPI-12']:.6f}", "0.372437 and 0.394577", abs(se["SPEI-HS"] - 0.372437) < 5e-7 and abs(se["SPI-12"] - 0.394577) < 5e-7)
 
     # ---- (3) new indicators ------------------------------------------------------------------------------------------
     codes = cfg["x11_seeds"]["value"]["indicator_code"]

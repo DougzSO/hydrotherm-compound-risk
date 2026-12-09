@@ -8,6 +8,7 @@ changed.
 
 Input tokens (`kind:value`):
     processed:F, tables:F, geo:F, article:F   file under that root
+    review:F                                  file under outputs_review_dir (exploratory post-hoc tables, D221)
     config:F                                  file under the repository config/ directory (hashed as an input of
                                               the phases that name it, unlike the global config files)
     path:KEY                                  file or directory named by `KEY` in config/paths.local.yaml
@@ -73,7 +74,7 @@ def load_phases(path: Path) -> list[Phase]:
 @dataclass
 class Context:
     repo: Path  # scripts live in repo/scripts
-    roots: dict  # processed, tables, geo, article, raw -> Path
+    roots: dict  # processed, tables, geo, article, raw, review -> Path
     path_keys: dict  # name -> str (config/paths.local.yaml)
     state_path: Path
     config_files: list
@@ -188,7 +189,7 @@ class Pipeline:
         """[(label, sha or None)] for an input/output token; sha None = missing."""
         kind, _, value = token.partition(":")
         value = value.replace("{iso}", self.ctx.iso)
-        if kind in ("processed", "tables", "geo", "article"):
+        if kind in ("processed", "tables", "geo", "article", "review"):
             p = self.ctx.roots[kind] / value
             return [(token, self.file_hash(p) if p.exists() else None)]
         if kind == "config":

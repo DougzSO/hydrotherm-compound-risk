@@ -128,7 +128,7 @@ def check_declared_inputs(ctx, phases, log) -> dict:
             elif kind == "config":
                 if not (ctx.repo / "config" / value).exists():
                     missing.append(f"{ph.name}: {t}")
-            elif kind in ("processed", "tables", "geo", "article"):
+            elif kind in ("processed", "tables", "geo", "article", "review"):
                 if t.replace("{iso}", ctx.iso) not in produced:
                     missing.append(f"{ph.name}: {t} (no earlier phase produces it)")
             elif kind == "path":

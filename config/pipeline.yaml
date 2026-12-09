@@ -254,11 +254,70 @@ phases:
     inputs: ["tables:x7_gw_trigger.csv", "tables:x8_x3_c1.csv", "tables:x1b_excess.csv", "tables:x9_variance_x1.csv", "tables:x9_variance_x7.csv"]
     outputs: ["article:figures/fig9_x7_trigger.png", "article:figures/fig9_x7_trigger.svg", "article:figures/fig10_x3_conditional.png", "article:figures/fig10_x3_conditional.svg", "article:figures/fig11_x1b_forcing.png", "article:figures/fig11_x1b_forcing.svg", "article:figures/fig12_x9_variance.png", "article:figures/fig12_x9_variance.svg", "article:figures/fig13_x6_subsystem_map.png", "article:figures/fig13_x6_subsystem_map.svg"]
 
+  - name: review_e1
+    description: "review round (D221, D222): ONS ENA, EAR and hydro/thermal generation 2000-2024 downloaded with a manifest (sha256, access date) and SIGA small hydro by region; network, only when named"
+    long: true
+    scripts: [review_e1_ons.py, review_e5_siga.py]
+    watch: ["../src/craei/review/ons.py", "../src/craei/review/siga.py", "../src/craei/review/download.py", "../src/craei/review/tables.py"]
+    inputs: ["phase:inventory", "phase:spatial"]
+    outputs: ["review:e1_ons_manifest.csv", "review:e1_ons_monthly.csv", "review:e1_ons_quality.csv", "review:e5_siga_small_hydro.csv"]
+
+  - name: review_b
+    description: "review round block B (D223, D226): SPI-3/6/12 grid of D, episodes and effective sample size, whole-year lags, Holm by region, per GCM and SSP with Shapley parts, GCM against W5E5; exploratory post hoc"
+    scripts: [review_b1_grid.py, review_b2_b3_b4.py, review_b5_b6.py]
+    watch: ["e1_hedge.py", "e1_populations.py", "e1_w5e5_inputs.py", "../src/craei/review/spi.py", "../src/craei/review/robustness.py", "../src/craei/review/attribution.py", "../src/craei/exposure/hedge.py", "../src/craei/review/tables.py"]
+    inputs: ["phase:e1", "phase:w5e5", "phase:hydro", "phase:hazards", "phase:inventory", "phase:spatial", "phase:x3"]
+    outputs: ["review:b1_grid.csv", "review:b2_episodes.csv", "review:b3_shift_years.csv", "review:b4_regional_holm.csv", "review:b5_by_gcm_ssp.csv", "review:b5_summary.csv", "review:b6_gcm_w5e5.csv", "review:b6_spatial.csv"]
+
+  - name: review_a
+    description: "review round block A (D224, D225): random and stratified relocation of the water-dependent thermal fleet, adaptation configurations, correlogram and D by distance band; exploratory post hoc"
+    scripts: [review_a1_a2_relocation.py, review_a3_adaptation.py, review_a4_correlogram.py]
+    watch: ["e1_hedge.py", "e1_populations.py", "e1_colocation.py", "../src/craei/review/relocation.py", "../src/craei/review/adaptation.py", "../src/craei/review/correlogram.py", "../src/craei/exposure/hedge.py", "../src/craei/review/tables.py"]
+    inputs: ["phase:e1", "phase:w5e5", "phase:hydro", "phase:hazards", "phase:inventory", "phase:spatial", "phase:x7", "geo:natural_earth_brazil.gpkg"]
+    outputs: ["review:a1_a2_draws.csv", "review:a1_a2_eligible_cells.csv", "review:a1_a2_relocation.csv", "review:a3_adaptation.csv", "review:a3_adaptation_by_gcm.csv", "review:a4_correlogram.csv"]
+
+  - name: review_c
+    description: "review round block C (D227): X7 trigger grid (P5/P10/P20, coast 5/10/25/50 km, three forcing variants) and the split of G into water, heat and overlap; reruns the X7 members, long"
+    long: true
+    scripts: [review_c_trigger_g.py]
+    watch: ["x7_trigger.py", "x3_conditional.py", "x2_common.py", "x2_derate.py", "../src/craei/hazards/x7.py", "../src/craei/hazards/x3.py", "../src/craei/hazards/x2.py", "../src/craei/review/tables.py"]
+    inputs: ["phase:x7", "phase:x3", "phase:x2", "phase:x1b", "phase:inventory", "phase:spatial"]
+    outputs: ["review:c_trigger_grid.csv", "review:c_g_components.csv"]
+
+  - name: review_d_null
+    description: "review round blocks D1 to D5 (D228, D229): fleet null with thresholds 1.5/2/3, change in pp, blocks 12/24/36 and a season-preserving version, sites without a baseline drought month, runoff classes with other thresholds and agreement rules, SPEI-runoff divergence"
+    scripts: [review_d1_d3_null.py, review_d4_d5_runoff.py]
+    watch: ["w4_fleet_null.py", "x13_runoff_change.py", "../src/craei/nulls/fleet_null_core.py", "../src/craei/review/nullgrid.py", "../src/craei/review/runoff_classes.py", "../src/craei/hazards/x13.py", "../src/craei/review/tables.py"]
+    inputs: ["phase:fleetnull", "phase:x13", "phase:hydro", "phase:inventory", "phase:spatial", "config:x13.yaml"]
+    outputs: ["review:d1_d2_null.csv", "review:d3_f0_sites.csv", "review:d4_runoff_classes.csv", "review:d5_divergence_cases.csv", "review:d5_divergence_summary.csv"]
+
+  - name: review_d_heat
+    description: "review round blocks D6 to D9 (D230, D231): TX30/35/40 recomputed from the daily tasmax, operating and planned fleets apart, co-location with SPI-12 and time-coincident drought-heat events; the daily tasmax pass is long"
+    long: true
+    scripts: [review_d6_d8_heat.py, review_d7_d9_compound.py]
+    watch: ["w4_fleet_null.py", "../src/craei/review/compound.py", "../src/craei/exposure/heat_levels.py", "../src/craei/exposure/heat_fuel.py", "../src/craei/review/tables.py"]
+    inputs: ["phase:indices", "phase:w3", "phase:hydro", "phase:fleetnull", "phase:inventory", "phase:spatial", "rawcov:climate/isimip3b/*/*/tasmax/*_{iso}.nc"]
+    outputs: ["review:d6_d8_heat_thresholds.csv", "review:d7_colocation.csv", "review:d9_compound.csv"]
+
+  - name: review_e_ons
+    description: "review round blocks E2 to E4 (D232): ONS thermal generation and EAR events against H and T, paired correlation differences, SPI-6/12/24 with lags 0-3, Holm, equal weight per basin"
+    scripts: [review_e2_e4_ons.py]
+    watch: ["e1_hedge.py", "e1_populations.py", "e1_colocation.py", "e1_w5e5_inputs.py", "../src/craei/review/ons_tests.py", "../src/craei/review/spi.py", "../src/craei/review/robustness.py", "../src/craei/exposure/hedge.py", "../src/craei/review/tables.py"]
+    inputs: ["phase:review_e1", "phase:e1", "phase:e3", "phase:w5e5", "phase:inventory", "phase:spatial"]
+    outputs: ["review:e2_ons_events.csv", "review:e2_episodes.csv", "review:e3_corr_differences.csv", "review:e4_spi_lags_holm.csv"]
+
+  - name: review_f
+    description: "review round block F (D235): observed D of the E1 hedge on the headline window 1986-2014 and on the 1985-2014 sensitivity window, after the continuous W5E5 accumulation"
+    scripts: [review_f_w5e5_window.py]
+    watch: ["e1_hedge.py", "e1_populations.py", "../src/craei/exposure/hedge.py", "../src/craei/review/tables.py"]
+    inputs: ["phase:e1", "phase:w5e5", "phase:hazards", "phase:inventory", "phase:spatial"]
+    outputs: ["review:f1_w5e5_window.csv"]
+
   - name: headlines
     description: regression gate on the headline numbers (always the last phase, never skipped)
     always: true
     scripts: [check_headlines.py]
-    inputs: ["phase:inventory", "phase:spatial", "phase:w3", "phase:w4", "phase:coexposure", "phase:x5", "phase:fleetnull", "phase:x1null", "phase:x2", "phase:x6", "phase:x7", "phase:x1b", "phase:x3", "phase:x8", "phase:siga_b4", "phase:x9"]
+    inputs: ["phase:inventory", "phase:spatial", "phase:w3", "phase:w4", "phase:coexposure", "phase:x5", "phase:fleetnull", "phase:x1null", "phase:x2", "phase:x6", "phase:x7", "phase:x1b", "phase:x3", "phase:x8", "phase:siga_b4", "phase:x9", "phase:review_e1", "phase:review_f", "phase:review_b", "phase:review_a", "phase:review_c", "phase:review_d_null", "phase:review_d_heat", "phase:review_e_ons", "config:review_fingerprint.csv"]
     outputs: []
 
 # Phases of other countries: none (the Portugal validation phase was quarantined, docs/baseline/QUARANTINE_REPORT.md).

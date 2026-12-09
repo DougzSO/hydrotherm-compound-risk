@@ -30,7 +30,7 @@ def test_all_dry_run_lists_every_phase_of_pipeline_yaml_in_order(tmp_path):
     phases = load_phases(CONFIG_DIR / "pipeline.yaml")
     (tmp_path / "raw").mkdir()
     (tmp_path / "raw" / "manifest.json").write_text("{}")
-    ctx = Context(repo=REPO, roots={k: tmp_path / k for k in ("processed", "tables", "geo", "article", "raw")}, path_keys={"x_dir": str(tmp_path / "x")},
+    ctx = Context(repo=REPO, roots={k: tmp_path / k for k in ("processed", "tables", "geo", "article", "raw", "review")}, path_keys={"x_dir": str(tmp_path / "x")},
                   state_path=tmp_path / "state.json", config_files=[CONFIG_DIR / "params.yaml", CONFIG_DIR / "pipeline.yaml"], iso="BRA")
     msgs = []
     res = Pipeline(phases, ctx, log=msgs.append).run(dry_run=True, all_phases=True)
@@ -69,7 +69,7 @@ def test_main_from_scratch_stops_before_any_phase(tmp_path, monkeypatch, capsys)
     (tmp_path / "processed").mkdir()
     (tmp_path / "processed" / "f").write_text("1")
     ctx = Context(repo=REPO, roots={"processed": tmp_path / "processed", "tables": tmp_path / "tables", "geo": tmp_path / "geo",
-                                    "article": tmp_path / "article", "raw": tmp_path / "raw"},
+                                    "article": tmp_path / "article", "raw": tmp_path / "raw", "review": tmp_path / "review"},
                   path_keys={"x_dir": str(tmp_path / "x")}, state_path=tmp_path / "interim" / "s.json", config_files=[], iso="BRA")
     monkeypatch.setattr(mod, "build_context", lambda iso: ctx)
     called = []

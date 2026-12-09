@@ -26,6 +26,7 @@ import pandas as pd
 
 from craei.config import load_paths
 from craei.hazards import x6
+from craei.review import fingerprint as fp
 
 TOL = 1e-3
 SCEN = ["ssp126", "ssp370", "ssp585"]
@@ -587,10 +588,10 @@ def x11_checks(tdir):
     """X11 (D206, D212): E3 extended to SPEI-PM-12 and SRI-12; the published E3 values reproduced; the pre-registered reading."""
     s = pd.read_csv(tdir / "x11_spearman.csv")
     s0 = s[(s["group"] == "SE/CO") & (s["lag"] == 0)].set_index("index")
-    check("X11 SE/CO lag 0 rho SPEI-HS and SPI-12 = E3 (published)", [float(s0.loc["SPEI-HS", "rho"]), float(s0.loc["SPI-12", "rho"])], [0.3701, 0.3964], tol=5e-5)
-    check("X11 SE/CO lag 0 rho SPEI-PM-12 and SRI-12 (median of 4 water models), n = 240", [float(s0.loc["SPEI-PM", "rho"]), float(s0.loc["SRI-12", "rho"]), float(s0.loc["SRI-12", "n"])], [0.3701, 0.2927, 240], tol=5e-5)
+    check("X11 SE/CO lag 0 rho SPEI-HS and SPI-12 = E3 (published)", [float(s0.loc["SPEI-HS", "rho"]), float(s0.loc["SPI-12", "rho"])], [0.3724, 0.3946], tol=5e-5)
+    check("X11 SE/CO lag 0 rho SPEI-PM-12 and SRI-12 (median of 4 water models), n = 240", [float(s0.loc["SPEI-PM", "rho"]), float(s0.loc["SRI-12", "rho"]), float(s0.loc["SRI-12", "n"])], [0.3713, 0.2953, 240], tol=5e-5)
     check("X11 SE/CO lag 0 interval of SPEI-PM-12 and SRI-12 (lower, upper)", [float(s0.loc["SPEI-PM", "ci_lo"]), float(s0.loc["SPEI-PM", "ci_hi"]), float(s0.loc["SRI-12", "ci_lo"]), float(s0.loc["SRI-12", "ci_hi"])],
-          [0.1810, 0.5580, 0.0661, 0.5054], tol=5e-5)
+          [0.1840, 0.5551, 0.0688, 0.5067], tol=5e-5)
     r = pd.read_csv(tdir / "x11_reading.csv").set_index("item")["value"]
     check("X11 reading (pre-registered): 0 = comparable, 1 = other", [int(r["label"] != "comparable")], [0], tol=0)
     gt = pd.read_csv(tdir / "x11_gates.csv")
@@ -607,10 +608,141 @@ def x13_checks(tdir):
     check("X13 complementarity: pairs whose interval of the difference excludes zero (of 18 pair x SSP)", [int(cp["changes"].sum()), len(cp)], [0, 18], tol=0)
     sp = pd.read_csv(tdir / "x13_spei_check.csv")
     h = sp[(sp["ssp"] == "ssp585") & (sp["fleet"] == "hydro_operating")].set_index("runoff_class")
-    check("X13 SPEI check SSP5-8.5 operating hydro: plants and agreeing, wetter then drier", [int(h.loc["wetter", "n_plants"]), int(h.loc["wetter", "n_agree"]), int(h.loc["drier", "n_plants"]), int(h.loc["drier", "n_agree"])], [21, 21, 38, 38], tol=0)
+    check("X13 SPEI check SSP5-8.5 operating hydro: plants and agreeing, wetter then drier", [int(h.loc["wetter", "n_plants"]), int(h.loc["wetter", "n_agree"]), int(h.loc["drier", "n_plants"]), int(h.loc["drier", "n_agree"])],
+          [21, 21, 38, 38], tol=0)
     gt = pd.read_csv(tdir / "x13_gates.csv")
     vm = pd.read_csv(tdir / "x13_valid_members.csv")
     check("X13 gates FAIL and series with fewer than 16 valid members", [int((gt["status"] == "FAIL").sum()), int(vm["below_16"].sum())], [0, 0], tol=0)
+
+
+def _one(df, col, **filt):
+    sel = df
+    for k, v in filt.items():
+        sel = sel[sel[k] == v]
+    if len(sel) != 1:
+        raise ValueError(f"{len(sel)} rows for {filt}")
+    return float(sel[col].iloc[0])
+
+
+def review_checks(tdir, rdir):
+    """Review round (command 75, D234): every number of outputs/review through the column fingerprint, plus the headline values of D221 to D233.
+
+    The tables are exploratory post hoc: they must exist, be non-empty, carry status exploratory_posthoc and share no name with a V0 table.
+    """
+    fpr = pd.read_csv(Path(__file__).resolve().parents[1] / "config" / "review_fingerprint.csv")
+    actual = fp.build(rdir)
+    diff = {t: m for t, m in fp.compare(fpr, actual).items() if m}
+    for t in sorted(fpr["table"].unique()):
+        n = int(fpr[(fpr["table"] == t)]["nrows"].iloc[0])
+        check(f"review {t}: {n} rows and the sum or distinct count of each of {int((fpr['table'] == t).sum())} columns", [len(diff.get(t, []))], [0], tol=0)
+        if diff.get(t):
+            print("   ", diff[t][:3])
+    names = sorted(f.stem for f in rdir.glob("*.csv"))
+    check("review tables: 33 present, none empty, all status exploratory_posthoc",
+          [len(names), sum(len(pd.read_csv(rdir / f"{x}.csv")) == 0 for x in names),
+           sum((pd.read_csv(rdir / f"{x}.csv")["status"] != "exploratory_posthoc").sum() if "status" in pd.read_csv(rdir / f"{x}.csv") else 1 for x in names)],
+          [33, 0, 0], tol=0)
+    check("review tables share no name with a V0 table", [len(set(names) & {f.stem for f in tdir.glob("*.csv")})], [0], tol=0)
+
+    r = lambda n: pd.read_csv(rdir / f"{n}.csv")  # noqa: E731
+    on = r("e1_ons_quality").set_index("id_subsistema")
+    check("E1 ONS: months per subsystem and months with zero thermal generation N, NE (O82)", [int(on.loc["N", "months"]), int(on.loc["N", "thermal_zero_months"]), int(on.loc["NE", "thermal_zero_months"])], [300, 143, 11], tol=0)
+    check("E5 SIGA small hydro in the Center-West (MW)", [round(_one(r("e5_siga_small_hydro"), "small_hydro_mw", macro_region="Centro-Oeste"), 3)], [2078.235], tol=5e-4)
+    b1 = r("b1_grid")
+    check("B1 W5E5 SPI-12, -1.5, P90, variant B: D (gate 4.8294)", [round(_one(b1, "D", dataset="w5e5", spi_scale=12, threshold=-1.5, event_pct=90, variant="B"), 4)], [4.8294], tol=5e-5)
+    check("B6 W5E5 against GCM: W5E5 D", [round(_one(r("b6_gcm_w5e5"), "D", source="w5e5"), 4)], [4.8294], tol=5e-5)
+    a = r("a1_a2_relocation")
+    check("A1 global relocation: observed D, percentile, p (D224)",
+          [round(_one(a, "observed", variant="global", metric="D"), 4), _one(a, "observed_percentile", variant="global", metric="D"), round(_one(a, "p_ge_observed", variant="global", metric="D"), 4)],
+          [4.8294, 93.2, 0.0839], tol=5e-5)
+    check("A4 correlogram 0-250 km: pooled lift", [round(_one(r("a4_correlogram"), "lift", band="0-250"), 3)], [6.781], tol=5e-4)
+
+    cg = r("c_trigger_grid")
+    inc = lambda v, qq, km: round(_one(cg, "median_over_gcms", variant=v, quantile=qq, coast_km=km, scenario="ssp370", metric="increment_gw"), 2)  # noqa: E731
+    check("D227 C increment of curtailed GW, SSP3-7.0, 25 km, variant 0 P5/P10/P20", [inc(0, 0.05, 25), inc(0, 0.1, 25), inc(0, 0.2, 25)], [1.17, 1.67, 1.57], tol=5e-3)
+    check("D227 C variant 1 and 2 at P10 and P5/P10/P20 of variant 1", [inc(1, 0.1, 25), inc(2, 0.1, 25), inc(1, 0.05, 25), inc(1, 0.2, 25)], [1.70, 1.24, 1.05, 1.97], tol=5e-3)
+    check("D227 C coast 5/10/25/50 km at P10 (variant 0)", [inc(0, 0.1, k) for k in (5, 10, 25, 50)], [2.04, 1.94, 1.67, 1.29], tol=5e-3)
+    gc = r("c_g_components")
+    comp = lambda sc, c: round(_one(gc, "diff_gw", level="median_of_5_gcms", gcm="median_of_5", scenario=sc, component=c), 3)  # noqa: E731
+    check("D227 G split baseline: water, heat, overlap, sum, net (GW)", [comp("baseline", c) for c in ("water", "heat", "overlap", "g_sum", "g_net")], [3.791, 0.183, 0.671, 4.039, 3.367], tol=5e-4)
+    check("D227 G split SSP3-7.0: water, heat, overlap, sum, net (GW)", [comp("ssp370", c) for c in ("water", "heat", "overlap", "g_sum", "g_net")], [2.632, 0.200, 0.482, 2.845, 2.364], tol=5e-4)
+
+    nl = r("d1_d2_null")
+    nl = nl[(nl["scope"] == "median") & (nl["variant"] == "own") & (nl["block"] == 12)]
+    obs = lambda f, h, m: [round(_one(nl, "obs_pct", fleet=f, hazard=h, metric=m, scenario=s), 1) for s in SCEN]  # noqa: E731
+    check("D228 R_D >= 2 observed, SPEI-12 hydro (SSP1-2.6/3-7.0/5-8.5)", obs("hydro", "spei", "rd_ge_2"), [59.8, 62.2, 72.9], tol=0.06)
+    check("D228 R_D >= 2 observed, SPEI-12 thermal", obs("thermal_water_dependent", "spei", "rd_ge_2"), [38.5, 46.0, 67.3], tol=0.06)
+    check("D228 R_D >= 2 observed, SPI-12 hydro", obs("hydro", "spi", "rd_ge_2"), [37.6, 23.3, 58.6], tol=0.06)
+    check("D228 R_D >= 2 observed, SPI-12 thermal", obs("thermal_water_dependent", "spi", "rd_ge_2"), [16.5, 23.4, 45.5], tol=0.06)
+    dist = [int(bool(_one(nl, "distinguishable", fleet=f, hazard=h, metric="rd_ge_2", scenario=s))) for f, h in (("hydro", "spei"), ("hydro", "spi"), ("thermal_water_dependent", "spi")) for s in SCEN]
+    check("D228 R_D >= 2 distinguishable from the null: hydro SPEI, hydro SPI, thermal SPI by SSP", dist, [1, 1, 1, 1, 0, 1, 0, 0, 1], tol=0)
+    f0 = r("d3_f0_sites")
+    check("D228 D3 sites without a baseline drought month in the median of the 5 GCMs", [int(f0[f0["gcm"] == "median_of_5"]["n_sites_Fb0"].sum())], [0], tol=0)
+
+    rc = r("d4_runoff_classes")
+    rc = rc[(rc["fleet"] == "hydro_operating") & (rc["ssp"] == "ssp370") & (rc["subsystem"] == "ALL") & (rc["change_pct"] == 10)]
+    def gwc(rule, **f):
+        sel = rc[rc["rule"] == rule]
+        for k, v in f.items():
+            sel = sel[sel[k] == v]
+        return {c: round(float(sel[sel["class"] == c]["gw"].sum()), 1) for c in ("drier", "wetter", "limited_change", "model_disagreement")}
+
+    m = gwc("members", min_sign_members=14, variability_factor=1.5)
+    check("D229 hydro SSP3-7.0 10%, members rule: drier, wetter, limited, disagreement (GW)", [m[c] for c in ("drier", "wetter", "limited_change", "model_disagreement")], [13.0, 1.4, 83.6, 5.5], tol=0.06)
+    gg = gwc("gcm", variability_factor=1.5)
+    check("D229 GCM rule: drier, wetter, limited, disagreement (GW)", [gg[c] for c in ("drier", "wetter", "limited_change", "model_disagreement")], [1.8, 0.5, 83.6, 17.6], tol=0.06)
+    d5 = r("d5_divergence_summary")
+    check("D229 D5 hydro operating SSP3-7.0 share of GW: unresolved runoff with strongly drier SPEI, consistent or weak",
+          [round(_one(d5, "share_gw_pct", fleet="hydro_operating", ssp="ssp370", case=c), 1) for c in ("runoff_unresolved_spei_drier_strong", "consistent_or_both_weak")],
+          [51.1, 47.6], tol=0.06)
+
+    h6 = r("d6_d8_heat_thresholds")
+    check("D230 operating thermal, delta >= 30 days, SSP3-7.0 at 30/35/40 C (% of GW)", [round(_one(h6, "pct_median", tx_threshold_c=t, delta_cut_days=30, group="all_thermal", fleet="operating", scenario="ssp370"), 1) for t in (30, 35, 40)],
+          [80.0, 36.9, 0.0], tol=0.06)
+    check("D230 planned_all, advanced and early at 35 C, delta >= 30 days, SSP3-7.0",
+          [round(_one(h6, "pct_median", tx_threshold_c=35, delta_cut_days=30, group="all_thermal", fleet=fl, scenario="ssp370"), 1) for fl in ("planned_all", "planned_adv", "planned_early")],
+          [38.6, 54.1, 30.1], tol=0.06)
+    d7 = r("d7_colocation")
+    both = lambda f, h: [round(_one(d7, "pct_both", fleet=f, hazard=h, scenario=s, gcm="median_of_5"), 1) for s in SCEN]  # noqa: E731
+    check("D231 D7 capacity in drought and heat, hydro SPEI/SPI (SSPs)", both("hydro", "spei") + both("hydro", "spi"), [35.4, 49.9, 61.6, 34.2, 22.6, 48.0], tol=0.06)
+    check("D231 D7 capacity in drought and heat, thermal SPEI/SPI (SSPs)", both("thermal_water_dependent", "spei") + both("thermal_water_dependent", "spi"), [10.9, 20.9, 34.3, 3.0, 12.3, 20.0], tol=0.06)
+    d9 = r("d9_compound")
+    cm = lambda f, h: [round(_one(d9, "pct_months_compound", fleet=f, hazard=h, scenario=s, gcm="median_of_5"), 2) for s in ("baseline", *SCEN)]  # noqa: E731
+    check("D231 D9 months in the compound state, hydro SPEI (baseline, SSPs, %)", cm("hydro", "spei"), [1.14, 6.07, 8.09, 17.38], tol=0.006)
+    check("D231 D9 months in the compound state, thermal SPEI (baseline, SSPs, %)", cm("thermal_water_dependent", "spei"), [1.12, 4.31, 6.38, 8.97], tol=0.006)
+
+    e2 = r("e2_ons_events")
+    k = dict(group="SE/CO", ons_variable="thermal_level", hazard="H", lag=0)
+    check("D232 E2 SE/CO thermal generation given H: P, D, Holm p", [round(_one(e2, "P_ons_given_hazard", **k), 2), round(_one(e2, "D", **k), 1), round(_one(e2, "p_holm", **k), 3)], [0.5, 5.0, 0.006], tol=5e-4)
+    e3 = r("e3_corr_differences")
+    check("D232 E3 SE/CO SPEI-12 minus SPI-12, lag 0 (diff, interval)", [round(_one(e3, c, group="SE/CO", comparison="SPEI_12_minus_SPI_12", lag=0), 3) for c in ("diff", "ci_lo", "ci_hi")], [-0.022, -0.038, 0.001], tol=5e-4)
+    e4 = r("e4_spi_lags_holm")
+    e4["spi_scale"] = e4["spi_scale"].astype(str)
+    rho = lambda w, sc: round(_one(e4, "rho", weighting=w, group="SE/CO", spi_scale=sc, lag=0), 3)  # noqa: E731
+    check("D232 E4 SE/CO lag 0: capacity SPI-6/12, basin SPI-6/12, stored SPI-12", [rho("capacity", "6"), rho("capacity", "12"), rho("basin", "6"), rho("basin", "12"), rho("capacity", "12_stored")], [0.465, 0.395, 0.445, 0.364, 0.395], tol=5e-4)
+    # D235 (command 76): continuous W5E5 accumulation, observed D by window, B5 reconciliation, A3 shares over the whole fleet.
+    f1 = r("f1_w5e5_window")
+    kk = dict(h_channel="spi", t_channel="spi", fleet="operating")
+    check("D235 F1 observed D, P(T|H), joint months, block-12 D interval: 1986-2014 (headline)",
+          [round(_one(f1, "D", window="1986-2014", **kk), 4), round(_one(f1, "P_T_given_H", window="1986-2014", **kk), 4), int(_one(f1, "joint_months", window="1986-2014", **kk)),
+           round(_one(f1, "D_lo_b12", window="1986-2014", **kk), 4), round(_one(f1, "D_hi_b12", window="1986-2014", **kk), 4)], [4.8294, 0.4857, 17, 1.5052, 6.2498], tol=5e-5)
+    check("D235 F1 observed D, P(T|H), joint months, block-12 D interval: 1985-2014 (sensitivity, 360 months)",
+          [round(_one(f1, "D", window="1985-2014", **kk), 4), round(_one(f1, "P_T_given_H", window="1985-2014", **kk), 4), int(_one(f1, "joint_months", window="1985-2014", **kk)),
+           round(_one(f1, "D_lo_b12", window="1985-2014", **kk), 4), round(_one(f1, "D_hi_b12", window="1985-2014", **kk), 4)], [5.0, 0.5, 18, 1.8139, 6.9444], tol=5e-5)
+    b5 = r("b5_by_gcm_ssp")
+    b5 = b5[(b5["h_channel"] == "spi") & (b5["t_channel"] == "spi")]
+    check("D235 B5 sign of the Shapley part of D equals the sign of the change of D (variant A): GCM x SSP combinations of 15",
+          [int(b5["sign_shapley_D_eq_dD_A"].sum()), len(b5)], [15, 15], tol=0)
+    b5s = r("b5_summary")
+    b5s = b5s[(b5s["h_channel"] == "spi") & (b5s["t_channel"] == "spi")].set_index("scenario")
+    check("D235 B5 two-factor medians (pp): change, marginal, dependence for SSP1-2.6, SSP3-7.0, SSP5-8.5",
+          [round(100 * b5s.loc[sc, c], 2) for sc in ("ssp126", "ssp370", "ssp585") for c in ("dP_HT_median", "dP_marginal_2f_median", "dP_dependence_2f_median")],
+          [3.43, 2.24, 1.19, 1.16, 0.80, 0.11, 9.46, 6.41, 3.06], tol=5e-3)
+    a3 = r("a3_adaptation")
+    dc = a3[(a3["config"] == "dry_cooling_se") & (a3["channel"] == "drought") & (a3["scenario"] == "ssp370")].iloc[0]
+    check("D235 A3 dry cooling: denominator (GW) is the whole operating fleet; series capacity (GW); exposed share of the fleet, baseline and future (%)",
+          [round(dc["fleet_denominator_gw"], 2), round(dc["series_capacity_gw"], 2), round(dc["exposed_pct_fleet_base"], 2), round(dc["exposed_pct_fleet_fut"], 2)],
+          [38.97, 19.22, 3.41, 3.72], tol=5e-3)
 
 
 def register_checks(tdir, proc):
@@ -724,18 +856,18 @@ def register_checks(tdir, proc):
         check(f"R15 D by region, {name} (D, low, high)",
               [r2(co.loc[name, "obs_D"]), r2(co.loc[name, "obs_D_lo"]), r2(co.loc[name, "obs_D_hi"])], list(want))
 
-    # R16-R18: ENA validation.
+    # R16-R18: ENA validation (values after the continuous W5E5 accumulation, D235; before: 0.370/0.396, S 0.518, N 0.494, NE hit rate 2.18-7.03, N 3.08).
     sp_ = pd.read_csv(tdir / "e3_spearman.csv")
     d0 = _sel(sp_, lag=0, index="SPEI_12").set_index("group")
     check("R16 SE/CO rho, lag 0 (rho, low, high, n)",
           [r3(d0.loc["SE/CO", "rho"]), r3(d0.loc["SE/CO", "ci_lo"]), r3(d0.loc["SE/CO", "ci_hi"]), int(d0.loc["SE/CO", "n"])],
-          [0.370, 0.174, 0.570, 240], tol=0)
+          [0.372, 0.177, 0.574, 240], tol=0)
     se = _sel(sp_, group="SE/CO", index="SPEI_12")
     check("R16 SE/CO, intervals of lags 1-3 include zero", [bool((~se[se["lag"].isin([1, 2, 3])]["ci_excludes_0"]).all())],
           [True], tol=0)
     ss = _sel(sp_, lag=0, index="SPI_12", group="SE/CO").iloc[0]
-    check("R16 SE/CO SPI rho (rho, low, high)", [r3(ss["rho"]), r3(ss["ci_lo"]), r3(ss["ci_hi"])], [0.396, 0.197, 0.576])
-    for name, want in (("S", (0.518, 0.326, 0.626)), ("NE", (0.745, 0.570, 0.832)), ("N", (0.494, 0.319, 0.660))):
+    check("R16 SE/CO SPI rho (rho, low, high)", [r3(ss["rho"]), r3(ss["ci_lo"]), r3(ss["ci_hi"])], [0.395, 0.194, 0.576])
+    for name, want in (("S", (0.525, 0.337, 0.629)), ("NE", (0.745, 0.568, 0.833)), ("N", (0.511, 0.337, 0.679))):
         check(f"R17 rho {name}, lag 0 (rho, low, high)",
               [r3(d0.loc[name, "rho"]), r3(d0.loc[name, "ci_lo"]), r3(d0.loc[name, "ci_hi"])], list(want))
     hr = pd.read_csv(tdir / "e3_hit_rate.csv")
@@ -745,7 +877,7 @@ def register_checks(tdir, proc):
            r2(h0.loc["SE/CO", "lift_hi"]), r3(h0.loc["SE/CO", "POD"]), r3(h0.loc["SE/CO", "HSS"]),
            r3(h0.loc["SE/CO", "HSS_lo"]), r3(h0.loc["SE/CO", "HSS_hi"])],
           [15, 2.33, 0.00, 5.00, 0.146, 0.140, -0.023, 0.321])
-    for name, want in (("NE", (3.67, 2.18, 7.03, 0.485)), ("N", (3.08, 1.65, 6.30, 0.194))):
+    for name, want in (("NE", (3.67, 2.35, 7.06, 0.485)), ("N", (2.92, 1.60, 5.89, 0.167))):
         check(f"R18 hit rate {name} (lift, low, high, HSS)",
               [r2(h0.loc[name, "lift"]), r2(h0.loc[name, "lift_lo"]), r2(h0.loc[name, "lift_hi"]), r3(h0.loc[name, "HSS"])],
               list(want))
@@ -1015,6 +1147,10 @@ def main():
         x13_checks(tdir)
     except FileNotFoundError as e:
         SKIPPED.append("x13_checks: missing file " + str(e.filename).split(chr(92))[-1].split('/')[-1])
+    try:
+        review_checks(tdir, Path(paths["outputs_review_dir"]))
+    except FileNotFoundError as e:
+        SKIPPED.append("review_checks: missing file " + str(e.filename).split(chr(92))[-1].split('/')[-1])
 
     n_fail = RESULTS.count(False)
     print(f"\n{len(RESULTS) - n_fail}/{len(RESULTS)} PASS")

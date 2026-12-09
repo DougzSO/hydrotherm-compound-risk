@@ -194,6 +194,32 @@ def fit_spei_distribution(
     return None, None, "both_failed"
 
 
+def accumulate_calendar(monthly: pd.DataFrame, window: int, value_col: str = "D") -> pd.DataFrame:
+    """Like `accumulate`, but the `window`-month sum runs over the calendar, ignoring the `period` label.
+
+    A series labelled in disjoint blocks (W5E5: 1984 "observed", 1985-2014 "baseline", 2015-2019 "observed") must not have its
+    window restart at a label change, nor run across the gap between two blocks of the same label (the 1984 months would enter
+    the sums of Jan-Nov/2015). Here every (id, model, scenario) series is accumulated as one continuous monthly series.
+    Raises if the months of a series are not consecutive.
+
+    The `period` label is kept, except that a "baseline" sum whose window starts before the first baseline month of its series
+    (it reaches into 1984) is relabelled "observed": the baseline fit keeps only complete-baseline windows, the same sample as
+    the per-period accumulation (Rule 4: the fit never sees a month outside 1985-2014).
+    """
+    keys = [c for c in monthly.columns if c not in ("month", "period", value_col)]
+    n = monthly.groupby(keys)["month"].agg(["min", "max", "count"])
+    span = (n["max"].dt.year - n["min"].dt.year) * 12 + n["max"].dt.month - n["min"].dt.month + 1
+    if (span != n["count"]).any():
+        raise ValueError("months of a series are not consecutive; the calendar accumulation needs a gap-free series")
+    acc = accumulate(monthly.drop(columns=["period"]), window, value_col)
+    acc = acc.merge(monthly[[*keys, "month", "period"]], on=[*keys, "month"], how="left", validate="one_to_one")
+    first = (monthly[monthly["period"] == "baseline"].groupby(keys)["month"].min().rename("_first_base").reset_index())
+    acc = acc.merge(first, on=keys, how="left")
+    early = (acc["period"] == "baseline") & (acc["month"] < acc["_first_base"] + pd.DateOffset(months=window - 1))
+    acc.loc[early, "period"] = "observed"
+    return acc.drop(columns="_first_base")
+
+
 def accumulate(monthly: pd.DataFrame, window: int, value_col: str = "D") -> pd.DataFrame:
     """Rolling `window`-month sum of `value_col`, per group (every column but month/value_col).
 

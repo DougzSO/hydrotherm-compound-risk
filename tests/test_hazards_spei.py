@@ -254,3 +254,35 @@ def test_severe_drought_frequency_counts_at_or_below_threshold():
     assert row["n_months"] == 4  # NaN excluded
     assert row["n_severe"] == 2  # -2.0 and -1.5
     assert row["F_D"] == pytest.approx(0.5)
+
+
+# ---- accumulate_calendar: one continuous series, no restart at a label change, no sum across a gap -----------------------------
+def _w5e5_like(first="1984-01-01", last="2019-12-01"):
+    months = pd.date_range(first, last, freq="MS")
+    yr = months.year
+    period = np.where((yr >= 1985) & (yr <= 2014), "baseline", "observed")
+    return pd.DataFrame({"id": "a", "model": "w5e5", "scenario": "w5e5", "period": period, "month": months, "D": np.arange(len(months), dtype=float)})
+
+
+def test_accumulate_calendar_runs_over_the_calendar_across_label_changes():
+    d = _w5e5_like()
+    acc = spei.accumulate_calendar(d, window=12, value_col="D").set_index("month")
+    # Jan/2015 sum = Feb/2014 .. Jan/2015 (the 12 consecutive months), never Dec/1984 or a 1984 month
+    jan15 = d[(d["month"] >= "2014-02-01") & (d["month"] <= "2015-01-01")]["D"].sum()
+    assert acc.loc["2015-01-01", "D_acc12"] == jan15
+    assert acc["D_acc12"].notna().sum() == len(d) - 11  # only Jan-Nov/1984 undefined
+    assert not acc.loc["1985-01-01":, "D_acc12"].isna().any()
+
+
+def test_accumulate_calendar_baseline_fit_keeps_complete_windows_only():
+    acc = spei.accumulate_calendar(_w5e5_like(), window=12, value_col="D")
+    base = acc[acc["period"] == "baseline"]
+    assert base["month"].min() == pd.Timestamp("1985-12-01")  # windows reaching into 1984 are not baseline (Rule 4)
+    assert base["month"].max() == pd.Timestamp("2014-12-01")
+
+
+def test_accumulate_calendar_rejects_a_gap():
+    d = _w5e5_like()
+    d = d[(d["month"] < "1990-01-01") | (d["month"] >= "1991-01-01")]
+    with pytest.raises(ValueError, match="consecutive"):
+        spei.accumulate_calendar(d, window=12, value_col="D")

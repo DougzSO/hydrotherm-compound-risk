@@ -37,7 +37,7 @@ def build_context(iso: str) -> Context:
         repo=REPO,
         roots={"processed": Path(paths["processed_dir"]), "tables": Path(paths["outputs_tables_dir"]),
                "geo": data_root / "external" / "geo", "article": Path(paths["outputs_dir"]) / "article",
-               "raw": Path(paths["raw_dir"])},
+               "raw": Path(paths["raw_dir"]), "review": Path(paths["outputs_review_dir"])},
         path_keys={k: v for k, v in paths.items() if isinstance(v, str)},
         state_path=Path(paths["interim_dir"]) / f"pipeline_state_{iso}.json",
         config_files=[CONFIG_DIR / "countries" / f"{iso}.yaml", CONFIG_DIR / "params.yaml"],
